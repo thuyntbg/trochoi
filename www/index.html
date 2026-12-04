@@ -57,6 +57,11 @@
   .voice-card .v-status b{color:#16A34A}
   .voice-test-btn{background:#EC4899; color:white; font-weight:800; font-size:17px; padding:12px 20px; border-radius:999px; min-height:52px; box-shadow:0 4px 0 rgba(0,0,0,.12)}
   .voice-test-btn:active{transform:scale(.96)}
+  .voice-list{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; width:100%}
+  .voice-chip{background:#FDF2F8; border:3px solid #FBCFE8; color:var(--ink); font-weight:700; font-size:15px; padding:10px 14px; border-radius:999px; min-height:48px}
+  .voice-chip.active{background:#EC4899; border-color:#EC4899; color:white}
+  .voice-chip:active{transform:scale(.95)}
+  .voice-hint{font-size:14px; color:var(--muted); font-weight:600; margin:10px 0 0; line-height:1.5; width:100%}
   /* GAME SHELL */
   .hidden{display:none !important}
   .game-head{display:flex; align-items:center; gap:12px; margin-bottom:14px}
@@ -180,6 +185,8 @@
         <p class="v-status" id="voiceStatus">Đang tìm giọng tiếng Việt trên máy…</p>
       </div>
       <button class="voice-test-btn" id="voiceTestBtn">▶ Nghe thử giọng cô</button>
+      <div class="voice-list" id="voiceList"></div>
+      <p class="voice-hint" id="voiceHint"></p>
     </div>
     <footer>Trò chơi cho bé 3–4 tuổi • Nút bấm thật to, không quảng cáo, không cần mạng khi chơi</footer>
   </section>
@@ -284,7 +291,12 @@ function playCount(n){ ensureAudio(); tone(400+n*50,0.15,'sine',0.2); }
      giọng "Tiếng Việt" của Google vốn là giọng nữ).
    - Giọng nam (Nam Minh…) bị trừ điểm nặng, chỉ dùng khi máy không còn giọng nào khác.
    - Giọng chuẩn Bắc / Hà Nội được cộng thêm điểm; giọng miền Nam bị trừ nhẹ.
-   Nhờ vậy trên hầu hết máy, bé sẽ nghe đúng giọng cô giáo miền Bắc. */
+   Nhờ vậy trên hầu hết máy, bé sẽ nghe đúng giọng cô giáo miền Bắc.
+   Thêm hai lớp dự phòng khi máy tự chọn vẫn ra giọng nam:
+   - Trang chủ liệt kê mọi giọng tiếng Việt trên máy (gắn nhãn giọng nam/nữ)
+     để ba mẹ chạm nghe thử và tự chọn giọng nữ cho cô.
+   - Nếu giọng đang dùng bị nhận diện là giọng nam, lúc đọc sẽ nâng tông
+     lên cao (pitch 1.6) cho bớt trầm, dễ nghe hơn với bé. */
 let viVoice = null;
 function scoreViVoice(v){
   const name = (v.name||'').toLowerCase();
@@ -298,23 +310,78 @@ function scoreViVoice(v){
   if(name.indexOf('google') >= 0 && (name.indexOf('tiếng việt') >= 0 || name.indexOf('tieng viet') >= 0 || name.indexOf('vietnamese') >= 0)) s += 50; // Google Tiếng Việt: nữ
   if(name.indexOf('female') >= 0 || name.indexOf('nữ') >= 0) s += 40;
   if(name.indexOf('mai') >= 0 || name.indexOf('hương') >= 0 || name.indexOf('huong') >= 0 || name.indexOf('thảo') >= 0 || name.indexOf('thao') >= 0) s += 25;
+  if(/standard-a|wavenet-a|standard-c|wavenet-c/.test(name)) s += 30;          // Google Cloud TTS vi-VN: bản A và C là giọng nữ
   // --- giọng nam: trừ điểm ---
   if(name.indexOf('namminh') >= 0 || name.indexOf('nam minh') >= 0) s -= 80;   // Microsoft Nam Minh: nam
-  if(name.indexOf('male') >= 0 || name.indexOf('giọng nam') >= 0) s -= 80;
+  if(name.indexOf('male') >= 0 || name.indexOf('giọng nam') >= 0 || name.indexOf('giong nam') >= 0) s -= 80;
+  if(/standard-b|wavenet-b|standard-d|wavenet-d/.test(name)) s -= 60;          // Google Cloud TTS vi-VN: bản B và D là giọng nam
   // --- vùng miền ---
   if(name.indexOf('bắc') >= 0 || name.indexOf('bac') >= 0 || name.indexOf('hà nội') >= 0 || name.indexOf('ha noi') >= 0 || name.indexOf('hanoi') >= 0 || name.indexOf('north') >= 0) s += 20;
   if(name.indexOf('miền nam') >= 0 || name.indexOf('mien nam') >= 0 || name.indexOf('sài gòn') >= 0 || name.indexOf('saigon') >= 0 || name.indexOf('south') >= 0) s -= 15;
   if(v.localService) s += 2;
   return s;
 }
+/* Nhận diện giọng nam qua tên giọng, để cảnh báo ba mẹ và nâng tông đọc bù trừ */
+function isMaleVoice(v){
+  const name = (v.name||'').toLowerCase();
+  return name.indexOf('namminh') >= 0 || name.indexOf('nam minh') >= 0
+    || name.indexOf('male') >= 0 || name.indexOf('giọng nam') >= 0 || name.indexOf('giong nam') >= 0
+    || /standard-b|wavenet-b|standard-d|wavenet-d/.test(name);
+}
+function voiceGender(v){
+  const name = (v.name||'').toLowerCase();
+  if(isMaleVoice(v)) return 'nam';
+  if(name.indexOf('hoaimy') >= 0 || name.indexOf('hoài my') >= 0
+    || /(^|[^a-z])linh([^a-z]|$)/.test(name)
+    || name.indexOf('female') >= 0 || name.indexOf('nữ') >= 0
+    || (name.indexOf('google') >= 0 && (name.indexOf('tiếng việt') >= 0 || name.indexOf('tieng viet') >= 0 || name.indexOf('vietnamese') >= 0))
+    || /standard-a|wavenet-a|standard-c|wavenet-c/.test(name)) return 'nữ';
+  return '';
+}
+let viVoices = [];
+let chosenVoice = null;   // giọng ba mẹ tự chọn trong danh sách; để trống thì máy tự chọn giọng nữ tốt nhất
+function activeVoice(){ return chosenVoice || viVoice; }
 function pickViVoice(){
   if(!window.speechSynthesis) return null;
   const voices = window.speechSynthesis.getVoices() || [];
+  viVoices = voices.filter(function(v){ return scoreViVoice(v) > -1000; });
   let best = null, bestScore = -1000;
-  voices.forEach(function(v){ const sc = scoreViVoice(v); if(sc > bestScore){ bestScore = sc; best = v; } });
-  viVoice = (best && bestScore > -1000) ? best : null;
+  viVoices.forEach(function(v){ const sc = scoreViVoice(v); if(sc > bestScore){ bestScore = sc; best = v; } });
+  viVoice = best;
+  if(chosenVoice && viVoices.indexOf(chosenVoice) === -1) chosenVoice = null;
   updateVoiceStatus();
+  renderVoiceList();
   return viVoice;
+}
+function renderVoiceList(){
+  const wrap = document.getElementById('voiceList');
+  const hint = document.getElementById('voiceHint');
+  if(!wrap) return;
+  wrap.innerHTML = '';
+  const av = activeVoice();
+  viVoices.forEach(function(v){
+    const b = document.createElement('button');
+    b.className = 'voice-chip' + (av === v ? ' active' : '');
+    const g = voiceGender(v);
+    b.textContent = '🔊 ' + v.name + (g ? ' • giọng ' + g : '');
+    onTap(b, function(){
+      chosenVoice = v;
+      if(!soundOn){ soundOn = true; soundBtn.textContent = '🔊'; }
+      ensureAudio();
+      updateVoiceStatus(); renderVoiceList();
+      speak('Xin chào bé yêu! Cô là cô giáo của bé đây!');
+    });
+    wrap.appendChild(b);
+  });
+  if(hint){
+    if(viVoices.length >= 2){
+      hint.textContent = 'Ba mẹ chạm vào từng giọng để nghe thử — giọng đang tô hồng là giọng cô đang dùng cho mọi câu hỏi.';
+    } else if(viVoices.length === 1 && isMaleVoice(viVoices[0])){
+      hint.textContent = 'Máy này hiện chỉ có đúng 1 giọng tiếng Việt, và đó là giọng nam nên nghe trầm, khó nghe. Ba mẹ cài thêm “Speech Services by Google” trên CH Play, rồi vào Cài đặt máy → Ngôn ngữ → Văn bản thành giọng nói để tải giọng nữ tiếng Việt; mở lại trang này là chọn được giọng cô giáo ở trên.';
+    } else {
+      hint.textContent = '';
+    }
+  }
 }
 function updateVoiceStatus(){
   const el = document.getElementById('voiceStatus');
@@ -323,8 +390,13 @@ function updateVoiceStatus(){
     el.textContent = 'Máy này không hỗ trợ đọc thành tiếng. Ba mẹ đọc câu hỏi cho bé nhé!';
     return;
   }
-  if(viVoice){
-    el.innerHTML = 'Đang dùng giọng: <b>'+viVoice.name+'</b> (tiếng Việt). Cô sẽ đọc mọi câu hỏi và lời khen cho bé.';
+  const av = activeVoice();
+  if(av){
+    if(isMaleVoice(av)){
+      el.innerHTML = 'Đang dùng giọng: <b>'+av.name+'</b> — đây là giọng <b>nam</b>. Ba mẹ chạm chọn giọng nữ trong danh sách bên dưới cho cô nhé!';
+    } else {
+      el.innerHTML = 'Đang dùng giọng: <b>'+av.name+'</b> (tiếng Việt). Cô sẽ đọc mọi câu hỏi và lời khen cho bé.';
+    }
   } else {
     el.textContent = 'Chưa thấy giọng tiếng Việt trên máy. Ba mẹ vào Cài đặt của máy để tải thêm giọng “Tiếng Việt” (giọng nữ) thì bé sẽ nghe được cô đọc nhé!';
   }
@@ -337,8 +409,10 @@ function speak(text){
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'vi-VN';           // luôn đọc bằng tiếng Việt
     u.rate = 0.9;               // đọc chậm rãi cho bé 3–4 tuổi nghe rõ
-    u.pitch = 1.2;              // tông cao nhẹ, ấm như giọng cô giáo
-    if(viVoice) u.voice = viVoice;
+    const av = activeVoice();
+    // Giọng nữ: tông cao nhẹ cho ấm. Nếu máy chỉ có giọng nam, nâng tông mạnh hơn để bớt trầm, dễ nghe hơn.
+    u.pitch = (av && isMaleVoice(av)) ? 1.6 : 1.35;
+    if(av) u.voice = av;
     window.speechSynthesis.speak(u);
   }catch(e){}
 }

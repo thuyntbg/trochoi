@@ -314,6 +314,7 @@ let speechVolume = 0.75;   // âm lượng giọng đọc: mặc định 75%, ch
 let audioCtx = null;
 let currentGame = 0;
 let pendingNext = null;
+let tapGuardUntil = 0; /* Khóa chạm toàn cục (ms): sau khi đóng bảng khen hoặc vừa hiện bài mới, mọi nút đều bỏ qua chạm trong khoảng này — chống cú chạm "Chơi tiếp" xuyên sang bài sau (click trễ trên Android) */
 
 const praises = ["Giỏi quá!","Đúng rồi! Tuyệt vời!","Bé siêu quá!","Hoan hô bé!","Chính xác! Bé giỏi lắm!","Ôi bé thông minh quá!"];
 const celEmojis = ["🎉","🌟","🏆","🎊","👏","🦄"];
@@ -400,6 +401,7 @@ function onTap(el, handler){
   el.addEventListener('pointerdown', function(e){ downX = e.clientX; downY = e.clientY; });
   el.addEventListener('touchstart', function(e){ if(e.touches && e.touches.length){ downX = e.touches[0].clientX; downY = e.touches[0].clientY; } }, {passive:true});
   function run(e){
+    if(Date.now() < tapGuardUntil) return; /* đang khóa chạm sau khi đổi bài */
     if(e.type === 'pointerup' || e.type === 'touchend'){
       let x = e.clientX, y = e.clientY;
       if((x === undefined || x === null) && e.changedTouches && e.changedTouches.length){ x = e.changedTouches[0].clientX; y = e.changedTouches[0].clientY; }
@@ -484,7 +486,8 @@ function celebrate(nextFn){
 }
 function closeCelebration(){
   document.getElementById('celebration').classList.add('hidden');
-  if(pendingNext){ const fn=pendingNext; pendingNext=null; setTimeout(fn,250); }
+  tapGuardUntil = Date.now()+1000; /* khóa 1 giây: click trễ của cú chạm "Chơi tiếp" trôi qua trước khi bài mới nhận chạm */
+  if(pendingNext){ const fn=pendingNext; pendingNext=null; setTimeout(fn,400); }
 }
 
 function showGame(n){
@@ -538,6 +541,7 @@ function shapeSVG(id, color){
 let g1Target=null, g1Text='';
 function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
 function newRound1(){
+  tapGuardUntil = Date.now()+700; /* bài mới vừa hiện: chưa nhận chạm 700ms */
   document.getElementById('g1Feedback').textContent=''; document.getElementById('g1Feedback').className='feedback';
   const shape = SHAPES[Math.floor(Math.random()*SHAPES.length)];
   const color = COLORS[Math.floor(Math.random()*COLORS.length)];
@@ -725,6 +729,7 @@ function playSynthCry(a){
 }
 let g2Target=null, g2Text='';
 function newRound2(){
+  tapGuardUntil = Date.now()+700; /* bài mới vừa hiện: chưa nhận chạm 700ms */
   document.getElementById('g2Feedback').textContent=''; document.getElementById('g2Feedback').className='feedback';
   g2Target=ANIMALS[Math.floor(Math.random()*ANIMALS.length)];
   g2Text='Đố bé, con gì kêu '+g2Target.sound+'?';
@@ -787,6 +792,7 @@ const COUNT_OBJECTS=[
 const NUM_WORDS=['','một','hai','ba','bốn','năm','sáu','bảy','tám','chín','mười','mười một','mười hai','mười ba','mười bốn','mười lăm','mười sáu','mười bảy','mười tám','mười chín','hai mươi'];
 let g3Target=0, g3Obj=null, g3Text='', g3Tapped=0;
 function newRound3(){
+  tapGuardUntil = Date.now()+700; /* bài mới vừa hiện: chưa nhận chạm 700ms */
   document.getElementById('g3Feedback').textContent=''; document.getElementById('g3Feedback').className='feedback';
   g3Tapped=0;
   g3Target=1+Math.floor(Math.random()*20);

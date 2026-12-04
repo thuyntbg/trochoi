@@ -49,6 +49,14 @@
   .tips .t-emoji{font-size:32px; flex-shrink:0}
   .tips p{margin:0; font-size:16px; line-height:1.5; font-weight:600}
   .tips small{display:block; color:var(--muted); margin-top:4px; font-size:14px; line-height:1.4}
+  .voice-card{margin-top:14px; background:var(--card); border:3px solid #FBCFE8; border-radius:20px; padding:16px 18px; display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+  .voice-card .v-emoji{font-size:36px; flex-shrink:0}
+  .voice-card .v-info{flex:1; min-width:200px}
+  .voice-card .v-title{font-size:18px; font-weight:800; margin:0}
+  .voice-card .v-status{font-size:15px; font-weight:600; color:var(--muted); margin:3px 0 0; line-height:1.45}
+  .voice-card .v-status b{color:#16A34A}
+  .voice-test-btn{background:#EC4899; color:white; font-weight:800; font-size:17px; padding:12px 20px; border-radius:999px; min-height:52px; box-shadow:0 4px 0 rgba(0,0,0,.12)}
+  .voice-test-btn:active{transform:scale(.96)}
   /* GAME SHELL */
   .hidden{display:none !important}
   .game-head{display:flex; align-items:center; gap:12px; margin-bottom:14px}
@@ -161,9 +169,17 @@
     <div class="tips">
       <div class="t-emoji">👨‍👩‍👧</div>
       <div>
-        <p>Dành cho ba mẹ: Bấm nút 🔊 “Nghe lại” để máy đọc câu hỏi cho bé. Bé chưa biết đọc vẫn chơi được một mình.</p>
+        <p>Dành cho ba mẹ: Bấm nút 🔊 “Nghe lại” để cô giáo đọc câu hỏi cho bé. Bé chưa biết đọc vẫn chơi được một mình.</p>
         <small>Mỗi lần bé làm đúng sẽ được 1 sao ⭐ và lời khen. Không có thua — bé chỉ thử lại cho đến khi đúng thôi ạ.</small>
       </div>
+    </div>
+    <div class="voice-card">
+      <div class="v-emoji">👩‍🏫</div>
+      <div class="v-info">
+        <p class="v-title">Giọng đọc: Cô giáo — giọng nữ miền Bắc</p>
+        <p class="v-status" id="voiceStatus">Đang tìm giọng tiếng Việt trên máy…</p>
+      </div>
+      <button class="voice-test-btn" id="voiceTestBtn">▶ Nghe thử giọng cô</button>
     </div>
     <footer>Trò chơi cho bé 3–4 tuổi • Nút bấm thật to, không quảng cáo, không cần mạng khi chơi</footer>
   </section>
@@ -260,20 +276,80 @@ function playSuccess(){ ensureAudio(); [523,659,784,1046].forEach((f,i)=>tone(f,
 function playTry(){ ensureAudio(); tone(330,0.15,'sine',0.12); tone(392,0.18,'sine',0.12,0.1); }
 function playCount(n){ ensureAudio(); tone(400+n*50,0.15,'sine',0.2); }
 
+/* ===== GIỌNG ĐỌC: tiếng Việt, giọng NỮ, ưu tiên miền BẮC =====
+   Câu hỏi trong trò chơi được sinh ngẫu nhiên lúc chơi (hình + màu, số lượng…)
+   nên giọng đọc dùng giọng tiếng Việt có sẵn trên máy của bé.
+   Bộ chọn giọng dưới đây chấm điểm từng giọng tiếng Việt:
+   - Giọng nữ được cộng điểm cao (Hoài My của Microsoft, Linh của Apple,
+     giọng "Tiếng Việt" của Google vốn là giọng nữ).
+   - Giọng nam (Nam Minh…) bị trừ điểm nặng, chỉ dùng khi máy không còn giọng nào khác.
+   - Giọng chuẩn Bắc / Hà Nội được cộng thêm điểm; giọng miền Nam bị trừ nhẹ.
+   Nhờ vậy trên hầu hết máy, bé sẽ nghe đúng giọng cô giáo miền Bắc. */
+let viVoice = null;
+function scoreViVoice(v){
+  const name = (v.name||'').toLowerCase();
+  const lang = (v.lang||'').toLowerCase().replace(/_/g,'-');
+  if(lang.indexOf('vi') !== 0) return -1000;
+  let s = 10;
+  if(lang === 'vi-vn') s += 6;
+  // --- giọng nữ ---
+  if(name.indexOf('hoaimy') >= 0 || name.indexOf('hoai my') >= 0) s += 60;      // Microsoft Hoài My: nữ, chuẩn Bắc
+  if(/(^|[^a-z])linh([^a-z]|$)/.test(name)) s += 55;                            // Apple Linh: nữ, chuẩn Bắc
+  if(name.indexOf('google') >= 0 && (name.indexOf('tiếng việt') >= 0 || name.indexOf('tieng viet') >= 0 || name.indexOf('vietnamese') >= 0)) s += 50; // Google Tiếng Việt: nữ
+  if(name.indexOf('female') >= 0 || name.indexOf('nữ') >= 0) s += 40;
+  if(name.indexOf('mai') >= 0 || name.indexOf('hương') >= 0 || name.indexOf('huong') >= 0 || name.indexOf('thảo') >= 0 || name.indexOf('thao') >= 0) s += 25;
+  // --- giọng nam: trừ điểm ---
+  if(name.indexOf('namminh') >= 0 || name.indexOf('nam minh') >= 0) s -= 80;   // Microsoft Nam Minh: nam
+  if(name.indexOf('male') >= 0 || name.indexOf('giọng nam') >= 0) s -= 80;
+  // --- vùng miền ---
+  if(name.indexOf('bắc') >= 0 || name.indexOf('bac') >= 0 || name.indexOf('hà nội') >= 0 || name.indexOf('ha noi') >= 0 || name.indexOf('hanoi') >= 0 || name.indexOf('north') >= 0) s += 20;
+  if(name.indexOf('miền nam') >= 0 || name.indexOf('mien nam') >= 0 || name.indexOf('sài gòn') >= 0 || name.indexOf('saigon') >= 0 || name.indexOf('south') >= 0) s -= 15;
+  if(v.localService) s += 2;
+  return s;
+}
+function pickViVoice(){
+  if(!window.speechSynthesis) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  let best = null, bestScore = -1000;
+  voices.forEach(function(v){ const sc = scoreViVoice(v); if(sc > bestScore){ bestScore = sc; best = v; } });
+  viVoice = (best && bestScore > -1000) ? best : null;
+  updateVoiceStatus();
+  return viVoice;
+}
+function updateVoiceStatus(){
+  const el = document.getElementById('voiceStatus');
+  if(!el) return;
+  if(!window.speechSynthesis){
+    el.textContent = 'Máy này không hỗ trợ đọc thành tiếng. Ba mẹ đọc câu hỏi cho bé nhé!';
+    return;
+  }
+  if(viVoice){
+    el.innerHTML = 'Đang dùng giọng: <b>'+viVoice.name+'</b> (tiếng Việt). Cô sẽ đọc mọi câu hỏi và lời khen cho bé.';
+  } else {
+    el.textContent = 'Chưa thấy giọng tiếng Việt trên máy. Ba mẹ vào Cài đặt của máy để tải thêm giọng “Tiếng Việt” (giọng nữ) thì bé sẽ nghe được cô đọc nhé!';
+  }
+}
 function speak(text){
   if(!soundOn) return;
   try{
+    if(!viVoice) pickViVoice();
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang='vi-VN'; u.rate=0.92; u.pitch=1.15;
-    // try to pick Vietnamese voice if available
-    const voices = window.speechSynthesis.getVoices();
-    const vi = voices.find(v=>v.lang && v.lang.toLowerCase().startsWith('vi'));
-    if(vi) u.voice = vi;
+    u.lang = 'vi-VN';           // luôn đọc bằng tiếng Việt
+    u.rate = 0.9;               // đọc chậm rãi cho bé 3–4 tuổi nghe rõ
+    u.pitch = 1.2;              // tông cao nhẹ, ấm như giọng cô giáo
+    if(viVoice) u.voice = viVoice;
     window.speechSynthesis.speak(u);
   }catch(e){}
 }
-if(window.speechSynthesis){ window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices(); }
+if(window.speechSynthesis){
+  pickViVoice();
+  if(window.speechSynthesis.onvoiceschanged !== undefined){
+    window.speechSynthesis.onvoiceschanged = function(){ pickViVoice(); };
+  }
+  // Một số máy nạp danh sách giọng chậm: thử chọn lại vài lần lúc mới mở trang
+  setTimeout(pickViVoice, 400); setTimeout(pickViVoice, 1200); setTimeout(pickViVoice, 2500);
+}
 
 /* Nút bấm phải ăn cả cái CHẠM trên điện thoại lẫn click chuột/phím.
    Chỉ nghe 'click' thì trên màn hình cảm ứng bé chạm mà máy không chuyển
@@ -324,6 +400,12 @@ document.querySelectorAll('.listen-btn').forEach(function(btn){
   });
 });
 onTap(document.getElementById('celBtn'), function(){ closeCelebration(); });
+onTap(document.getElementById('voiceTestBtn'), function(){
+  ensureAudio();
+  if(!soundOn){ soundOn = true; soundBtn.textContent = '🔊'; }
+  if(!viVoice) pickViVoice();
+  speak('Xin chào bé yêu! Cô là cô giáo của bé đây. Hôm nay cô và bé cùng chơi trò chơi và học thật vui nhé!');
+});
 
 function addStar(){
   stars++; document.getElementById('starCount').textContent = stars;

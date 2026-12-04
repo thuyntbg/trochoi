@@ -55,15 +55,6 @@
   .tips .t-emoji{font-size:32px; flex-shrink:0}
   .tips p{margin:0; font-size:16px; line-height:1.5; font-weight:600}
   .tips small{display:block; color:var(--muted); margin-top:4px; font-size:14px; line-height:1.4}
-  .voice-card{margin-top:14px; background:var(--card); border:3px solid #FBCFE8; border-radius:20px; padding:16px 18px; display:flex; gap:14px; align-items:center; flex-wrap:wrap}
-  .voice-card .v-emoji{font-size:36px; flex-shrink:0}
-  .voice-card .v-info{flex:1; min-width:200px}
-  .voice-card .v-title{font-size:18px; font-weight:800; margin:0}
-  .voice-card .v-status{font-size:15px; font-weight:600; color:var(--muted); margin:3px 0 0; line-height:1.45}
-  .voice-card .v-status b{color:#16A34A}
-  .voice-test-btn{background:#EC4899; color:white; font-weight:800; font-size:17px; padding:12px 20px; border-radius:999px; min-height:52px; box-shadow:0 4px 0 rgba(0,0,0,.12)}
-  .voice-test-btn:active{transform:scale(.96)}
-  .voice-hint{font-size:14px; color:var(--muted); font-weight:600; margin:10px 0 0; line-height:1.5; width:100%}
   /* GAME SHELL */
   .hidden{display:none !important}
   .game-head{display:flex; align-items:center; gap:12px; margin-bottom:14px}
@@ -89,9 +80,9 @@
   @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
   @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
   /* ANIMALS */
-  .animal-options{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:20px}
-  @media(max-width:480px){.animal-options{grid-template-columns:repeat(3,1fr); gap:10px}}
-  .animal-btn{background:var(--card); border:4px solid #F1F5F9; border-radius:24px; padding:14px 6px 12px; box-shadow:0 6px 0 rgba(0,0,0,.06); display:flex; flex-direction:column; align-items:center; gap:4px; min-height:152px; justify-content:center}
+  .animal-options{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:20px}
+  @media(max-width:480px){.animal-options{grid-template-columns:repeat(3,1fr); gap:6px}}
+  .animal-btn{background:var(--card); border:4px solid #F1F5F9; border-radius:24px; padding:10px 2px 10px; box-shadow:0 6px 0 rgba(0,0,0,.06); display:flex; flex-direction:column; align-items:center; gap:4px; min-height:172px; justify-content:center}
   .animal-btn:active{transform:scale(.96)}
   .animal-btn .a-emoji{font-size:56px; line-height:1}
   .animal-btn .a-name{font-weight:800; font-size:18px}
@@ -100,8 +91,8 @@
   /* HÌNH ĐỘNG CON VẬT (SVG tự vẽ, chuyển động liên tục) */
   .animal-art{display:block; line-height:0; margin:0 auto}
   .animal-art svg{width:100%; height:100%; overflow:visible; display:block}
-  .animal-btn .animal-art{width:98px; height:90px}
-  .explore-btn .animal-art{width:60px; height:55px}
+  .animal-btn .animal-art{width:120px; height:110px}
+  .explore-btn .animal-art{width:74px; height:68px}
   .animal-art .a-eye{transform-box:fill-box; transform-origin:center; animation:aBlink 4.4s infinite}
   @keyframes aBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
   .animal-art .a-head{transform-box:fill-box; transform-origin:50% 90%; animation:aHeadBob 3.2s ease-in-out infinite}
@@ -150,9 +141,9 @@
     .animal-art,.animal-art .a-eye,.animal-art .a-head,.animal-art .a-tail,.animal-art .a-fin,.animal-art .a-wingl,.animal-art .a-wingr,.animal-art .a-trunk,.animal-art .a-ant,.animal-art .a-tongue,.animal-art .a-bub{animation:none !important}
   }
   .section-title{font-size:20px; font-weight:800; margin:22px 0 12px; display:flex; align-items:center; gap:8px}
-  .explore-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+  .explore-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
   @media(max-width:520px){.explore-grid{grid-template-columns:repeat(4,1fr)}}
-  .explore-btn{background:var(--card); border:3px solid #F1F5F9; border-radius:20px; padding:12px 4px 10px; display:flex; flex-direction:column; align-items:center; gap:2px; min-height:96px; justify-content:center; box-shadow:0 4px 0 rgba(0,0,0,.05)}
+  .explore-btn{background:var(--card); border:3px solid #F1F5F9; border-radius:20px; padding:10px 2px 8px; display:flex; flex-direction:column; align-items:center; gap:2px; min-height:108px; justify-content:center; box-shadow:0 4px 0 rgba(0,0,0,.05)}
   .explore-btn .e-emoji{font-size:38px; line-height:1}
   .explore-btn .e-name{font-size:14px; font-weight:800}
   .explore-btn.bouncing{animation:bounceA .6s}
@@ -199,7 +190,7 @@
     <div class="hud-right">
       <div class="vol-ctl" aria-label="Chỉnh âm lượng giọng cô đọc">
         <button class="vol-btn" id="volDown" aria-label="Giảm âm lượng giọng đọc">−</button>
-        <span class="vol-label" id="volLabel">100%</span>
+        <span class="vol-label" id="volLabel">75%</span>
         <button class="vol-btn" id="volUp" aria-label="Tăng âm lượng giọng đọc">+</button>
       </div>
       <button class="sound-btn" id="soundToggle" aria-label="Bật tắt tiếng">🔊</button>
@@ -240,15 +231,7 @@
         <small>Mỗi lần bé làm đúng sẽ được 1 sao ⭐ và lời khen. Không có thua — bé chỉ thử lại cho đến khi đúng thôi ạ.</small>
       </div>
     </div>
-    <div class="voice-card">
-      <div class="v-emoji">👩‍🏫</div>
-      <div class="v-info">
-        <p class="v-title">Giọng đọc: Cô giáo — giọng nữ miền Bắc</p>
-        <p class="v-status" id="voiceStatus">Đang tìm giọng tiếng Việt trên máy…</p>
-      </div>
-      <button class="voice-test-btn" id="voiceTestBtn">▶ Nghe thử giọng cô</button>
-      <p class="voice-hint">Giọng cô được cố định là giọng nữ miền Bắc — ba mẹ không cần chọn gì thêm, mở trò chơi là cô đọc ngay.</p>
-    </div>
+    <!-- Giong doc da gan san trong app (file thu am giong nu mien Bac trong thu muc voice/), khong con muc nghe thu giong. -->
     <p class="version-line" id="appVersion"></p>
   </section>
 
@@ -326,7 +309,7 @@ document.getElementById('appVersion').textContent = 'Phiên bản ' + APP_VERSIO
 
 let stars = 0;
 let soundOn = true;
-let speechVolume = 1;   // âm lượng giọng đọc: mặc định mức to nhất (100%), chỉnh bằng nút − / + cạnh nút loa
+let speechVolume = 0.75;   // âm lượng giọng đọc: mặc định 75%, chỉnh bằng nút − / + cạnh nút loa
 let audioCtx = null;
 let currentGame = 0;
 let pendingNext = null;
@@ -346,169 +329,62 @@ function tone(freq, dur, type, vol, when){
   g.gain.setValueAtTime(vol||0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t+dur);
   o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+dur);
 }
-function playPop(){ ensureAudio(); tone(600,0.12,'sine',0.2); tone(900,0.1,'sine',0.15,0.06); }
-function playSuccess(){ ensureAudio(); [523,659,784,1046].forEach((f,i)=>tone(f,0.22,'sine',0.2,i*0.09)); }
-function playTry(){ ensureAudio(); tone(330,0.15,'sine',0.12); tone(392,0.18,'sine',0.12,0.1); }
-function playCount(n){ ensureAudio(); tone(400+n*50,0.15,'sine',0.2); }
+function playPop(){ ensureAudio(); tone(600,0.12,'sine',0.5); tone(900,0.1,'sine',0.4,0.06); }
+function playSuccess(){ ensureAudio(); [523,659,784,1046].forEach((f,i)=>tone(f,0.22,'sine',0.5,i*0.09)); }
+function playTry(){ ensureAudio(); tone(330,0.15,'sine',0.4); tone(392,0.18,'sine',0.4,0.1); }
+function playCount(n){ ensureAudio(); tone(400+n*50,0.15,'sine',0.5); }
 
-/* ===== GIỌNG ĐỌC: tiếng Việt, giọng NỮ, ưu tiên miền BẮC =====
-   Câu hỏi trong trò chơi được sinh ngẫu nhiên lúc chơi (hình + màu, số lượng…)
-   nên giọng đọc dùng giọng tiếng Việt có sẵn trên máy của bé.
-   Bộ chọn giọng dưới đây chấm điểm từng giọng tiếng Việt:
-   - Giọng nữ được cộng điểm cao (Hoài My của Microsoft, Linh của Apple,
-     giọng "Tiếng Việt" của Google vốn là giọng nữ).
-   - Giọng nam (Nam Minh…) bị trừ điểm nặng, chỉ dùng khi máy không còn giọng nào khác.
-   - Giọng chuẩn Bắc / Hà Nội được cộng thêm điểm; giọng miền Nam bị trừ nhẹ.
-   Nhờ vậy trên hầu hết máy, bé sẽ nghe đúng giọng cô giáo miền Bắc.
-   Giọng cô được CỐ ĐỊNH theo bộ chấm điểm này — ba mẹ không cần chọn gì cả.
-   Nếu máy chỉ có giọng nam, lúc đọc sẽ nâng tông lên cao (pitch 1.6)
-   cho bớt trầm, dễ nghe hơn với bé. */
-let viVoice = null;
-function scoreViVoice(v){
-  const name = (v.name||'').toLowerCase();
-  const lang = (v.lang||'').toLowerCase().replace(/_/g,'-');
-  if(lang.indexOf('vi') !== 0) return -1000;
-  let s = 10;
-  if(lang === 'vi-vn') s += 6;
-  // --- giọng nữ ---
-  if(name.indexOf('hoaimy') >= 0 || name.indexOf('hoai my') >= 0) s += 60;      // Microsoft Hoài My: nữ, chuẩn Bắc
-  if(/(^|[^a-z])linh([^a-z]|$)/.test(name)) s += 55;                            // Apple Linh: nữ, chuẩn Bắc
-  if(name.indexOf('google') >= 0 && (name.indexOf('tiếng việt') >= 0 || name.indexOf('tieng viet') >= 0 || name.indexOf('vietnamese') >= 0)) s += 50; // Google Tiếng Việt: nữ
-  if(name.indexOf('female') >= 0 || name.indexOf('nữ') >= 0) s += 40;
-  if(name.indexOf('mai') >= 0 || name.indexOf('hương') >= 0 || name.indexOf('huong') >= 0 || name.indexOf('thảo') >= 0 || name.indexOf('thao') >= 0) s += 25;
-  if(/standard-a|wavenet-a|standard-c|wavenet-c/.test(name)) s += 30;          // Google Cloud TTS vi-VN: bản A và C là giọng nữ
-  // --- giọng nam: trừ điểm ---
-  if(name.indexOf('namminh') >= 0 || name.indexOf('nam minh') >= 0) s -= 80;   // Microsoft Nam Minh: nam
-  if(name.indexOf('male') >= 0 || name.indexOf('giọng nam') >= 0 || name.indexOf('giong nam') >= 0) s -= 80;
-  if(/standard-b|wavenet-b|standard-d|wavenet-d/.test(name)) s -= 60;          // Google Cloud TTS vi-VN: bản B và D là giọng nam
-  // --- vùng miền ---
-  if(name.indexOf('bắc') >= 0 || name.indexOf('bac') >= 0 || name.indexOf('hà nội') >= 0 || name.indexOf('ha noi') >= 0 || name.indexOf('hanoi') >= 0 || name.indexOf('north') >= 0) s += 20;
-  if(name.indexOf('miền nam') >= 0 || name.indexOf('mien nam') >= 0 || name.indexOf('sài gòn') >= 0 || name.indexOf('saigon') >= 0 || name.indexOf('south') >= 0) s -= 15;
-  if(v.localService) s += 2;
-  return s;
+/* ===== GIONG DOC DA THU SAN: giong nu mien Bac, gan trong app =====
+   May cua be khong co giong tieng Viet nen doc bang giong may thi im.
+   Tu ban nay, moi cau noi cua co deu la file MP3 thu san (thu muc voice/),
+   cung mot giong nu mien Bac, da chuan hoa to deu — khong phu thuoc may nua.
+   Cau hoi ghep tu cac manh: mo dau + ten hinh/mau/so/con vat + ket thuc,
+   phat noi tiep nhau cach nhau 0,15 giay. */
+let voiceAudio = null;
+let voiceQueue = [];
+let voiceTimer = null;
+function stopVoice(){
+  if(voiceTimer){ clearTimeout(voiceTimer); voiceTimer = null; }
+  voiceQueue = [];
+  if(voiceAudio){ try{ voiceAudio.pause(); }catch(e){} voiceAudio = null; }
+  try{ if(cryAudio){ cryAudio.pause(); } }catch(e){}
 }
-/* Nhận diện giọng nam qua tên giọng, để cảnh báo ba mẹ và nâng tông đọc bù trừ */
-function isMaleVoice(v){
-  const name = (v.name||'').toLowerCase();
-  return name.indexOf('namminh') >= 0 || name.indexOf('nam minh') >= 0
-    || name.indexOf('male') >= 0 || name.indexOf('giọng nam') >= 0 || name.indexOf('giong nam') >= 0
-    || /standard-b|wavenet-b|standard-d|wavenet-d/.test(name);
+function playVoiceClip(id){
+  if(!soundOn) return;
+  stopVoice();
+  voiceQueue = [id];
+  playNextVoice();
 }
-function voiceGender(v){
-  const name = (v.name||'').toLowerCase();
-  if(isMaleVoice(v)) return 'nam';
-  if(name.indexOf('hoaimy') >= 0 || name.indexOf('hoài my') >= 0
-    || /(^|[^a-z])linh([^a-z]|$)/.test(name)
-    || name.indexOf('female') >= 0 || name.indexOf('nữ') >= 0
-    || (name.indexOf('google') >= 0 && (name.indexOf('tiếng việt') >= 0 || name.indexOf('tieng viet') >= 0 || name.indexOf('vietnamese') >= 0))
-    || /standard-a|wavenet-a|standard-c|wavenet-c/.test(name)) return 'nữ';
-  return '';
+function playVoiceClips(ids){
+  if(!soundOn) return;
+  stopVoice();
+  voiceQueue = ids.slice();
+  playNextVoice();
 }
-let viVoices = [];
-function pickViVoice(){
-  if(!window.speechSynthesis) return null;
-  const voices = window.speechSynthesis.getVoices() || [];
-  viVoices = voices.filter(function(v){ return scoreViVoice(v) > -1000; });
-  let best = null, bestScore = -1000;
-  viVoices.forEach(function(v){ const sc = scoreViVoice(v); if(sc > bestScore){ bestScore = sc; best = v; } });
-  viVoice = best;
-  updateVoiceStatus();
-  return viVoice;
+function playNextVoice(){
+  if(!voiceQueue.length){ voiceAudio = null; return; }
+  const id = voiceQueue.shift();
+  const au = new Audio('voice/' + id + '.mp3');
+  au.volume = speechVolume;
+  voiceAudio = au;
+  au.onended = function(){ voiceTimer = setTimeout(playNextVoice, 150); };
+  au.onerror = function(){ voiceTimer = setTimeout(playNextVoice, 150); };
+  const p = au.play();
+  if(p && p.catch) p.catch(function(){ voiceTimer = setTimeout(playNextVoice, 150); });
 }
-function updateVoiceStatus(){
-  const el = document.getElementById('voiceStatus');
-  if(!el) return;
-  if(!window.speechSynthesis){
-    el.textContent = 'Máy này không hỗ trợ đọc thành tiếng. Ba mẹ đọc câu hỏi cho bé nhé!';
-    return;
-  }
-  const av = viVoice;
-  if(av){
-    if(isMaleVoice(av)){
-      el.innerHTML = 'Máy này chỉ có giọng <b>nam</b> tiếng Việt (<b>'+av.name+'</b>) nên cô tự nâng tông giọng cho bé dễ nghe. Ba mẹ muốn đúng giọng nữ thì cài thêm “Speech Services by Google” trên CH Play rồi tải giọng nữ tiếng Việt trong Cài đặt máy nhé!';
-    } else {
-      el.innerHTML = 'Đang dùng giọng: <b>'+av.name+'</b> (tiếng Việt). Cô sẽ đọc mọi câu hỏi và lời khen cho bé.';
-    }
-  } else {
-    el.textContent = 'Chưa thấy giọng tiếng Việt trên máy. Ba mẹ vào Cài đặt của máy để tải thêm giọng “Tiếng Việt” (giọng nữ) thì bé sẽ nghe được cô đọc nhé!';
-  }
-}
-/* ===== ĐỌC THÀNH TIẾNG — bản sửa lỗi "không nghe thấy cô đọc" =====
-   Nguyên nhân trước đây: câu hỏi đầu tiên được đọc TỰ ĐỘNG sau khi mở trò chơi,
-   không nằm trong thao tác chạm của người dùng, nên nhiều máy Android/WebView
-   câm luôn lượt đọc đó (và cả nút "Nghe lại" nếu bộ đọc chưa được mở khóa);
-   phải tắt/mở loa — tức thêm một thao tác chạm — thì mới có tiếng.
-   Cách sửa:
-   1) Ngay cái chạm đầu tiên vào trang, "mở khóa" bộ đọc bằng một câu đọc câm
-      (âm lượng 0) và resume() bộ đọc — từ đó mọi lượt đọc đều phát được.
-   2) speak() chờ danh sách giọng tải xong mới đọc (giọng chưa kịp nạp là
-      nguyên nhân đọc câm dù máy có giọng tiếng Việt).
-   3) Khi đang có câu đọc dở, cancel() rồi chờ 80ms mới đọc câu mới — gọi
-      cancel() và speak() trong cùng một nhịp khiến nhiều máy nuốt mất câu mới.
-   4) Trước mỗi lượt đọc đều gọi resume() vì bộ đọc hay tự rơi vào trạng thái
-      tạm dừng trên Android. */
-let speakTimer = null;
-let speakWaitTries = 0;
-function speak(text){
-  if(!soundOn || !window.speechSynthesis) return;
-  const synth = window.speechSynthesis;
-  function doSpeak(){
-    try{
-      // Giọng chưa tải xong: chờ một nhịp rồi đọc, đừng đọc câm bằng giọng mặc định
-      if((synth.getVoices() || []).length === 0 && speakWaitTries < 6){
-        speakWaitTries++;
-        speakTimer = setTimeout(doSpeak, 250);
-        return;
-      }
-      speakWaitTries = 0;
-      if(!viVoice) pickViVoice();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'vi-VN';           // luôn đọc bằng tiếng Việt
-      u.rate = 0.9;               // đọc chậm rãi cho bé 3–4 tuổi nghe rõ
-      u.volume = speechVolume;    // âm lượng ba mẹ chỉnh bằng nút − / + (mặc định 100% — to nhất)
-      const av = viVoice;
-      // Giọng nữ: tông cao nhẹ cho ấm. Nếu máy chỉ có giọng nam, nâng tông mạnh hơn để bớt trầm, dễ nghe hơn.
-      u.pitch = (av && isMaleVoice(av)) ? 1.6 : 1.35;
-      if(av) u.voice = av;
-      synth.resume();
-      synth.speak(u);
-    }catch(e){}
-  }
-  if(speakTimer) clearTimeout(speakTimer);
-  if(synth.speaking || synth.pending){
-    try{ synth.cancel(); }catch(e){}
-    speakTimer = setTimeout(doSpeak, 80);
-  } else {
-    doSpeak();
-  }
-}
-/* Mở khóa bộ đọc + loa ngay từ cái chạm đầu tiên của người dùng */
-let speechUnlocked = false;
-function unlockSpeech(){
-  if(speechUnlocked) return;
-  speechUnlocked = true;
-  ensureAudio();
-  if(window.speechSynthesis){
-    try{
-      window.speechSynthesis.resume();
-      const prime = new SpeechSynthesisUtterance(' ');
-      prime.lang = 'vi-VN'; prime.volume = 0;
-      window.speechSynthesis.speak(prime);
-    }catch(e){}
-    pickViVoice();
-  }
-}
+/* Mo khoa am thanh ngay tu cai cham dau tien (Web Audio + file MP3 deu can cu chi cham) */
+function unlockAudio(){ ensureAudio(); }
 ['pointerdown','touchend','click'].forEach(function(ev){
-  document.addEventListener(ev, unlockSpeech, {passive:true});
+  document.addEventListener(ev, unlockAudio, {passive:true});
 });
-if(window.speechSynthesis){
-  pickViVoice();
-  if(window.speechSynthesis.onvoiceschanged !== undefined){
-    window.speechSynthesis.onvoiceschanged = function(){ pickViVoice(); };
-  }
-  // Một số máy nạp danh sách giọng chậm: thử chọn lại vài lần lúc mới mở trang
-  setTimeout(pickViVoice, 400); setTimeout(pickViVoice, 1200); setTimeout(pickViVoice, 2500);
-}
+/* Chao be mot lan khi be cham vao man hinh chinh (khong phai nut choi): co chao roi be moi chon tro */
+let greeted = false;
+document.addEventListener('pointerdown', function(e){
+  if(greeted || !soundOn || currentGame !== 0) return;
+  if(e.target && e.target.closest && e.target.closest('button')) return;
+  greeted = true;
+  playVoiceClip('greet');
+}, {passive:true});
 
 /* Nút bấm phải ăn cả cái CHẠM trên điện thoại lẫn click chuột/phím.
    Chỉ nghe 'click' thì trên màn hình cảm ứng bé chạm mà máy không chuyển
@@ -541,8 +417,8 @@ const soundBtn = document.getElementById('soundToggle');
 onTap(soundBtn, function(){
   soundOn = !soundOn;
   soundBtn.textContent = soundOn ? '🔊' : '🔇';
-  if(!soundOn && window.speechSynthesis) window.speechSynthesis.cancel();
-  if(soundOn){ ensureAudio(); playPop(); speak('Đã bật tiếng!'); }
+  if(!soundOn) stopVoice();
+  if(soundOn){ ensureAudio(); playPop(); playVoiceClip('sound_on'); }
 });
 
 /* Chỉnh âm lượng giọng đọc ngay trong app (nút − / + cạnh nút loa).
@@ -550,14 +426,16 @@ onTap(soundBtn, function(){
 const volLabel = document.getElementById('volLabel');
 function updateVolLabel(){ volLabel.textContent = Math.round(speechVolume * 100) + '%'; }
 function setVolume(v){
-  speechVolume = Math.min(1, Math.max(0, Math.round(v * 10) / 10));
+  speechVolume = Math.min(1, Math.max(0.25, Math.round(v * 4) / 4));
   updateVolLabel();
   if(speechVolume > 0 && !soundOn){ soundOn = true; soundBtn.textContent = '🔊'; }
   ensureAudio(); playPop();
-  if(soundOn && speechVolume > 0) speak('Cô đọc to chừng này nè!');
+  if(voiceAudio) voiceAudio.volume = speechVolume;
+  try{ if(cryAudio) cryAudio.volume = speechVolume; }catch(e){}
+  if(soundOn && speechVolume > 0) playVoiceClip('vol_test');
 }
-onTap(document.getElementById('volUp'), function(){ setVolume(speechVolume + 0.1); });
-onTap(document.getElementById('volDown'), function(){ setVolume(speechVolume - 0.1); });
+onTap(document.getElementById('volUp'), function(){ setVolume(speechVolume + 0.25); });
+onTap(document.getElementById('volDown'), function(){ setVolume(speechVolume - 0.25); });
 updateVolLabel();
 
 /* Gắn chạm cho các nút có sẵn trên trang */
@@ -574,12 +452,7 @@ document.querySelectorAll('.listen-btn').forEach(function(btn){
   });
 });
 onTap(document.getElementById('celBtn'), function(){ closeCelebration(); });
-onTap(document.getElementById('voiceTestBtn'), function(){
-  ensureAudio();
-  if(!soundOn){ soundOn = true; soundBtn.textContent = '🔊'; }
-  if(!viVoice) pickViVoice();
-  speak('Xin chào bé yêu! Cô là cô giáo của bé đây. Hôm nay cô và bé cùng chơi trò chơi và học thật vui nhé!');
-});
+
 
 function addStar(){
   stars++; document.getElementById('starCount').textContent = stars;
@@ -595,12 +468,13 @@ function burstConfetti(){
 }
 function celebrate(nextFn){
   playSuccess(); burstConfetti(); addStar();
-  const praise = praises[Math.floor(Math.random()*praises.length)];
+  const praiseIdx = Math.floor(Math.random()*praises.length);
+  const praise = praises[praiseIdx];
   document.getElementById('celEmoji').textContent = celEmojis[Math.floor(Math.random()*celEmojis.length)];
   document.getElementById('celTitle').textContent = praise;
   document.getElementById('celText').textContent = 'Bé được thêm 1 sao ⭐ — Tổng: '+stars+' sao';
   document.getElementById('celebration').classList.remove('hidden');
-  speak(praise+' Bé được một sao!');
+  playVoiceClips(['praise'+(praiseIdx+1), 'star']);
   pendingNext = nextFn;
 }
 function closeCelebration(){
@@ -621,7 +495,7 @@ function showGame(n){
   if(n===3) newRound3();
 }
 function goHome(){
-  playPop(); if(window.speechSynthesis) window.speechSynthesis.cancel();
+  playPop(); stopVoice();
   document.getElementById('view-game1').classList.add('hidden');
   document.getElementById('view-game2').classList.add('hidden');
   document.getElementById('view-game3').classList.add('hidden');
@@ -631,13 +505,13 @@ function goHome(){
 
 /* ============ GAME 1: SHAPES & COLORS ============ */
 const COLORS=[
-  {name:'đỏ', hex:'#EF4444'},
-  {name:'xanh dương', hex:'#3B82F6'},
-  {name:'vàng', hex:'#EAB308'},
-  {name:'xanh lá', hex:'#22C55E'},
-  {name:'cam', hex:'#F97316'},
-  {name:'tím', hex:'#A855F7'},
-  {name:'hồng', hex:'#EC4899'},
+  {key:'do', name:'đỏ', hex:'#EF4444'},
+  {key:'xanhduong', name:'xanh dương', hex:'#3B82F6'},
+  {key:'vang', name:'vàng', hex:'#EAB308'},
+  {key:'xanhla', name:'xanh lá', hex:'#22C55E'},
+  {key:'cam', name:'cam', hex:'#F97316'},
+  {key:'tim', name:'tím', hex:'#A855F7'},
+  {key:'hong', name:'hồng', hex:'#EC4899'},
 ];
 const SHAPES=[
   {id:'circle', name:'hình tròn'},
@@ -686,72 +560,75 @@ function newRound1(){
       } else {
         b.classList.add('wrong'); playTry();
         document.getElementById('g1Feedback').textContent='💪 Chưa đúng, bé thử lại nhé!'; document.getElementById('g1Feedback').className='feedback try';
-        speak('Chưa đúng. Bé thử lại nhé! Cần tìm '+g1Target.shape.name+' màu '+g1Target.color.name);
+        playVoiceClips(['wrong_try', 'shape_'+g1Target.shape.id, 'mau', 'color_'+g1Target.color.key]);
         setTimeout(()=>b.classList.remove('wrong'),500);
       }
     });
     wrap.appendChild(b);
   });
-  speak(g1Text);
+  playVoiceClips(g1QuestionClips());
 }
-function speakG1(){ ensureAudio(); speak(g1Text); }
+function g1QuestionClips(){ return ['q1_open', 'shape_'+g1Target.shape.id, 'mau', 'color_'+g1Target.color.key, 'nhe']; }
+function speakG1(){ ensureAudio(); playVoiceClips(g1QuestionClips()); }
 
 /* ============ GAME 2: ANIMALS ============ */
 const ANIMALS=[
-  {name:'Chó', sound:'gâu gâu', speak:'Con chó kêu gâu gâu!', plan:'mammal', color:'#C68B4E', belly:'#F5E0C0', ear:'flop', nose:'round', tail:true, anim:'anim-bob', cry:'bark'},
-  {name:'Mèo', sound:'meo meo', speak:'Con mèo kêu meo meo!', plan:'mammal', color:'#F2A65A', belly:'#FDEBD0', ear:'point', nose:'pink', tail:true, anim:'anim-sway', cry:'meow'},
-  {name:'Bò', sound:'ụm bò', speak:'Con bò kêu ụm bò!', plan:'mammal', color:'#F1F5F9', belly:'#FBCFE8', ear:'horn', nose:'round', spots:true, anim:'anim-bob', cry:'moo'},
-  {name:'Trâu', sound:'ụm ò', speak:'Con trâu kêu ụm ò!', plan:'mammal', color:'#78716C', belly:'#D6D3D1', ear:'horn', nose:'long', anim:'anim-bob', cry:'moo', f:0.72},
-  {name:'Heo', sound:'ủn ỉn', speak:'Con heo kêu ủn ỉn!', plan:'mammal', color:'#F9A8D4', belly:'#FDE7F3', ear:'point', nose:'snout', tail:'curl', anim:'anim-bob', cry:'oink'},
-  {name:'Gà mái', sound:'cục tác', speak:'Con gà mái kêu cục tác!', plan:'bird', color:'#F8FAFC', belly:'#FEF3C7', crest:1, anim:'anim-peck', cry:'cluck'},
-  {name:'Gà trống', sound:'ò ó o', speak:'Gà trống gáy ò ó o!', plan:'bird', color:'#F59E0B', belly:'#FEF3C7', crest:1, feathers:'#0D9488', anim:'anim-peck', cry:'crow'},
-  {name:'Vịt', sound:'cạp cạp', speak:'Con vịt kêu cạp cạp!', plan:'bird', color:'#FDE047', belly:'#FEF9C3', bill:1, anim:'anim-sway', cry:'quack'},
-  {name:'Ngỗng', sound:'cạc cạc', speak:'Con ngỗng kêu cạc cạc!', plan:'bird', color:'#F1F5F9', belly:'#FFFFFF', bill:1, anim:'anim-sway', cry:'honk'},
-  {name:'Bồ câu', sound:'gù gù', speak:'Bồ câu kêu gù gù!', plan:'bird', color:'#94A3B8', belly:'#E2E8F0', anim:'anim-peck', cry:'coo'},
-  {name:'Ếch', sound:'ộp ộp', speak:'Con ếch kêu ộp ộp!', plan:'frog', color:'#4ADE80', belly:'#DCFCE7', anim:'anim-hop', cry:'croak'},
-  {name:'Sư tử', sound:'gầm gừ', speak:'Sư tử gầm gừ thật to!', plan:'mammal', color:'#F2B25C', belly:'#FBEED3', ear:'round', nose:'round', mane:'#B45309', anim:'anim-sway', cry:'roar'},
-  {name:'Hổ', sound:'gừ gừ', speak:'Con hổ gầm gừ gừ!', plan:'mammal', color:'#FB923C', belly:'#FFF1E0', ear:'round', nose:'round', stripes:true, anim:'anim-sway', cry:'roar', f:0.85},
-  {name:'Gấu', sound:'khừ khừ', speak:'Con gấu kêu khừ khừ!', plan:'mammal', color:'#96662B', belly:'#E3C188', ear:'round', nose:'round', anim:'anim-bob', cry:'growl'},
-  {name:'Sói', sound:'a hú', speak:'Con sói hú a hú!', plan:'mammal', color:'#9CA3AF', belly:'#E5E7EB', ear:'point', nose:'long', tail:true, anim:'anim-sway', cry:'howl'},
-  {name:'Cừu', sound:'be be', speak:'Con cừu kêu be be!', plan:'mammal', color:'#A8A29E', belly:'#E7E5E4', ear:'none', nose:'pink', wool:'#F8FAFC', anim:'anim-bob', cry:'baa'},
-  {name:'Dê', sound:'bê bê', speak:'Con dê kêu bê bê!', plan:'mammal', color:'#D6D3D1', belly:'#F5F5F4', ear:'horn', nose:'round', beard:true, anim:'anim-bob', cry:'baa', f:1.35},
-  {name:'Ngựa', sound:'hí hí', speak:'Con ngựa hí hí!', plan:'mammal', color:'#B07D4F', belly:'#EBCB9F', ear:'point', nose:'long', topmane:'#7C4A21', anim:'anim-bob', cry:'neigh'},
-  {name:'Lừa', sound:'hì hò', speak:'Con lừa kêu hì hò!', plan:'mammal', color:'#A8A29E', belly:'#E7E5E4', ear:'long', nose:'long', anim:'anim-bob', cry:'bray'},
-  {name:'Voi', sound:'pí po', speak:'Con voi kêu pí po thật to!', plan:'mammal', color:'#94A3B8', belly:'#CBD5E1', ear:'flop', nose:'trunk', anim:'anim-sway', cry:'trumpet'},
-  {name:'Khỉ', sound:'khẹc khẹc', speak:'Con khỉ kêu khẹc khẹc!', plan:'mammal', color:'#B08968', belly:'#EBD9B4', ear:'round', nose:'pink', tail:'curl', anim:'anim-sway', cry:'chatter'},
-  {name:'Cú mèo', sound:'cú cú', speak:'Cú mèo kêu cú cú!', plan:'bird', color:'#8D6E63', belly:'#D7CCC8', owl:1, anim:'anim-tilt', cry:'hoot'},
-  {name:'Chim', sound:'chíp chíp', speak:'Con chim hót chíp chíp!', plan:'bird', color:'#38BDF8', belly:'#E0F2FE', anim:'anim-hop', cry:'chirp'},
-  {name:'Ong', sound:'vo vo', speak:'Con ong kêu vo vo!', plan:'insect', color:'#FACC15', stripes:true, anim:'anim-flutter', cry:'buzz'},
-  {name:'Muỗi', sound:'vo ve', speak:'Con muỗi kêu vo ve!', plan:'insect', color:'#A8A29E', thin:true, anim:'anim-flutter', cry:'buzz', f:3.2},
-  {name:'Dế', sound:'rích rích', speak:'Con dế kêu rích rích!', plan:'insect', color:'#65A30D', long:true, anim:'anim-twitch', cry:'cricket'},
-  {name:'Rắn', sound:'xì xì', speak:'Con rắn kêu xì xì!', plan:'snake', color:'#22C55E', anim:'anim-slither', cry:'hiss'},
-  {name:'Chuột', sound:'chít chít', speak:'Con chuột kêu chít chít!', plan:'mammal', color:'#D6D3D1', belly:'#F5F0EA', ear:'round', nose:'pink', tail:'curl', anim:'anim-twitch', cry:'squeak'},
-  {name:'Sóc', sound:'chách chách', speak:'Con sóc kêu chách chách!', plan:'mammal', color:'#D97706', belly:'#FBE3C2', ear:'point', nose:'pink', tail:'curl', anim:'anim-twitch', cry:'chatter', f:1.3},
-  {name:'Cá heo', sound:'tách tách', speak:'Cá heo kêu tách tách!', plan:'dolphin', color:'#60A5FA', anim:'anim-swim', cry:'dolphin'},
+  {name:'Chó', sound:'gâu gâu', speak:'Con chó kêu gâu gâu!', plan:'mammal', color:'#C68B4E', belly:'#F5E0C0', ear:'flop', nose:'round', tail:true, anim:'anim-bob', snd:'dog.mp3', sd:1.16, cry:'bark'},
+  {name:'Mèo', sound:'meo meo', speak:'Con mèo kêu meo meo!', plan:'mammal', color:'#F2A65A', belly:'#FDEBD0', ear:'point', nose:'pink', tail:true, anim:'anim-sway', snd:'cat.mp3', sd:3.0, cry:'meow'},
+  {name:'Bò', sound:'ụm bò', speak:'Con bò kêu ụm bò!', plan:'mammal', color:'#F1F5F9', belly:'#FBCFE8', ear:'horn', nose:'round', spots:true, anim:'anim-bob', snd:'cow.mp3', sd:2.18, cry:'moo'},
+  {name:'Trâu', sound:'ụm ò', speak:'Con trâu kêu ụm ò!', plan:'mammal', color:'#78716C', belly:'#D6D3D1', ear:'horn', nose:'long', anim:'anim-bob', snd:'water-buffalo.mp3', sd:3.0, cry:'moo', f:0.72},
+  {name:'Heo', sound:'ủn ỉn', speak:'Con heo kêu ủn ỉn!', plan:'mammal', color:'#F9A8D4', belly:'#FDE7F3', ear:'point', nose:'snout', tail:'curl', anim:'anim-bob', snd:'pig.mp3', sd:3.0, cry:'oink'},
+  {name:'Gà mái', sound:'cục tác', speak:'Con gà mái kêu cục tác!', plan:'bird', color:'#F8FAFC', belly:'#FEF3C7', crest:1, anim:'anim-peck', snd:'hen.mp3', sd:3.0, cry:'cluck'},
+  {name:'Gà trống', sound:'ò ó o', speak:'Gà trống gáy ò ó o!', plan:'bird', color:'#F59E0B', belly:'#FEF3C7', crest:1, feathers:'#0D9488', anim:'anim-peck', snd:'rooster.mp3', sd:3.0, cry:'crow'},
+  {name:'Vịt', sound:'cạp cạp', speak:'Con vịt kêu cạp cạp!', plan:'bird', color:'#FDE047', belly:'#FEF9C3', bill:1, anim:'anim-sway', snd:'duck.mp3', sd:3.06, cry:'quack'},
+  {name:'Ngỗng', sound:'cạc cạc', speak:'Con ngỗng kêu cạc cạc!', plan:'bird', color:'#F1F5F9', belly:'#FFFFFF', bill:1, anim:'anim-sway', snd:'goose.mp3', sd:3.0, cry:'honk'},
+  {name:'Bồ câu', sound:'gù gù', speak:'Bồ câu kêu gù gù!', plan:'bird', color:'#94A3B8', belly:'#E2E8F0', anim:'anim-peck', snd:'pigeon.mp3', sd:3.0, cry:'coo'},
+  {name:'Ếch', sound:'ộp ộp', speak:'Con ếch kêu ộp ộp!', plan:'frog', color:'#4ADE80', belly:'#DCFCE7', anim:'anim-hop', snd:'frog.mp3', sd:1.97, cry:'croak'},
+  {name:'Sư tử', sound:'gầm gừ', speak:'Sư tử gầm gừ thật to!', plan:'mammal', color:'#F2B25C', belly:'#FBEED3', ear:'round', nose:'round', mane:'#B45309', anim:'anim-sway', snd:'lion.mp3', sd:3.0, cry:'roar'},
+  {name:'Hổ', sound:'gừ gừ', speak:'Con hổ gầm gừ gừ!', plan:'mammal', color:'#FB923C', belly:'#FFF1E0', ear:'round', nose:'round', stripes:true, anim:'anim-sway', snd:'tiger.mp3', sd:3.0, cry:'roar', f:0.85},
+  {name:'Gấu', sound:'khừ khừ', speak:'Con gấu kêu khừ khừ!', plan:'mammal', color:'#96662B', belly:'#E3C188', ear:'round', nose:'round', anim:'anim-bob', snd:'bear.mp3', sd:3.0, cry:'growl'},
+  {name:'Sói', sound:'a hú', speak:'Con sói hú a hú!', plan:'mammal', color:'#9CA3AF', belly:'#E5E7EB', ear:'point', nose:'long', tail:true, anim:'anim-sway', snd:'wolf.mp3', sd:3.0, cry:'howl'},
+  {name:'Cừu', sound:'be be', speak:'Con cừu kêu be be!', plan:'mammal', color:'#A8A29E', belly:'#E7E5E4', ear:'none', nose:'pink', wool:'#F8FAFC', anim:'anim-bob', snd:'sheep.mp3', sd:3.0, cry:'baa'},
+  {name:'Dê', sound:'bê bê', speak:'Con dê kêu bê bê!', plan:'mammal', color:'#D6D3D1', belly:'#F5F5F4', ear:'horn', nose:'round', beard:true, anim:'anim-bob', snd:'goat.mp3', sd:3.0, cry:'baa', f:1.35},
+  {name:'Ngựa', sound:'hí hí', speak:'Con ngựa hí hí!', plan:'mammal', color:'#B07D4F', belly:'#EBCB9F', ear:'point', nose:'long', topmane:'#7C4A21', anim:'anim-bob', snd:'horse.mp3', sd:0.9, cry:'neigh'},
+  {name:'Lừa', sound:'hì hò', speak:'Con lừa kêu hì hò!', plan:'mammal', color:'#A8A29E', belly:'#E7E5E4', ear:'long', nose:'long', anim:'anim-bob', snd:'donkey.mp3', sd:1.81, cry:'bray'},
+  {name:'Voi', sound:'pí po', speak:'Con voi kêu pí po thật to!', plan:'mammal', color:'#94A3B8', belly:'#CBD5E1', ear:'flop', nose:'trunk', anim:'anim-sway', snd:'elephant.mp3', sd:2.0, cry:'trumpet'},
+  {name:'Khỉ', sound:'khẹc khẹc', speak:'Con khỉ kêu khẹc khẹc!', plan:'mammal', color:'#B08968', belly:'#EBD9B4', ear:'round', nose:'pink', tail:'curl', anim:'anim-sway', snd:'monkey.mp3', sd:3.0, cry:'chatter'},
+  {name:'Cú mèo', sound:'cú cú', speak:'Cú mèo kêu cú cú!', plan:'bird', color:'#8D6E63', belly:'#D7CCC8', owl:1, anim:'anim-tilt', snd:'owl.mp3', sd:3.0, cry:'hoot'},
+  {name:'Chim', sound:'chíp chíp', speak:'Con chim hót chíp chíp!', plan:'bird', color:'#38BDF8', belly:'#E0F2FE', anim:'anim-hop', snd:'songbird.mp3', sd:3.0, cry:'chirp'},
+  {name:'Ong', sound:'vo vo', speak:'Con ong kêu vo vo!', plan:'insect', color:'#FACC15', stripes:true, anim:'anim-flutter', snd:'bee.mp3', sd:2.52, cry:'buzz'},
+  {name:'Muỗi', sound:'vo ve', speak:'Con muỗi kêu vo ve!', plan:'insect', color:'#A8A29E', thin:true, anim:'anim-flutter', cry:'buzz', f:3.2, snd:'mosquito.mp3', sd:3},
+  {name:'Dế', sound:'rích rích', speak:'Con dế kêu rích rích!', plan:'insect', color:'#65A30D', long:true, anim:'anim-twitch', snd:'cricket.mp3', sd:3.0, cry:'cricket'},
+  {name:'Rắn', sound:'xì xì', speak:'Con rắn kêu xì xì!', plan:'snake', color:'#22C55E', anim:'anim-slither', cry:'hiss', snd:'snake.mp3', sd:2.95},
+  {name:'Chuột', sound:'chít chít', speak:'Con chuột kêu chít chít!', plan:'mammal', color:'#D6D3D1', belly:'#F5F0EA', ear:'round', nose:'pink', tail:'curl', anim:'anim-twitch', snd:'mouse.mp3', sd:1.12, cry:'squeak'},
+  {name:'Sóc', sound:'chách chách', speak:'Con sóc kêu chách chách!', plan:'mammal', color:'#D97706', belly:'#FBE3C2', ear:'point', nose:'pink', tail:'curl', anim:'anim-twitch', snd:'squirrel.mp3', sd:3.2, cry:'chatter', f:1.3},
+  {name:'Cá heo', sound:'tách tách', speak:'Cá heo kêu tách tách!', plan:'dolphin', color:'#60A5FA', anim:'anim-swim', snd:'dolphin.mp3', sd:3.0, cry:'dolphin'},
 ];
 /* ===== HÌNH ĐỘNG CON VẬT: mỗi con một hình SVG tự vẽ, chuyển động liên tục =====
    Mắt nháy, đuôi vẫy, cánh vỗ, đầu gật/mổ, miệng há ra khi kêu (lớp .calling). */
 function svgOpen(){ return '<svg viewBox="0 0 120 120" aria-hidden="true">'; }
 function mammalSVG(a){
   let s=svgOpen();
-  if(a.mane) s+='<circle cx="60" cy="52" r="41" fill="'+a.mane+'"/>';
+  if(a.mane) s+='<circle cx="60" cy="52" r="41" fill="'+a.mane+'"/><g fill="'+a.mane+'"><circle cx="60" cy="11" r="7"/><circle cx="89" cy="21" r="7"/><circle cx="99" cy="48" r="7"/><circle cx="89" cy="79" r="7"/><circle cx="60" cy="92" r="7"/><circle cx="31" cy="79" r="7"/><circle cx="21" cy="48" r="7"/><circle cx="31" cy="21" r="7"/></g>';
   if(a.tail==='curl') s+='<path class="a-tail" d="M90 78 q20 -2 16 -22 q-3 -12 -14 -10" stroke="'+a.color+'" stroke-width="7" fill="none" stroke-linecap="round"/>';
   else if(a.tail) s+='<path class="a-tail" d="M92 82 q16 -2 14 -20" stroke="'+a.color+'" stroke-width="7" fill="none" stroke-linecap="round"/>';
-  if(a.ear==='point') s+='<path d="M38 32 L31 10 L52 22 Z" fill="'+a.color+'"/><path d="M82 32 L89 10 L68 22 Z" fill="'+a.color+'"/>';
+  if(a.ear==='point') s+='<path d="M38 32 L31 10 L52 22 Z" fill="'+a.color+'"/><path d="M82 32 L89 10 L68 22 Z" fill="'+a.color+'"/><path d="M39 28 L35 16 L47 23 Z" fill="#F9A8D4"/><path d="M81 28 L85 16 L73 23 Z" fill="#F9A8D4"/>';
   else if(a.ear==='round') s+='<circle cx="35" cy="28" r="11" fill="'+a.color+'"/><circle cx="85" cy="28" r="11" fill="'+a.color+'"/><circle cx="35" cy="28" r="5.5" fill="#F9A8D4"/><circle cx="85" cy="28" r="5.5" fill="#F9A8D4"/>';
   else if(a.ear==='flop') s+='<ellipse cx="29" cy="50" rx="9" ry="17" fill="'+a.color+'"/><ellipse cx="91" cy="50" rx="9" ry="17" fill="'+a.color+'"/>';
   else if(a.ear==='long') s+='<ellipse cx="40" cy="14" rx="7" ry="14" fill="'+a.color+'"/><ellipse cx="80" cy="14" rx="7" ry="14" fill="'+a.color+'"/><ellipse cx="40" cy="15" rx="3.5" ry="9" fill="#F9A8D4"/><ellipse cx="80" cy="15" rx="3.5" ry="9" fill="#F9A8D4"/>';
-  else if(a.ear==='horn') s+='<path d="M36 26 q-12 -2 -14 -13" stroke="#E7E5E4" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M84 26 q12 -2 14 -13" stroke="#E7E5E4" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="34" cy="32" r="8" fill="'+a.color+'"/><circle cx="86" cy="32" r="8" fill="'+a.color+'"/>';
+  else if(a.ear==='horn') s+='<path d="M36 26 q-12 -2 -14 -13" stroke="#E7E5E4" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M84 26 q12 -2 14 -13" stroke="#E7E5E4" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="34" cy="32" r="8" fill="'+a.color+'"/><circle cx="86" cy="32" r="8" fill="'+a.color+'"/>';
   s+='<ellipse cx="60" cy="84" rx="31" ry="23" fill="'+a.color+'"/>';
   s+='<ellipse cx="60" cy="90" rx="18" ry="13" fill="'+a.belly+'"/>';
+  if(a.stripes) s+='<g stroke="#7C2D12" stroke-width="3.5" stroke-linecap="round"><path d="M38 76 v14"/><path d="M82 76 v14"/></g>';
   s+='<g class="a-head">';
   s+='<circle cx="60" cy="52" r="27" fill="'+a.color+'"/>';
-  if(a.wool) s+='<g fill="'+a.wool+'"><circle cx="40" cy="32" r="9"/><circle cx="52" cy="26" r="10"/><circle cx="65" cy="26" r="10"/><circle cx="77" cy="32" r="9"/></g>';
-  if(a.topmane) s+='<path d="M44 30 q16 -12 32 0 l0 -6 q-16 -10 -32 0 Z" fill="'+a.topmane+'"/>';
+  if(a.wool) s+='<g fill="'+a.wool+'"><circle cx="40" cy="32" r="9"/><circle cx="52" cy="26" r="10"/><circle cx="65" cy="26" r="10"/><circle cx="77" cy="32" r="9"/><circle cx="34" cy="38" r="8"/><circle cx="84" cy="38" r="8"/></g>';
+  if(a.topmane) s+='<path d="M42 32 q18 -16 36 0 l0 -7 q-18 -13 -36 0 Z" fill="'+a.topmane+'"/>';
   if(a.stripes) s+='<g stroke="#7C2D12" stroke-width="3" stroke-linecap="round"><path d="M48 28 v7"/><path d="M60 26 v8"/><path d="M72 28 v7"/></g>';
   if(a.spots) s+='<ellipse cx="42" cy="38" rx="8" ry="5" fill="#475569"/><ellipse cx="80" cy="60" rx="6" ry="8" fill="#475569"/>';
   if(a.nose==='trunk'){
-    s+='<path class="a-trunk" d="M60 54 v30 q0 9 -9 9" stroke="'+a.color+'" stroke-width="11" fill="none" stroke-linecap="round"/>';
+    s+='<path class="a-trunk" d="M60 54 v30 q0 9 -9 9" stroke="'+a.color+'" stroke-width="13" fill="none" stroke-linecap="round"/>';
+    s+='<path d="M46 70 q-3 9 -11 11" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M74 70 q3 9 11 11" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>';
   } else if(a.nose==='snout'){
     s+='<ellipse cx="60" cy="62" rx="16" ry="11" fill="'+a.belly+'"/>';
     s+='<ellipse cx="60" cy="60" rx="10" ry="7" fill="#F472B6"/><circle cx="56" cy="60" r="2" fill="#9D174D"/><circle cx="64" cy="60" r="2" fill="#9D174D"/>';
@@ -766,25 +643,29 @@ function mammalSVG(a){
     s+='<ellipse class="a-mouth" cx="60" cy="68" rx="5" ry="2.6" fill="#7C2D12"/>';
   }
   if(a.beard) s+='<path d="M54 76 h12 l-6 9 Z" fill="#E7E5E4"/>';
-  s+='<circle class="a-eye" cx="47" cy="47" r="4.2" fill="#1F2937"/><circle class="a-eye" cx="73" cy="47" r="4.2" fill="#1F2937"/>';
-  s+='<circle cx="48.5" cy="45.5" r="1.4" fill="#fff"/><circle cx="74.5" cy="45.5" r="1.4" fill="#fff"/>';
-  s+='<circle cx="36" cy="60" r="4.6" fill="#F9A8D4" opacity=".55"/><circle cx="84" cy="60" r="4.6" fill="#F9A8D4" opacity=".55"/>';
+  s+='<circle class="a-eye" cx="47" cy="47" r="5.2" fill="#1F2937"/><circle class="a-eye" cx="73" cy="47" r="5.2" fill="#1F2937"/>';
+  s+='<circle cx="48.5" cy="45.5" r="1.9" fill="#fff"/><circle cx="74.5" cy="45.5" r="1.9" fill="#fff"/>';
+  s+='<circle cx="36" cy="60" r="5.6" fill="#F9A8D4" opacity=".65"/><circle cx="84" cy="60" r="5.6" fill="#F9A8D4" opacity=".65"/>';
   s+='</g></svg>';
   return s;
 }
 function birdSVG(a){
   let s=svgOpen();
-  if(a.feathers) s+='<g fill="'+a.feathers+'"><ellipse cx="24" cy="52" rx="6" ry="15" transform="rotate(-28 24 52)"/><ellipse cx="18" cy="64" rx="6" ry="13" transform="rotate(-48 18 64)"/></g>';
+  if(a.feathers) s+='<g><ellipse cx="24" cy="52" rx="6" ry="15" transform="rotate(-28 24 52)" fill="'+a.feathers+'"/><ellipse cx="18" cy="64" rx="6" ry="13" transform="rotate(-48 18 64)" fill="'+a.feathers+'"/><ellipse cx="30" cy="40" rx="5" ry="13" transform="rotate(-12 30 40)" fill="#22C55E"/></g>';
   s+='<ellipse class="a-wingl" cx="29" cy="74" rx="9" ry="16" fill="'+a.color+'"/>';
   s+='<ellipse class="a-wingr" cx="91" cy="74" rx="9" ry="16" fill="'+a.color+'"/>';
+  s+='<path d="M26 70 q4 6 2 12 M94 70 q-4 6 -2 12" stroke="rgba(0,0,0,.15)" stroke-width="2" fill="none" stroke-linecap="round"/>';
   s+='<ellipse cx="60" cy="78" rx="29" ry="24" fill="'+a.color+'"/>';
   s+='<ellipse cx="60" cy="84" rx="17" ry="13" fill="'+a.belly+'"/>';
   s+='<g class="a-head"><circle cx="60" cy="46" r="21" fill="'+a.color+'"/>';
-  if(a.crest) s+='<g fill="#EF4444"><circle cx="50" cy="26" r="6"/><circle cx="60" cy="22" r="7"/><circle cx="70" cy="26" r="6"/></g>';
-  if(a.owl) s+='<circle cx="51" cy="44" r="9" fill="#FEF3C7"/><circle cx="69" cy="44" r="9" fill="#FEF3C7"/>';
-  s+='<circle class="a-eye" cx="52" cy="44" r="'+(a.owl?5:3.6)+'" fill="#1F2937"/><circle class="a-eye" cx="68" cy="44" r="'+(a.owl?5:3.6)+'" fill="#1F2937"/>';
+  if(a.crest) s+='<g fill="#EF4444"><circle cx="46" cy="28" r="6"/><circle cx="55" cy="22" r="7.5"/><circle cx="65" cy="22" r="7.5"/><circle cx="74" cy="28" r="6"/></g>';
+  if(a.owl) s+='<circle cx="51" cy="44" r="9" fill="#FEF3C7"/><circle cx="69" cy="44" r="9" fill="#FEF3C7"/><path d="M44 28 L40 16 L54 24 Z" fill="'+a.color+'"/><path d="M76 28 L80 16 L66 24 Z" fill="'+a.color+'"/>';
+  s+='<circle class="a-eye" cx="52" cy="44" r="'+(a.owl?5.8:4.5)+'" fill="#1F2937"/><circle class="a-eye" cx="68" cy="44" r="'+(a.owl?5.8:4.5)+'" fill="#1F2937"/>';
+  s+='<circle cx="53.5" cy="42" r="1.5" fill="#fff"/><circle cx="69.5" cy="42" r="1.5" fill="#fff"/>';
+  s+='<circle cx="42" cy="55" r="4.2" fill="#F9A8D4" opacity=".55"/><circle cx="78" cy="55" r="4.2" fill="#F9A8D4" opacity=".55"/>';
   if(a.bill){ s+='<ellipse cx="60" cy="54" rx="13" ry="6" fill="#F59E0B"/><ellipse class="a-beaklo" cx="60" cy="59" rx="9" ry="3.5" fill="#D97706"/>'; }
   else { s+='<polygon points="53,50 67,50 60,59" fill="#F59E0B"/><polygon class="a-beaklo" points="55,58 65,58 60,64" fill="#D97706"/>'; }
+  if(a.crest) s+='<path d="M60 62 q-5 2 -4 9 q1 6 4 6 q3 0 4 -6 q1 -7 -4 -9Z" fill="#EF4444"/>';
   s+='</g>';
   s+='<path d="M50 102 v6 M70 102 v6" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>';
   s+='</svg>';
@@ -794,21 +675,27 @@ function frogSVG(a){
   let s=svgOpen();
   s+='<ellipse cx="60" cy="82" rx="34" ry="22" fill="'+a.color+'"/>';
   s+='<ellipse cx="60" cy="88" rx="19" ry="12" fill="'+a.belly+'"/>';
+  s+='<ellipse cx="52" cy="84" rx="6" ry="4" fill="#fff" opacity=".35"/>';
+  s+='<ellipse cx="34" cy="100" rx="9" ry="5" fill="'+a.color+'"/><ellipse cx="86" cy="100" rx="9" ry="5" fill="'+a.color+'"/>';
   s+='<g class="a-head"><ellipse cx="60" cy="56" rx="35" ry="24" fill="'+a.color+'"/>';
   s+='<circle cx="40" cy="34" r="10" fill="'+a.color+'"/><circle cx="80" cy="34" r="10" fill="'+a.color+'"/>';
   s+='<circle cx="40" cy="34" r="7" fill="#fff"/><circle cx="80" cy="34" r="7" fill="#fff"/>';
   s+='<circle class="a-eye" cx="40" cy="35" r="3.8" fill="#1F2937"/><circle class="a-eye" cx="80" cy="35" r="3.8" fill="#1F2937"/>';
+  s+='<circle cx="41.5" cy="33" r="1.6" fill="#fff"/><circle cx="81.5" cy="33" r="1.6" fill="#fff"/>';
   s+='<path d="M38 60 q22 12 44 0" stroke="#166534" stroke-width="3" fill="none" stroke-linecap="round"/>';
   s+='<ellipse class="a-mouth" cx="60" cy="66" rx="10" ry="3" fill="#7C2D12"/>';
-  s+='<circle cx="34" cy="56" r="4.6" fill="#F9A8D4" opacity=".6"/><circle cx="86" cy="56" r="4.6" fill="#F9A8D4" opacity=".6"/>';
+  s+='<circle cx="34" cy="56" r="5.4" fill="#F9A8D4" opacity=".65"/><circle cx="86" cy="56" r="5.4" fill="#F9A8D4" opacity=".65"/>';
   s+='</g></svg>';
   return s;
 }
 function snakeSVG(a){
   let s=svgOpen();
   s+='<path d="M12 94 q12 -24 27 -8 q13 14 27 0 q9 -9 18 -4" stroke="'+a.color+'" stroke-width="13" fill="none" stroke-linecap="round"/>';
-  s+='<ellipse cx="94" cy="76" rx="14" ry="11" fill="'+a.color+'"/>';
-  s+='<circle class="a-eye" cx="90" cy="72" r="2.6" fill="#1F2937"/><circle class="a-eye" cx="99" cy="72" r="2.6" fill="#1F2937"/>';
+  s+='<g fill="#15803D"><circle cx="26" cy="82" r="3.2"/><circle cx="46" cy="88" r="3.2"/><circle cx="64" cy="85" r="3.2"/><circle cx="80" cy="79" r="3.2"/></g>';
+  s+='<ellipse cx="94" cy="76" rx="16" ry="13" fill="'+a.color+'"/>';
+  s+='<circle class="a-eye" cx="90" cy="72" r="3.4" fill="#1F2937"/><circle class="a-eye" cx="99" cy="72" r="3.4" fill="#1F2937"/>';
+  s+='<circle cx="91" cy="70.5" r="1.2" fill="#fff"/><circle cx="100" cy="70.5" r="1.2" fill="#fff"/>';
+  s+='<path d="M88 80 q6 4 12 0" stroke="#166534" stroke-width="2" fill="none" stroke-linecap="round"/>';
   s+='<path class="a-tongue" d="M107 79 h9 m0 0 l5 -3.4 m-5 3.4 l5 3.4" stroke="#EF4444" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
   s+='</svg>';
   return s;
@@ -820,13 +707,17 @@ function insectSVG(a){
   if(a.long){
     s+='<ellipse cx="58" cy="76" rx="30" ry="15" fill="'+a.color+'"/>';
     s+='<circle cx="88" cy="68" r="12" fill="'+a.color+'"/>';
-    s+='<circle class="a-eye" cx="91" cy="65" r="3" fill="#1F2937"/>';
+    s+='<circle class="a-eye" cx="91" cy="65" r="3.8" fill="#1F2937"/>';
+    s+='<circle cx="92" cy="63.5" r="1.3" fill="#fff"/>';
     s+='<path class="a-ant" d="M92 58 q8 -14 20 -16 M86 56 q2 -13 12 -19" stroke="'+a.color+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+    s+='<path d="M36 82 q-12 4 -10 16 M80 82 q12 4 10 16" stroke="'+a.color+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
   } else {
     s+='<ellipse cx="60" cy="76" rx="19" ry="23" fill="'+a.color+'"/>';
-    if(a.stripes) s+='<path d="M46 66 h28 M48 80 h24" stroke="#374151" stroke-width="6" stroke-linecap="round"/>';
+    if(a.stripes) s+='<path d="M46 66 h28 M48 80 h24 M50 92 h20" stroke="#374151" stroke-width="6" stroke-linecap="round"/>';
     s+='<circle cx="60" cy="46" r="14" fill="'+a.color+'"/>';
-    s+='<circle class="a-eye" cx="55" cy="44" r="3" fill="#1F2937"/><circle class="a-eye" cx="65" cy="44" r="3" fill="#1F2937"/>';
+    s+='<circle class="a-eye" cx="55" cy="44" r="3.8" fill="#1F2937"/><circle class="a-eye" cx="65" cy="44" r="3.8" fill="#1F2937"/>';
+    s+='<circle cx="56" cy="42.5" r="1.3" fill="#fff"/><circle cx="66" cy="42.5" r="1.3" fill="#fff"/>';
+    s+='<path d="M55 54 q5 4 10 0" stroke="#374151" stroke-width="2" fill="none" stroke-linecap="round"/>';
     s+='<path class="a-ant" d="M54 34 q-4 -8 -10 -10 M66 34 q4 -8 10 -10" stroke="#374151" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
     if(a.thin) s+='<path d="M60 58 v14" stroke="#57534E" stroke-width="2.4" stroke-linecap="round"/>';
   }
@@ -836,11 +727,13 @@ function insectSVG(a){
 function dolphinSVG(a){
   let s=svgOpen();
   s+='<path d="M14 80 Q26 46 62 40 Q94 36 108 54 Q96 62 74 62 Q44 62 30 84 Q20 94 14 80Z" fill="'+a.color+'"/>';
+  s+='<ellipse cx="58" cy="70" rx="22" ry="7" fill="#BFDBFE" opacity=".7" transform="rotate(-8 58 70)"/>';
   s+='<polygon points="52,42 62,28 70,42" fill="'+a.color+'"/>';
   s+='<ellipse class="a-fin" cx="52" cy="66" rx="11" ry="5" fill="#2563EB"/>';
-  s+='<circle class="a-eye" cx="90" cy="50" r="3.2" fill="#1F2937"/>';
-  s+='<path d="M100 56 q5 3 3 7" stroke="#1D4ED8" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
-  s+='<circle class="a-bub" cx="104" cy="34" r="3" fill="#7DD3FC"/><circle class="a-bub" cx="112" cy="26" r="2.2" fill="#7DD3FC"/>';
+  s+='<circle class="a-eye" cx="90" cy="50" r="4" fill="#1F2937"/>';
+  s+='<circle cx="91.5" cy="48.5" r="1.4" fill="#fff"/>';
+  s+='<path d="M94 54 q9 8 17 1" stroke="#1D4ED8" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  s+='<circle class="a-bub" cx="104" cy="34" r="3" fill="#7DD3FC"/><circle class="a-bub" cx="112" cy="26" r="2.2" fill="#7DD3FC"/><circle class="a-bub" cx="96" cy="30" r="2.4" fill="#7DD3FC"/>';
   s+='</svg>';
   return s;
 }
@@ -906,7 +799,29 @@ function cryNoise(o){
 }
 const CRY_DUR={bark:.55,meow:.55,moo:1.0,oink:.32,cluck:.42,crow:.9,quack:.5,honk:.6,coo:.65,croak:.5,roar:.95,growl:.8,baa:.6,neigh:.85,bray:.8,trumpet:.75,chatter:.55,hoot:.75,chirp:.42,buzz:.95,cricket:.5,hiss:.8,squeak:.32,howl:1.1,dolphin:.55};
 /* Phát tiếng kêu của con vật; trả về độ dài tiếng kêu (giây) để đồng bộ miệng há + lời khen */
+/* Tiếng kêu THẬT: mỗi con vật có 1 file thu âm thật trong thư mục sounds/
+   (tải từ Wikimedia Commons, giấy phép tự do — xem sounds/SOURCES.md).
+   playCry() phát file thật trước; nếu file lỗi/không phát được thì
+   dùng lại tiếng tổng hợp cũ (playSynthCry) làm dự phòng.
+   Muỗi và Rắn chưa có bản thu thật phù hợp nên vẫn dùng tiếng tổng hợp:
+   muỗi là tiếng vo ve thuần, rắn là tiếng khè bằng nhiễu trắng. */
+let cryAudio=null;
 function playCry(a){
+  ensureAudio();
+  if(a.snd && soundOn){
+    try{
+      if(cryAudio){ try{ cryAudio.pause(); }catch(e){} cryAudio=null; }
+      const au=new Audio('sounds/'+a.snd);
+      au.volume=speechVolume;
+      cryAudio=au;
+      const p=au.play();
+      if(p && p.catch) p.catch(function(){ cryAudio=null; playSynthCry(a); });
+      return a.sd||1.2;
+    }catch(e){ return playSynthCry(a); }
+  }
+  return playSynthCry(a);
+}
+function playSynthCry(a){
   ensureAudio();
   const dur=CRY_DUR[a.cry]||0.6;
   if(!soundOn || !audioCtx) return dur;
@@ -959,21 +874,21 @@ function newRound2(){
         const d=playCry(a);
         setTimeout(()=>b.classList.remove('calling'), Math.round(d*1000));
         document.getElementById('g2Feedback').textContent='🎉 Đúng rồi! Đó là con '+a.name+'!'; document.getElementById('g2Feedback').className='feedback good';
-        setTimeout(()=>speak(a.speak), Math.round(d*900));
-        setTimeout(()=>celebrate(newRound2), Math.round(d*1000)+450);
+        setTimeout(()=>playVoiceClip('speak_'+ANIMALS.indexOf(a)), Math.round(d*900));
+        setTimeout(()=>celebrate(newRound2), Math.round(d*900)+2500);
       } else {
         b.classList.add('wrong'); playTry();
         document.getElementById('g2Feedback').textContent='💪 Chưa phải, bé nghe kỹ lại nhé!'; document.getElementById('g2Feedback').className='feedback try';
-        speak('Chưa phải. '+g2Text);
-        setTimeout(()=>{ if(g2Target) playCry(g2Target); },1500);
+        playVoiceClips(['not_quite', 'q2_open', 'cry_'+ANIMALS.indexOf(g2Target)]);
+        setTimeout(()=>{ if(g2Target) playCry(g2Target); },2600);
         setTimeout(()=>b.classList.remove('wrong'),500);
       }
     });
     wrap.appendChild(b);
   });
-  speak(g2Text);
+  playVoiceClips(['q2_open', 'cry_'+ANIMALS.indexOf(g2Target)]);
   const asked=g2Target;
-  setTimeout(()=>{ if(currentGame===2 && g2Target===asked) playCry(asked); },1100);
+  setTimeout(()=>{ if(currentGame===2 && g2Target===asked) playCry(asked); },2400);
 }
 // explore grid
 (function buildExplore(){
@@ -987,7 +902,7 @@ function newRound2(){
       b.classList.add('calling');
       const d=playCry(a);
       setTimeout(()=>b.classList.remove('calling'), Math.round(d*1000));
-      setTimeout(()=>speak(a.speak), Math.round(d*900));
+      setTimeout(()=>playVoiceClip('speak_'+ANIMALS.indexOf(a)), Math.round(d*900));
     });
     grid.appendChild(b);
   });
@@ -995,13 +910,13 @@ function newRound2(){
 
 /* ============ GAME 3: COUNTING ============ */
 const COUNT_OBJECTS=[
-  {emoji:'🍎', name:'quả táo', plural:'quả táo'},
-  {emoji:'⭐', name:'ngôi sao', plural:'ngôi sao'},
-  {emoji:'🍓', name:'quả dâu', plural:'quả dâu'},
-  {emoji:'🐠', name:'con cá', plural:'con cá'},
-  {emoji:'🎈', name:'quả bóng', plural:'quả bóng'},
-  {emoji:'🍊', name:'quả cam', plural:'quả cam'},
-  {emoji:'🦋', name:'con bướm', plural:'con bướm'},
+  {key:'tao', emoji:'🍎', name:'quả táo', plural:'quả táo'},
+  {key:'sao', emoji:'⭐', name:'ngôi sao', plural:'ngôi sao'},
+  {key:'dau', emoji:'🍓', name:'quả dâu', plural:'quả dâu'},
+  {key:'ca', emoji:'🐠', name:'con cá', plural:'con cá'},
+  {key:'bong', emoji:'🎈', name:'quả bóng', plural:'quả bóng'},
+  {key:'cam', emoji:'🍊', name:'quả cam', plural:'quả cam'},
+  {key:'buom', emoji:'🦋', name:'con bướm', plural:'con bướm'},
 ];
 const NUM_WORDS=['','một','hai','ba','bốn','năm','sáu','bảy','tám','chín','mười','mười một','mười hai','mười ba','mười bốn','mười lăm','mười sáu','mười bảy','mười tám','mười chín','hai mươi'];
 let g3Target=0, g3Obj=null, g3Text='', g3Tapped=0;
@@ -1019,7 +934,7 @@ function newRound3(){
     onTap(b, ()=>{
       if(counted) return; counted=true; ensureAudio();
       g3Tapped++; playCount(g3Tapped); b.classList.add('tapped');
-      speak(NUM_WORDS[g3Tapped]);
+      playVoiceClip('num_'+g3Tapped);
       b.innerHTML=g3Obj.emoji+'<span style="position:absolute; margin-top:-52px; margin-left:44px; background:#EF4444; color:white; font-size:14px; width:24px; height:24px; border-radius:999px; display:grid; place-items:center; font-weight:800">'+g3Tapped+'</span>';
       b.style.position='relative';
     });
@@ -1039,30 +954,30 @@ function newRound3(){
       if(n===g3Target){
         b.classList.add('correct'); playPop();
         document.getElementById('g3Feedback').textContent='🎉 Đúng rồi! Có '+n+' '+g3Obj.plural+'!'; document.getElementById('g3Feedback').className='feedback good';
-        speak('Đúng rồi! Có '+NUM_WORDS[n]+' '+g3Obj.plural+'!');
-        setTimeout(()=>celebrate(newRound3),700);
+        playVoiceClips(['correct_have', 'num_'+n, 'obj_'+g3Obj.key]);
+        setTimeout(()=>celebrate(newRound3),2600);
       } else {
         b.classList.add('wrong'); playTry();
         document.getElementById('g3Feedback').textContent='💪 Bé đếm lại từng hình nhé!'; document.getElementById('g3Feedback').className='feedback try';
-        speak('Chưa đúng. Bé chạm vào từng hình để đếm lại nhé!');
+        playVoiceClip('wrong_count');
         setTimeout(()=>b.classList.remove('wrong'),500);
       }
     });
     wrap.appendChild(b);
   });
-  speak(g3Text);
+  playVoiceClips(['q3_open', 'obj_'+g3Obj.key]);
 }
-function speakG3(){ ensureAudio(); speak(g3Text); }
+function speakG3(){ ensureAudio(); playVoiceClips(['q3_open', 'obj_'+g3Obj.key]); }
 // number strip 1-20
 (function buildNumStrip(){
   const strip=document.getElementById('numStrip');
   for(let i=1;i<=20;i++){
     const b=document.createElement('button'); b.textContent=i;
-    onTap(b, ()=>{ ensureAudio(); playCount(i); speak(NUM_WORDS[i]+'! Số '+i); });
+    onTap(b, ()=>{ ensureAudio(); playCount(i); playVoiceClips(['num_'+i, 'so', 'num_'+i]); });
     strip.appendChild(b);
   }
 })();
-function speakG2(){ ensureAudio(); speak(g2Text); if(g2Target) setTimeout(()=>playCry(g2Target),1100); }
+function speakG2(){ ensureAudio(); playVoiceClips(['q2_open', 'cry_'+ANIMALS.indexOf(g2Target)]); if(g2Target) setTimeout(()=>playCry(g2Target),2400); }
 </script>
 </body>
 </html>

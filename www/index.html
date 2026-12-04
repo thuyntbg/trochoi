@@ -28,6 +28,12 @@
   .stars{display:flex; align-items:center; gap:8px; background:var(--card); border:3px solid #FDE68A; padding:8px 16px; border-radius:999px; font-weight:800; font-size:20px; box-shadow:0 4px 0 rgba(0,0,0,.06)}
   .stars span{font-size:24px}
   .sound-btn{background:var(--card); border:3px solid #E2E8F0; width:52px; height:52px; border-radius:999px; font-size:24px; display:grid; place-items:center; box-shadow:0 4px 0 rgba(0,0,0,.06)}
+  .hud-right{display:flex; align-items:center; gap:10px}
+  .vol-ctl{display:flex; align-items:center; gap:6px; background:var(--card); border:3px solid #E2E8F0; padding:4px; border-radius:999px; box-shadow:0 4px 0 rgba(0,0,0,.06)}
+  .vol-btn{width:44px; height:44px; min-height:44px; border-radius:999px; background:#FFFBEB; border:2px solid #FDE68A; color:#92400E; font-size:24px; font-weight:800; display:grid; place-items:center; line-height:1; padding:0}
+  @media (prefers-color-scheme: dark){.vol-btn{background:#451A03; color:#FDE68A; border-color:#92400E}}
+  .vol-btn:active{transform:scale(.92)}
+  .vol-label{font-weight:800; font-size:15px; min-width:46px; text-align:center}
   /* HOME */
   .hero{text-align:center; padding:10px 6px 18px}
   .hero-emoji{font-size:64px; line-height:1; animation:float 2.6s ease-in-out infinite}
@@ -57,10 +63,6 @@
   .voice-card .v-status b{color:#16A34A}
   .voice-test-btn{background:#EC4899; color:white; font-weight:800; font-size:17px; padding:12px 20px; border-radius:999px; min-height:52px; box-shadow:0 4px 0 rgba(0,0,0,.12)}
   .voice-test-btn:active{transform:scale(.96)}
-  .voice-list{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; width:100%}
-  .voice-chip{background:#FDF2F8; border:3px solid #FBCFE8; color:var(--ink); font-weight:700; font-size:15px; padding:10px 14px; border-radius:999px; min-height:48px}
-  .voice-chip.active{background:#EC4899; border-color:#EC4899; color:white}
-  .voice-chip:active{transform:scale(.95)}
   .voice-hint{font-size:14px; color:var(--muted); font-weight:600; margin:10px 0 0; line-height:1.5; width:100%}
   /* GAME SHELL */
   .hidden{display:none !important}
@@ -89,12 +91,64 @@
   /* ANIMALS */
   .animal-options{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:20px}
   @media(max-width:480px){.animal-options{grid-template-columns:repeat(3,1fr); gap:10px}}
-  .animal-btn{background:var(--card); border:4px solid #F1F5F9; border-radius:24px; padding:16px 6px 12px; box-shadow:0 6px 0 rgba(0,0,0,.06); display:flex; flex-direction:column; align-items:center; gap:4px; min-height:132px; justify-content:center}
+  .animal-btn{background:var(--card); border:4px solid #F1F5F9; border-radius:24px; padding:14px 6px 12px; box-shadow:0 6px 0 rgba(0,0,0,.06); display:flex; flex-direction:column; align-items:center; gap:4px; min-height:152px; justify-content:center}
   .animal-btn:active{transform:scale(.96)}
   .animal-btn .a-emoji{font-size:56px; line-height:1}
   .animal-btn .a-name{font-weight:800; font-size:18px}
   .animal-btn.correct{border-color:#22C55E; background:#F0FDF4; animation:pop .5s}
   .animal-btn.wrong{animation:shake .45s}
+  /* HÌNH ĐỘNG CON VẬT (SVG tự vẽ, chuyển động liên tục) */
+  .animal-art{display:block; line-height:0; margin:0 auto}
+  .animal-art svg{width:100%; height:100%; overflow:visible; display:block}
+  .animal-btn .animal-art{width:98px; height:90px}
+  .explore-btn .animal-art{width:60px; height:55px}
+  .animal-art .a-eye{transform-box:fill-box; transform-origin:center; animation:aBlink 4.4s infinite}
+  @keyframes aBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+  .animal-art .a-head{transform-box:fill-box; transform-origin:50% 90%; animation:aHeadBob 3.2s ease-in-out infinite}
+  @keyframes aHeadBob{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+  .anim-peck .a-head{animation:aPeck var(--ad,1.2s) ease-in-out infinite}
+  @keyframes aPeck{0%,52%,100%{transform:rotate(0)}68%{transform:rotate(10deg) translateY(2px)}}
+  .animal-art .a-mouth{transform-box:fill-box; transform-origin:center top; transform:scaleY(.45)}
+  .calling .a-mouth{animation:aMouth .26s ease-in-out infinite alternate}
+  @keyframes aMouth{from{transform:scaleY(.5)}to{transform:scaleY(3)}}
+  .animal-art .a-beaklo{transform-box:fill-box; transform-origin:center top}
+  .calling .a-beaklo{animation:aBeak .26s ease-in-out infinite alternate}
+  @keyframes aBeak{from{transform:rotate(0deg)}to{transform:rotate(24deg)}}
+  .animal-art .a-tail{transform-box:fill-box; transform-origin:0% 100%; animation:aWag .5s ease-in-out infinite alternate}
+  @keyframes aWag{from{transform:rotate(-11deg)}to{transform:rotate(17deg)}}
+  .animal-art .a-fin{transform-box:fill-box; transform-origin:100% 50%; animation:aWag .55s ease-in-out infinite alternate}
+  .animal-art .a-wingl{transform-box:fill-box; transform-origin:100% 25%; animation:aFlapL 1.15s ease-in-out infinite alternate}
+  .animal-art .a-wingr{transform-box:fill-box; transform-origin:0% 25%; animation:aFlapR 1.15s ease-in-out infinite alternate}
+  @keyframes aFlapL{from{transform:rotate(7deg)}to{transform:rotate(-17deg)}}
+  @keyframes aFlapR{from{transform:rotate(-7deg)}to{transform:rotate(17deg)}}
+  .anim-flutter .a-wingl,.anim-flutter .a-wingr{animation-duration:.13s}
+  .animal-art .a-trunk{transform-box:fill-box; transform-origin:center top; animation:aSwayX 2.6s ease-in-out infinite alternate}
+  .animal-art .a-ant{transform-box:fill-box; transform-origin:center bottom; animation:aWag 1s ease-in-out infinite alternate}
+  @keyframes aSwayX{from{transform:rotate(-4.5deg)}to{transform:rotate(4.5deg)}}
+  .animal-art .a-tongue{transform-box:fill-box; transform-origin:0% 50%; animation:aTongue 1.7s ease-in-out infinite}
+  @keyframes aTongue{0%,55%,100%{transform:scaleX(.15)}70%,86%{transform:scaleX(1)}}
+  .animal-art .a-bub{animation:aBub 2.3s ease-in infinite}
+  @keyframes aBub{0%{transform:translateY(5px); opacity:0}25%{opacity:.85}100%{transform:translateY(-13px); opacity:0}}
+  .anim-bob{animation:wBob var(--ad,2s) ease-in-out infinite}
+  @keyframes wBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .anim-hop{animation:wHop var(--ad,1.3s) ease-in-out infinite}
+  @keyframes wHop{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-10px) scale(.97,1.03)}55%{transform:translateY(0) scale(1.05,.93)}}
+  .anim-sway{animation:wSway var(--ad,2.6s) ease-in-out infinite}
+  @keyframes wSway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+  .anim-tilt{animation:wSway var(--ad,3.2s) ease-in-out infinite}
+  .anim-flutter{animation:wFlutter var(--ad,.8s) ease-in-out infinite}
+  @keyframes wFlutter{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-5px)}55%{transform:translate(-2px,-2px)}80%{transform:translate(1px,-6px)}}
+  .anim-swim{animation:wSwim var(--ad,2s) ease-in-out infinite}
+  @keyframes wSwim{0%,100%{transform:translateX(-4px) rotate(-2deg)}50%{transform:translateX(4px) rotate(2deg)}}
+  .anim-slither{animation:wSlither var(--ad,2s) ease-in-out infinite}
+  @keyframes wSlither{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+  .anim-twitch{animation:wTwitch var(--ad,.95s) ease-in-out infinite}
+  @keyframes wTwitch{0%,78%,100%{transform:rotate(0)}84%{transform:rotate(-3.4deg)}90%{transform:rotate(3.4deg)}96%{transform:rotate(-2deg)}}
+  .calling .animal-art{animation:aCallBounce .28s ease-in-out infinite alternate}
+  @keyframes aCallBounce{from{transform:translateY(0) scale(1)}to{transform:translateY(-6px) scale(1.06)}}
+  @media (prefers-reduced-motion: reduce){
+    .animal-art,.animal-art .a-eye,.animal-art .a-head,.animal-art .a-tail,.animal-art .a-fin,.animal-art .a-wingl,.animal-art .a-wingr,.animal-art .a-trunk,.animal-art .a-ant,.animal-art .a-tongue,.animal-art .a-bub{animation:none !important}
+  }
   .section-title{font-size:20px; font-weight:800; margin:22px 0 12px; display:flex; align-items:center; gap:8px}
   .explore-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
   @media(max-width:520px){.explore-grid{grid-template-columns:repeat(4,1fr)}}
@@ -134,6 +188,7 @@
   .feedback{min-height:28px; text-align:center; font-size:19px; font-weight:800; margin-top:14px}
   .feedback.good{color:#16A34A} .feedback.try{color:#D97706}
   footer{text-align:center; color:var(--muted); font-size:13px; font-weight:600; padding:18px 10px 0; line-height:1.5}
+  .version-line{text-align:center; color:var(--muted); font-size:13px; font-weight:600; margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -141,7 +196,14 @@
   <!-- HUD -->
   <div class="hud">
     <div class="stars" aria-label="Số sao bé đã được">⭐ <span id="starCount">0</span> sao</div>
-    <button class="sound-btn" id="soundToggle" aria-label="Bật tắt tiếng">🔊</button>
+    <div class="hud-right">
+      <div class="vol-ctl" aria-label="Chỉnh âm lượng giọng cô đọc">
+        <button class="vol-btn" id="volDown" aria-label="Giảm âm lượng giọng đọc">−</button>
+        <span class="vol-label" id="volLabel">100%</span>
+        <button class="vol-btn" id="volUp" aria-label="Tăng âm lượng giọng đọc">+</button>
+      </div>
+      <button class="sound-btn" id="soundToggle" aria-label="Bật tắt tiếng">🔊</button>
+    </div>
   </div>
 
   <!-- HOME -->
@@ -185,10 +247,9 @@
         <p class="v-status" id="voiceStatus">Đang tìm giọng tiếng Việt trên máy…</p>
       </div>
       <button class="voice-test-btn" id="voiceTestBtn">▶ Nghe thử giọng cô</button>
-      <div class="voice-list" id="voiceList"></div>
-      <p class="voice-hint" id="voiceHint"></p>
+      <p class="voice-hint">Giọng cô được cố định là giọng nữ miền Bắc — ba mẹ không cần chọn gì thêm, mở trò chơi là cô đọc ngay.</p>
     </div>
-    <footer>Trò chơi cho bé 3–4 tuổi • Nút bấm thật to, không quảng cáo, không cần mạng khi chơi</footer>
+    <p class="version-line" id="appVersion"></p>
   </section>
 
   <!-- GAME 1: COLORS & SHAPES -->
@@ -257,8 +318,15 @@
 <div id="confetti"></div>
 
 <script>
+/* Số phiên bản của app — nguồn duy nhất cho dòng "Phiên bản …" ở cuối màn hình
+   chính. Mỗi lần build bản mới chỉ cần tăng số này (khớp với bản phát hành APK)
+   là số hiển thị tự cập nhật theo. */
+var APP_VERSION = "1.0.10";
+document.getElementById('appVersion').textContent = 'Phiên bản ' + APP_VERSION;
+
 let stars = 0;
 let soundOn = true;
+let speechVolume = 1;   // âm lượng giọng đọc: mặc định mức to nhất (100%), chỉnh bằng nút − / + cạnh nút loa
 let audioCtx = null;
 let currentGame = 0;
 let pendingNext = null;
@@ -292,11 +360,9 @@ function playCount(n){ ensureAudio(); tone(400+n*50,0.15,'sine',0.2); }
    - Giọng nam (Nam Minh…) bị trừ điểm nặng, chỉ dùng khi máy không còn giọng nào khác.
    - Giọng chuẩn Bắc / Hà Nội được cộng thêm điểm; giọng miền Nam bị trừ nhẹ.
    Nhờ vậy trên hầu hết máy, bé sẽ nghe đúng giọng cô giáo miền Bắc.
-   Thêm hai lớp dự phòng khi máy tự chọn vẫn ra giọng nam:
-   - Trang chủ liệt kê mọi giọng tiếng Việt trên máy (gắn nhãn giọng nam/nữ)
-     để ba mẹ chạm nghe thử và tự chọn giọng nữ cho cô.
-   - Nếu giọng đang dùng bị nhận diện là giọng nam, lúc đọc sẽ nâng tông
-     lên cao (pitch 1.6) cho bớt trầm, dễ nghe hơn với bé. */
+   Giọng cô được CỐ ĐỊNH theo bộ chấm điểm này — ba mẹ không cần chọn gì cả.
+   Nếu máy chỉ có giọng nam, lúc đọc sẽ nâng tông lên cao (pitch 1.6)
+   cho bớt trầm, dễ nghe hơn với bé. */
 let viVoice = null;
 function scoreViVoice(v){
   const name = (v.name||'').toLowerCase();
@@ -339,8 +405,6 @@ function voiceGender(v){
   return '';
 }
 let viVoices = [];
-let chosenVoice = null;   // giọng ba mẹ tự chọn trong danh sách; để trống thì máy tự chọn giọng nữ tốt nhất
-function activeVoice(){ return chosenVoice || viVoice; }
 function pickViVoice(){
   if(!window.speechSynthesis) return null;
   const voices = window.speechSynthesis.getVoices() || [];
@@ -348,40 +412,8 @@ function pickViVoice(){
   let best = null, bestScore = -1000;
   viVoices.forEach(function(v){ const sc = scoreViVoice(v); if(sc > bestScore){ bestScore = sc; best = v; } });
   viVoice = best;
-  if(chosenVoice && viVoices.indexOf(chosenVoice) === -1) chosenVoice = null;
   updateVoiceStatus();
-  renderVoiceList();
   return viVoice;
-}
-function renderVoiceList(){
-  const wrap = document.getElementById('voiceList');
-  const hint = document.getElementById('voiceHint');
-  if(!wrap) return;
-  wrap.innerHTML = '';
-  const av = activeVoice();
-  viVoices.forEach(function(v){
-    const b = document.createElement('button');
-    b.className = 'voice-chip' + (av === v ? ' active' : '');
-    const g = voiceGender(v);
-    b.textContent = '🔊 ' + v.name + (g ? ' • giọng ' + g : '');
-    onTap(b, function(){
-      chosenVoice = v;
-      if(!soundOn){ soundOn = true; soundBtn.textContent = '🔊'; }
-      ensureAudio();
-      updateVoiceStatus(); renderVoiceList();
-      speak('Xin chào bé yêu! Cô là cô giáo của bé đây!');
-    });
-    wrap.appendChild(b);
-  });
-  if(hint){
-    if(viVoices.length >= 2){
-      hint.textContent = 'Ba mẹ chạm vào từng giọng để nghe thử — giọng đang tô hồng là giọng cô đang dùng cho mọi câu hỏi.';
-    } else if(viVoices.length === 1 && isMaleVoice(viVoices[0])){
-      hint.textContent = 'Máy này hiện chỉ có đúng 1 giọng tiếng Việt, và đó là giọng nam nên nghe trầm, khó nghe. Ba mẹ cài thêm “Speech Services by Google” trên CH Play, rồi vào Cài đặt máy → Ngôn ngữ → Văn bản thành giọng nói để tải giọng nữ tiếng Việt; mở lại trang này là chọn được giọng cô giáo ở trên.';
-    } else {
-      hint.textContent = '';
-    }
-  }
 }
 function updateVoiceStatus(){
   const el = document.getElementById('voiceStatus');
@@ -390,10 +422,10 @@ function updateVoiceStatus(){
     el.textContent = 'Máy này không hỗ trợ đọc thành tiếng. Ba mẹ đọc câu hỏi cho bé nhé!';
     return;
   }
-  const av = activeVoice();
+  const av = viVoice;
   if(av){
     if(isMaleVoice(av)){
-      el.innerHTML = 'Đang dùng giọng: <b>'+av.name+'</b> — đây là giọng <b>nam</b>. Ba mẹ chạm chọn giọng nữ trong danh sách bên dưới cho cô nhé!';
+      el.innerHTML = 'Máy này chỉ có giọng <b>nam</b> tiếng Việt (<b>'+av.name+'</b>) nên cô tự nâng tông giọng cho bé dễ nghe. Ba mẹ muốn đúng giọng nữ thì cài thêm “Speech Services by Google” trên CH Play rồi tải giọng nữ tiếng Việt trong Cài đặt máy nhé!';
     } else {
       el.innerHTML = 'Đang dùng giọng: <b>'+av.name+'</b> (tiếng Việt). Cô sẽ đọc mọi câu hỏi và lời khen cho bé.';
     }
@@ -401,21 +433,74 @@ function updateVoiceStatus(){
     el.textContent = 'Chưa thấy giọng tiếng Việt trên máy. Ba mẹ vào Cài đặt của máy để tải thêm giọng “Tiếng Việt” (giọng nữ) thì bé sẽ nghe được cô đọc nhé!';
   }
 }
+/* ===== ĐỌC THÀNH TIẾNG — bản sửa lỗi "không nghe thấy cô đọc" =====
+   Nguyên nhân trước đây: câu hỏi đầu tiên được đọc TỰ ĐỘNG sau khi mở trò chơi,
+   không nằm trong thao tác chạm của người dùng, nên nhiều máy Android/WebView
+   câm luôn lượt đọc đó (và cả nút "Nghe lại" nếu bộ đọc chưa được mở khóa);
+   phải tắt/mở loa — tức thêm một thao tác chạm — thì mới có tiếng.
+   Cách sửa:
+   1) Ngay cái chạm đầu tiên vào trang, "mở khóa" bộ đọc bằng một câu đọc câm
+      (âm lượng 0) và resume() bộ đọc — từ đó mọi lượt đọc đều phát được.
+   2) speak() chờ danh sách giọng tải xong mới đọc (giọng chưa kịp nạp là
+      nguyên nhân đọc câm dù máy có giọng tiếng Việt).
+   3) Khi đang có câu đọc dở, cancel() rồi chờ 80ms mới đọc câu mới — gọi
+      cancel() và speak() trong cùng một nhịp khiến nhiều máy nuốt mất câu mới.
+   4) Trước mỗi lượt đọc đều gọi resume() vì bộ đọc hay tự rơi vào trạng thái
+      tạm dừng trên Android. */
+let speakTimer = null;
+let speakWaitTries = 0;
 function speak(text){
-  if(!soundOn) return;
-  try{
-    if(!viVoice) pickViVoice();
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'vi-VN';           // luôn đọc bằng tiếng Việt
-    u.rate = 0.9;               // đọc chậm rãi cho bé 3–4 tuổi nghe rõ
-    const av = activeVoice();
-    // Giọng nữ: tông cao nhẹ cho ấm. Nếu máy chỉ có giọng nam, nâng tông mạnh hơn để bớt trầm, dễ nghe hơn.
-    u.pitch = (av && isMaleVoice(av)) ? 1.6 : 1.35;
-    if(av) u.voice = av;
-    window.speechSynthesis.speak(u);
-  }catch(e){}
+  if(!soundOn || !window.speechSynthesis) return;
+  const synth = window.speechSynthesis;
+  function doSpeak(){
+    try{
+      // Giọng chưa tải xong: chờ một nhịp rồi đọc, đừng đọc câm bằng giọng mặc định
+      if((synth.getVoices() || []).length === 0 && speakWaitTries < 6){
+        speakWaitTries++;
+        speakTimer = setTimeout(doSpeak, 250);
+        return;
+      }
+      speakWaitTries = 0;
+      if(!viVoice) pickViVoice();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'vi-VN';           // luôn đọc bằng tiếng Việt
+      u.rate = 0.9;               // đọc chậm rãi cho bé 3–4 tuổi nghe rõ
+      u.volume = speechVolume;    // âm lượng ba mẹ chỉnh bằng nút − / + (mặc định 100% — to nhất)
+      const av = viVoice;
+      // Giọng nữ: tông cao nhẹ cho ấm. Nếu máy chỉ có giọng nam, nâng tông mạnh hơn để bớt trầm, dễ nghe hơn.
+      u.pitch = (av && isMaleVoice(av)) ? 1.6 : 1.35;
+      if(av) u.voice = av;
+      synth.resume();
+      synth.speak(u);
+    }catch(e){}
+  }
+  if(speakTimer) clearTimeout(speakTimer);
+  if(synth.speaking || synth.pending){
+    try{ synth.cancel(); }catch(e){}
+    speakTimer = setTimeout(doSpeak, 80);
+  } else {
+    doSpeak();
+  }
 }
+/* Mở khóa bộ đọc + loa ngay từ cái chạm đầu tiên của người dùng */
+let speechUnlocked = false;
+function unlockSpeech(){
+  if(speechUnlocked) return;
+  speechUnlocked = true;
+  ensureAudio();
+  if(window.speechSynthesis){
+    try{
+      window.speechSynthesis.resume();
+      const prime = new SpeechSynthesisUtterance(' ');
+      prime.lang = 'vi-VN'; prime.volume = 0;
+      window.speechSynthesis.speak(prime);
+    }catch(e){}
+    pickViVoice();
+  }
+}
+['pointerdown','touchend','click'].forEach(function(ev){
+  document.addEventListener(ev, unlockSpeech, {passive:true});
+});
 if(window.speechSynthesis){
   pickViVoice();
   if(window.speechSynthesis.onvoiceschanged !== undefined){
@@ -459,6 +544,21 @@ onTap(soundBtn, function(){
   if(!soundOn && window.speechSynthesis) window.speechSynthesis.cancel();
   if(soundOn){ ensureAudio(); playPop(); speak('Đã bật tiếng!'); }
 });
+
+/* Chỉnh âm lượng giọng đọc ngay trong app (nút − / + cạnh nút loa).
+   Mỗi lần chỉnh, cô đọc thử một câu ngắn ở mức mới để ba mẹ nghe ngay. */
+const volLabel = document.getElementById('volLabel');
+function updateVolLabel(){ volLabel.textContent = Math.round(speechVolume * 100) + '%'; }
+function setVolume(v){
+  speechVolume = Math.min(1, Math.max(0, Math.round(v * 10) / 10));
+  updateVolLabel();
+  if(speechVolume > 0 && !soundOn){ soundOn = true; soundBtn.textContent = '🔊'; }
+  ensureAudio(); playPop();
+  if(soundOn && speechVolume > 0) speak('Cô đọc to chừng này nè!');
+}
+onTap(document.getElementById('volUp'), function(){ setVolume(speechVolume + 0.1); });
+onTap(document.getElementById('volDown'), function(){ setVolume(speechVolume - 0.1); });
+updateVolLabel();
 
 /* Gắn chạm cho các nút có sẵn trên trang */
 document.querySelectorAll('.game-card').forEach(function(card){
@@ -592,21 +692,254 @@ function newRound1(){
     });
     wrap.appendChild(b);
   });
-  setTimeout(()=>speak(g1Text),350);
+  speak(g1Text);
 }
 function speakG1(){ ensureAudio(); speak(g1Text); }
 
 /* ============ GAME 2: ANIMALS ============ */
 const ANIMALS=[
-  {emoji:'🐶', name:'Chó', sound:'gâu gâu', speak:'Con chó kêu gâu gâu!'},
-  {emoji:'🐱', name:'Mèo', sound:'meo meo', speak:'Con mèo kêu meo meo!'},
-  {emoji:'🐮', name:'Bò', sound:'bò ơ, ụm bò', speak:'Con bò kêu ụm bò!'},
-  {emoji:'🐷', name:'Heo', sound:'ủn ỉn', speak:'Con heo kêu ủn ỉn!'},
-  {emoji:'🐔', name:'Gà', sound:'cục tác', speak:'Con gà kêu cục tác!'},
-  {emoji:'🦆', name:'Vịt', sound:'cạp cạp', speak:'Con vịt kêu cạp cạp!'},
-  {emoji:'🐸', name:'Ếch', sound:'ộp ộp', speak:'Con ếch kêu ộp ộp!'},
-  {emoji:'🦁', name:'Sư tử', sound:'gầm gừ', speak:'Sư tử gầm gừ!'},
+  {name:'Chó', sound:'gâu gâu', speak:'Con chó kêu gâu gâu!', plan:'mammal', color:'#C68B4E', belly:'#F5E0C0', ear:'flop', nose:'round', tail:true, anim:'anim-bob', cry:'bark'},
+  {name:'Mèo', sound:'meo meo', speak:'Con mèo kêu meo meo!', plan:'mammal', color:'#F2A65A', belly:'#FDEBD0', ear:'point', nose:'pink', tail:true, anim:'anim-sway', cry:'meow'},
+  {name:'Bò', sound:'ụm bò', speak:'Con bò kêu ụm bò!', plan:'mammal', color:'#F1F5F9', belly:'#FBCFE8', ear:'horn', nose:'round', spots:true, anim:'anim-bob', cry:'moo'},
+  {name:'Trâu', sound:'ụm ò', speak:'Con trâu kêu ụm ò!', plan:'mammal', color:'#78716C', belly:'#D6D3D1', ear:'horn', nose:'long', anim:'anim-bob', cry:'moo', f:0.72},
+  {name:'Heo', sound:'ủn ỉn', speak:'Con heo kêu ủn ỉn!', plan:'mammal', color:'#F9A8D4', belly:'#FDE7F3', ear:'point', nose:'snout', tail:'curl', anim:'anim-bob', cry:'oink'},
+  {name:'Gà mái', sound:'cục tác', speak:'Con gà mái kêu cục tác!', plan:'bird', color:'#F8FAFC', belly:'#FEF3C7', crest:1, anim:'anim-peck', cry:'cluck'},
+  {name:'Gà trống', sound:'ò ó o', speak:'Gà trống gáy ò ó o!', plan:'bird', color:'#F59E0B', belly:'#FEF3C7', crest:1, feathers:'#0D9488', anim:'anim-peck', cry:'crow'},
+  {name:'Vịt', sound:'cạp cạp', speak:'Con vịt kêu cạp cạp!', plan:'bird', color:'#FDE047', belly:'#FEF9C3', bill:1, anim:'anim-sway', cry:'quack'},
+  {name:'Ngỗng', sound:'cạc cạc', speak:'Con ngỗng kêu cạc cạc!', plan:'bird', color:'#F1F5F9', belly:'#FFFFFF', bill:1, anim:'anim-sway', cry:'honk'},
+  {name:'Bồ câu', sound:'gù gù', speak:'Bồ câu kêu gù gù!', plan:'bird', color:'#94A3B8', belly:'#E2E8F0', anim:'anim-peck', cry:'coo'},
+  {name:'Ếch', sound:'ộp ộp', speak:'Con ếch kêu ộp ộp!', plan:'frog', color:'#4ADE80', belly:'#DCFCE7', anim:'anim-hop', cry:'croak'},
+  {name:'Sư tử', sound:'gầm gừ', speak:'Sư tử gầm gừ thật to!', plan:'mammal', color:'#F2B25C', belly:'#FBEED3', ear:'round', nose:'round', mane:'#B45309', anim:'anim-sway', cry:'roar'},
+  {name:'Hổ', sound:'gừ gừ', speak:'Con hổ gầm gừ gừ!', plan:'mammal', color:'#FB923C', belly:'#FFF1E0', ear:'round', nose:'round', stripes:true, anim:'anim-sway', cry:'roar', f:0.85},
+  {name:'Gấu', sound:'khừ khừ', speak:'Con gấu kêu khừ khừ!', plan:'mammal', color:'#96662B', belly:'#E3C188', ear:'round', nose:'round', anim:'anim-bob', cry:'growl'},
+  {name:'Sói', sound:'a hú', speak:'Con sói hú a hú!', plan:'mammal', color:'#9CA3AF', belly:'#E5E7EB', ear:'point', nose:'long', tail:true, anim:'anim-sway', cry:'howl'},
+  {name:'Cừu', sound:'be be', speak:'Con cừu kêu be be!', plan:'mammal', color:'#A8A29E', belly:'#E7E5E4', ear:'none', nose:'pink', wool:'#F8FAFC', anim:'anim-bob', cry:'baa'},
+  {name:'Dê', sound:'bê bê', speak:'Con dê kêu bê bê!', plan:'mammal', color:'#D6D3D1', belly:'#F5F5F4', ear:'horn', nose:'round', beard:true, anim:'anim-bob', cry:'baa', f:1.35},
+  {name:'Ngựa', sound:'hí hí', speak:'Con ngựa hí hí!', plan:'mammal', color:'#B07D4F', belly:'#EBCB9F', ear:'point', nose:'long', topmane:'#7C4A21', anim:'anim-bob', cry:'neigh'},
+  {name:'Lừa', sound:'hì hò', speak:'Con lừa kêu hì hò!', plan:'mammal', color:'#A8A29E', belly:'#E7E5E4', ear:'long', nose:'long', anim:'anim-bob', cry:'bray'},
+  {name:'Voi', sound:'pí po', speak:'Con voi kêu pí po thật to!', plan:'mammal', color:'#94A3B8', belly:'#CBD5E1', ear:'flop', nose:'trunk', anim:'anim-sway', cry:'trumpet'},
+  {name:'Khỉ', sound:'khẹc khẹc', speak:'Con khỉ kêu khẹc khẹc!', plan:'mammal', color:'#B08968', belly:'#EBD9B4', ear:'round', nose:'pink', tail:'curl', anim:'anim-sway', cry:'chatter'},
+  {name:'Cú mèo', sound:'cú cú', speak:'Cú mèo kêu cú cú!', plan:'bird', color:'#8D6E63', belly:'#D7CCC8', owl:1, anim:'anim-tilt', cry:'hoot'},
+  {name:'Chim', sound:'chíp chíp', speak:'Con chim hót chíp chíp!', plan:'bird', color:'#38BDF8', belly:'#E0F2FE', anim:'anim-hop', cry:'chirp'},
+  {name:'Ong', sound:'vo vo', speak:'Con ong kêu vo vo!', plan:'insect', color:'#FACC15', stripes:true, anim:'anim-flutter', cry:'buzz'},
+  {name:'Muỗi', sound:'vo ve', speak:'Con muỗi kêu vo ve!', plan:'insect', color:'#A8A29E', thin:true, anim:'anim-flutter', cry:'buzz', f:3.2},
+  {name:'Dế', sound:'rích rích', speak:'Con dế kêu rích rích!', plan:'insect', color:'#65A30D', long:true, anim:'anim-twitch', cry:'cricket'},
+  {name:'Rắn', sound:'xì xì', speak:'Con rắn kêu xì xì!', plan:'snake', color:'#22C55E', anim:'anim-slither', cry:'hiss'},
+  {name:'Chuột', sound:'chít chít', speak:'Con chuột kêu chít chít!', plan:'mammal', color:'#D6D3D1', belly:'#F5F0EA', ear:'round', nose:'pink', tail:'curl', anim:'anim-twitch', cry:'squeak'},
+  {name:'Sóc', sound:'chách chách', speak:'Con sóc kêu chách chách!', plan:'mammal', color:'#D97706', belly:'#FBE3C2', ear:'point', nose:'pink', tail:'curl', anim:'anim-twitch', cry:'chatter', f:1.3},
+  {name:'Cá heo', sound:'tách tách', speak:'Cá heo kêu tách tách!', plan:'dolphin', color:'#60A5FA', anim:'anim-swim', cry:'dolphin'},
 ];
+/* ===== HÌNH ĐỘNG CON VẬT: mỗi con một hình SVG tự vẽ, chuyển động liên tục =====
+   Mắt nháy, đuôi vẫy, cánh vỗ, đầu gật/mổ, miệng há ra khi kêu (lớp .calling). */
+function svgOpen(){ return '<svg viewBox="0 0 120 120" aria-hidden="true">'; }
+function mammalSVG(a){
+  let s=svgOpen();
+  if(a.mane) s+='<circle cx="60" cy="52" r="41" fill="'+a.mane+'"/>';
+  if(a.tail==='curl') s+='<path class="a-tail" d="M90 78 q20 -2 16 -22 q-3 -12 -14 -10" stroke="'+a.color+'" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  else if(a.tail) s+='<path class="a-tail" d="M92 82 q16 -2 14 -20" stroke="'+a.color+'" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  if(a.ear==='point') s+='<path d="M38 32 L31 10 L52 22 Z" fill="'+a.color+'"/><path d="M82 32 L89 10 L68 22 Z" fill="'+a.color+'"/>';
+  else if(a.ear==='round') s+='<circle cx="35" cy="28" r="11" fill="'+a.color+'"/><circle cx="85" cy="28" r="11" fill="'+a.color+'"/><circle cx="35" cy="28" r="5.5" fill="#F9A8D4"/><circle cx="85" cy="28" r="5.5" fill="#F9A8D4"/>';
+  else if(a.ear==='flop') s+='<ellipse cx="29" cy="50" rx="9" ry="17" fill="'+a.color+'"/><ellipse cx="91" cy="50" rx="9" ry="17" fill="'+a.color+'"/>';
+  else if(a.ear==='long') s+='<ellipse cx="40" cy="14" rx="7" ry="14" fill="'+a.color+'"/><ellipse cx="80" cy="14" rx="7" ry="14" fill="'+a.color+'"/><ellipse cx="40" cy="15" rx="3.5" ry="9" fill="#F9A8D4"/><ellipse cx="80" cy="15" rx="3.5" ry="9" fill="#F9A8D4"/>';
+  else if(a.ear==='horn') s+='<path d="M36 26 q-12 -2 -14 -13" stroke="#E7E5E4" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M84 26 q12 -2 14 -13" stroke="#E7E5E4" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="34" cy="32" r="8" fill="'+a.color+'"/><circle cx="86" cy="32" r="8" fill="'+a.color+'"/>';
+  s+='<ellipse cx="60" cy="84" rx="31" ry="23" fill="'+a.color+'"/>';
+  s+='<ellipse cx="60" cy="90" rx="18" ry="13" fill="'+a.belly+'"/>';
+  s+='<g class="a-head">';
+  s+='<circle cx="60" cy="52" r="27" fill="'+a.color+'"/>';
+  if(a.wool) s+='<g fill="'+a.wool+'"><circle cx="40" cy="32" r="9"/><circle cx="52" cy="26" r="10"/><circle cx="65" cy="26" r="10"/><circle cx="77" cy="32" r="9"/></g>';
+  if(a.topmane) s+='<path d="M44 30 q16 -12 32 0 l0 -6 q-16 -10 -32 0 Z" fill="'+a.topmane+'"/>';
+  if(a.stripes) s+='<g stroke="#7C2D12" stroke-width="3" stroke-linecap="round"><path d="M48 28 v7"/><path d="M60 26 v8"/><path d="M72 28 v7"/></g>';
+  if(a.spots) s+='<ellipse cx="42" cy="38" rx="8" ry="5" fill="#475569"/><ellipse cx="80" cy="60" rx="6" ry="8" fill="#475569"/>';
+  if(a.nose==='trunk'){
+    s+='<path class="a-trunk" d="M60 54 v30 q0 9 -9 9" stroke="'+a.color+'" stroke-width="11" fill="none" stroke-linecap="round"/>';
+  } else if(a.nose==='snout'){
+    s+='<ellipse cx="60" cy="62" rx="16" ry="11" fill="'+a.belly+'"/>';
+    s+='<ellipse cx="60" cy="60" rx="10" ry="7" fill="#F472B6"/><circle cx="56" cy="60" r="2" fill="#9D174D"/><circle cx="64" cy="60" r="2" fill="#9D174D"/>';
+    s+='<ellipse class="a-mouth" cx="60" cy="71" rx="5" ry="2.6" fill="#7C2D12"/>';
+  } else if(a.nose==='long'){
+    s+='<ellipse cx="60" cy="64" rx="14" ry="12" fill="'+a.belly+'"/>';
+    s+='<circle cx="55" cy="60" r="2.2" fill="#57534E"/><circle cx="65" cy="60" r="2.2" fill="#57534E"/>';
+    s+='<ellipse class="a-mouth" cx="60" cy="71" rx="5.5" ry="2.8" fill="#7C2D12"/>';
+  } else {
+    s+='<ellipse cx="60" cy="63" rx="15" ry="10" fill="'+a.belly+'"/>';
+    s+='<ellipse cx="60" cy="58" rx="6" ry="4.4" fill="'+(a.nose==='pink'?'#F472B6':'#374151')+'"/>';
+    s+='<ellipse class="a-mouth" cx="60" cy="68" rx="5" ry="2.6" fill="#7C2D12"/>';
+  }
+  if(a.beard) s+='<path d="M54 76 h12 l-6 9 Z" fill="#E7E5E4"/>';
+  s+='<circle class="a-eye" cx="47" cy="47" r="4.2" fill="#1F2937"/><circle class="a-eye" cx="73" cy="47" r="4.2" fill="#1F2937"/>';
+  s+='<circle cx="48.5" cy="45.5" r="1.4" fill="#fff"/><circle cx="74.5" cy="45.5" r="1.4" fill="#fff"/>';
+  s+='<circle cx="36" cy="60" r="4.6" fill="#F9A8D4" opacity=".55"/><circle cx="84" cy="60" r="4.6" fill="#F9A8D4" opacity=".55"/>';
+  s+='</g></svg>';
+  return s;
+}
+function birdSVG(a){
+  let s=svgOpen();
+  if(a.feathers) s+='<g fill="'+a.feathers+'"><ellipse cx="24" cy="52" rx="6" ry="15" transform="rotate(-28 24 52)"/><ellipse cx="18" cy="64" rx="6" ry="13" transform="rotate(-48 18 64)"/></g>';
+  s+='<ellipse class="a-wingl" cx="29" cy="74" rx="9" ry="16" fill="'+a.color+'"/>';
+  s+='<ellipse class="a-wingr" cx="91" cy="74" rx="9" ry="16" fill="'+a.color+'"/>';
+  s+='<ellipse cx="60" cy="78" rx="29" ry="24" fill="'+a.color+'"/>';
+  s+='<ellipse cx="60" cy="84" rx="17" ry="13" fill="'+a.belly+'"/>';
+  s+='<g class="a-head"><circle cx="60" cy="46" r="21" fill="'+a.color+'"/>';
+  if(a.crest) s+='<g fill="#EF4444"><circle cx="50" cy="26" r="6"/><circle cx="60" cy="22" r="7"/><circle cx="70" cy="26" r="6"/></g>';
+  if(a.owl) s+='<circle cx="51" cy="44" r="9" fill="#FEF3C7"/><circle cx="69" cy="44" r="9" fill="#FEF3C7"/>';
+  s+='<circle class="a-eye" cx="52" cy="44" r="'+(a.owl?5:3.6)+'" fill="#1F2937"/><circle class="a-eye" cx="68" cy="44" r="'+(a.owl?5:3.6)+'" fill="#1F2937"/>';
+  if(a.bill){ s+='<ellipse cx="60" cy="54" rx="13" ry="6" fill="#F59E0B"/><ellipse class="a-beaklo" cx="60" cy="59" rx="9" ry="3.5" fill="#D97706"/>'; }
+  else { s+='<polygon points="53,50 67,50 60,59" fill="#F59E0B"/><polygon class="a-beaklo" points="55,58 65,58 60,64" fill="#D97706"/>'; }
+  s+='</g>';
+  s+='<path d="M50 102 v6 M70 102 v6" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>';
+  s+='</svg>';
+  return s;
+}
+function frogSVG(a){
+  let s=svgOpen();
+  s+='<ellipse cx="60" cy="82" rx="34" ry="22" fill="'+a.color+'"/>';
+  s+='<ellipse cx="60" cy="88" rx="19" ry="12" fill="'+a.belly+'"/>';
+  s+='<g class="a-head"><ellipse cx="60" cy="56" rx="35" ry="24" fill="'+a.color+'"/>';
+  s+='<circle cx="40" cy="34" r="10" fill="'+a.color+'"/><circle cx="80" cy="34" r="10" fill="'+a.color+'"/>';
+  s+='<circle cx="40" cy="34" r="7" fill="#fff"/><circle cx="80" cy="34" r="7" fill="#fff"/>';
+  s+='<circle class="a-eye" cx="40" cy="35" r="3.8" fill="#1F2937"/><circle class="a-eye" cx="80" cy="35" r="3.8" fill="#1F2937"/>';
+  s+='<path d="M38 60 q22 12 44 0" stroke="#166534" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  s+='<ellipse class="a-mouth" cx="60" cy="66" rx="10" ry="3" fill="#7C2D12"/>';
+  s+='<circle cx="34" cy="56" r="4.6" fill="#F9A8D4" opacity=".6"/><circle cx="86" cy="56" r="4.6" fill="#F9A8D4" opacity=".6"/>';
+  s+='</g></svg>';
+  return s;
+}
+function snakeSVG(a){
+  let s=svgOpen();
+  s+='<path d="M12 94 q12 -24 27 -8 q13 14 27 0 q9 -9 18 -4" stroke="'+a.color+'" stroke-width="13" fill="none" stroke-linecap="round"/>';
+  s+='<ellipse cx="94" cy="76" rx="14" ry="11" fill="'+a.color+'"/>';
+  s+='<circle class="a-eye" cx="90" cy="72" r="2.6" fill="#1F2937"/><circle class="a-eye" cx="99" cy="72" r="2.6" fill="#1F2937"/>';
+  s+='<path class="a-tongue" d="M107 79 h9 m0 0 l5 -3.4 m-5 3.4 l5 3.4" stroke="#EF4444" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  s+='</svg>';
+  return s;
+}
+function insectSVG(a){
+  let s=svgOpen();
+  s+='<ellipse class="a-wingl" cx="40" cy="34" rx="13" ry="7" fill="#BAE6FD" opacity=".85"/>';
+  s+='<ellipse class="a-wingr" cx="80" cy="34" rx="13" ry="7" fill="#BAE6FD" opacity=".85"/>';
+  if(a.long){
+    s+='<ellipse cx="58" cy="76" rx="30" ry="15" fill="'+a.color+'"/>';
+    s+='<circle cx="88" cy="68" r="12" fill="'+a.color+'"/>';
+    s+='<circle class="a-eye" cx="91" cy="65" r="3" fill="#1F2937"/>';
+    s+='<path class="a-ant" d="M92 58 q8 -14 20 -16 M86 56 q2 -13 12 -19" stroke="'+a.color+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  } else {
+    s+='<ellipse cx="60" cy="76" rx="19" ry="23" fill="'+a.color+'"/>';
+    if(a.stripes) s+='<path d="M46 66 h28 M48 80 h24" stroke="#374151" stroke-width="6" stroke-linecap="round"/>';
+    s+='<circle cx="60" cy="46" r="14" fill="'+a.color+'"/>';
+    s+='<circle class="a-eye" cx="55" cy="44" r="3" fill="#1F2937"/><circle class="a-eye" cx="65" cy="44" r="3" fill="#1F2937"/>';
+    s+='<path class="a-ant" d="M54 34 q-4 -8 -10 -10 M66 34 q4 -8 10 -10" stroke="#374151" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+    if(a.thin) s+='<path d="M60 58 v14" stroke="#57534E" stroke-width="2.4" stroke-linecap="round"/>';
+  }
+  s+='</svg>';
+  return s;
+}
+function dolphinSVG(a){
+  let s=svgOpen();
+  s+='<path d="M14 80 Q26 46 62 40 Q94 36 108 54 Q96 62 74 62 Q44 62 30 84 Q20 94 14 80Z" fill="'+a.color+'"/>';
+  s+='<polygon points="52,42 62,28 70,42" fill="'+a.color+'"/>';
+  s+='<ellipse class="a-fin" cx="52" cy="66" rx="11" ry="5" fill="#2563EB"/>';
+  s+='<circle class="a-eye" cx="90" cy="50" r="3.2" fill="#1F2937"/>';
+  s+='<path d="M100 56 q5 3 3 7" stroke="#1D4ED8" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  s+='<circle class="a-bub" cx="104" cy="34" r="3" fill="#7DD3FC"/><circle class="a-bub" cx="112" cy="26" r="2.2" fill="#7DD3FC"/>';
+  s+='</svg>';
+  return s;
+}
+function animalArt(a){
+  let svg;
+  if(a.plan==='bird') svg=birdSVG(a);
+  else if(a.plan==='frog') svg=frogSVG(a);
+  else if(a.plan==='snake') svg=snakeSVG(a);
+  else if(a.plan==='insect') svg=insectSVG(a);
+  else if(a.plan==='dolphin') svg=dolphinSVG(a);
+  else svg=mammalSVG(a);
+  const dur=(1.7+(a.name.length%5)*0.35).toFixed(2)+'s';
+  return '<span class="animal-art '+a.anim+'" style="--ad:'+dur+'">'+svg+'</span>';
+}
+/* ===== TIẾNG KÊU TỔNG HỢP: mỗi con một tiếng kêu riêng, nghe như thật =====
+   Dùng Web Audio: dao động sawtooth/sine có rung (vibrato) + tiếng gió/lọc nhiễu
+   cho tiếng gầm và tiếng xì — không phải giọng đọc đọc chữ "gâu gâu" nữa.
+   Âm lượng tiếng kêu đi theo nút chỉnh âm lượng của cô. */
+let noiseBuf=null;
+function getNoiseBuf(){
+  if(!audioCtx) return null;
+  if(!noiseBuf){
+    const len=audioCtx.sampleRate;
+    noiseBuf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+    const d=noiseBuf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+  }
+  return noiseBuf;
+}
+function cryTone(o){
+  if(!audioCtx) return;
+  const t0=audioCtx.currentTime+(o.at||0);
+  const osc=audioCtx.createOscillator(); const g=audioCtx.createGain();
+  osc.type=o.type||'sine';
+  osc.frequency.setValueAtTime(o.f0,t0);
+  if(o.f1) osc.frequency.exponentialRampToValueAtTime(Math.max(o.f1,20),t0+o.dur);
+  const v=(o.vol||0.2)*(0.3+0.7*speechVolume);
+  g.gain.setValueAtTime(0.0001,t0);
+  g.gain.exponentialRampToValueAtTime(v,t0+0.025);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+o.dur);
+  osc.connect(g); g.connect(audioCtx.destination);
+  if(o.vib){
+    const lfo=audioCtx.createOscillator(); const lg=audioCtx.createGain();
+    lfo.frequency.value=o.vib; lg.gain.value=o.f0*0.07;
+    lfo.connect(lg); lg.connect(osc.frequency);
+    lfo.start(t0); lfo.stop(t0+o.dur+0.05);
+  }
+  osc.start(t0); osc.stop(t0+o.dur+0.05);
+}
+function cryNoise(o){
+  if(!audioCtx) return;
+  const buf=getNoiseBuf(); if(!buf) return;
+  const t0=audioCtx.currentTime+(o.at||0);
+  const src=audioCtx.createBufferSource(); src.buffer=buf; src.loop=true;
+  const f=audioCtx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=o.freq||3000; f.Q.value=o.q||0.8;
+  const g=audioCtx.createGain();
+  const v=(o.vol||0.15)*(0.3+0.7*speechVolume);
+  g.gain.setValueAtTime(0.0001,t0);
+  g.gain.exponentialRampToValueAtTime(v,t0+0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+o.dur);
+  src.connect(f); f.connect(g); g.connect(audioCtx.destination);
+  src.start(t0); src.stop(t0+o.dur+0.05);
+}
+const CRY_DUR={bark:.55,meow:.55,moo:1.0,oink:.32,cluck:.42,crow:.9,quack:.5,honk:.6,coo:.65,croak:.5,roar:.95,growl:.8,baa:.6,neigh:.85,bray:.8,trumpet:.75,chatter:.55,hoot:.75,chirp:.42,buzz:.95,cricket:.5,hiss:.8,squeak:.32,howl:1.1,dolphin:.55};
+/* Phát tiếng kêu của con vật; trả về độ dài tiếng kêu (giây) để đồng bộ miệng há + lời khen */
+function playCry(a){
+  ensureAudio();
+  const dur=CRY_DUR[a.cry]||0.6;
+  if(!soundOn || !audioCtx) return dur;
+  const f=a.f||1;
+  switch(a.cry){
+    case 'bark': [0,.17,.34].forEach(at=>cryTone({type:'sawtooth',f0:400*f,f1:150*f,dur:.11,vol:.3,at:at})); break;
+    case 'meow': cryTone({f0:540,f1:780,dur:.2,vol:.24}); cryTone({f0:780,f1:430,dur:.3,at:.18,vol:.24}); break;
+    case 'moo': cryTone({type:'sawtooth',f0:150*f,f1:92*f,dur:.95,vol:.3,vib:5}); break;
+    case 'oink': [0,.14].forEach(at=>cryTone({type:'square',f0:330,f1:180,dur:.09,vol:.22,at:at})); break;
+    case 'cluck': [0,.1,.2,.32].forEach(at=>cryTone({type:'square',f0:820,f1:460,dur:.055,vol:.2,at:at})); break;
+    case 'crow': cryTone({type:'sawtooth',f0:680,f1:1080,dur:.18,vol:.24}); cryTone({type:'sawtooth',f0:780,f1:1280,dur:.18,at:.22,vol:.24}); cryTone({type:'sawtooth',f0:880,f1:1500,dur:.32,at:.44,vol:.26,vib:9}); break;
+    case 'quack': [0,.16,.32].forEach(at=>cryTone({type:'sawtooth',f0:270,f1:175,dur:.12,vol:.3,at:at})); break;
+    case 'honk': [0,.3].forEach(at=>cryTone({type:'sawtooth',f0:330,f1:235,dur:.22,vol:.28,at:at})); break;
+    case 'coo': [0,.32].forEach(at=>cryTone({f0:430,f1:315,dur:.24,vol:.18,at:at})); break;
+    case 'croak': [0,.24].forEach(at=>cryTone({type:'square',f0:105,f1:75,dur:.17,vol:.26,at:at})); break;
+    case 'roar': cryTone({type:'sawtooth',f0:95*f,f1:58*f,dur:.9,vol:.34,vib:8}); cryNoise({freq:320,dur:.9,vol:.1,q:.6}); break;
+    case 'growl': cryTone({type:'sawtooth',f0:78,f1:52,dur:.75,vol:.3,vib:7}); break;
+    case 'baa': cryTone({type:'sawtooth',f0:440*f,f1:385*f,dur:.55,vol:.24,vib:23}); break;
+    case 'neigh': [0,.18,.36].forEach((at,i)=>cryTone({type:'sawtooth',f0:920-i*70,f1:520,dur:.16,vol:.22,at:at,vib:28})); cryTone({type:'sawtooth',f0:820,f1:460,dur:.26,at:.54,vol:.22,vib:24}); break;
+    case 'bray': cryTone({type:'sawtooth',f0:640,f1:520,dur:.3,vol:.26}); cryTone({type:'sawtooth',f0:390,f1:280,dur:.36,at:.34,vol:.26}); break;
+    case 'trumpet': cryTone({type:'sawtooth',f0:290,f1:660,dur:.68,vol:.3,vib:6}); cryNoise({freq:1800,dur:.5,vol:.05}); break;
+    case 'chatter': for(let i=0;i<6;i++) cryTone({f0:(880+Math.random()*260)*f,f1:620*f,dur:.05,vol:.18,at:i*.075}); break;
+    case 'hoot': cryTone({f0:345,dur:.22,vol:.22}); cryTone({f0:325,dur:.32,at:.34,vol:.22}); break;
+    case 'chirp': [[2400,3250,0],[2650,3450,.13],[2350,3150,.27]].forEach(p=>cryTone({f0:p[0],f1:p[1],dur:.08,vol:.16,at:p[2]})); break;
+    case 'buzz': cryTone({type:'sawtooth',f0:175*f,f1:165*f,dur:.9,vol:f>2?.1:.2,vib:26}); break;
+    case 'cricket': for(let i=0;i<6;i++) cryTone({f0:4300,dur:.04,vol:.12,at:i*.065}); break;
+    case 'hiss': cryNoise({freq:6200,dur:.75,vol:.22,q:.5}); break;
+    case 'squeak': [0,.11,.22].forEach(at=>cryTone({f0:2150,f1:2750,dur:.06,vol:.16,at:at})); break;
+    case 'howl': cryTone({f0:430,f1:730,dur:.5,vol:.24,vib:5}); cryTone({f0:730,f1:520,dur:.55,at:.48,vol:.24,vib:5}); break;
+    case 'dolphin': [0,.13,.26].forEach(at=>cryTone({f0:1350,f1:2500,dur:.09,vol:.15,at:at})); [0,.05].forEach(at=>cryNoise({freq:4000,dur:.03,vol:.08,at:.42+at})); break;
+  }
+  return dur;
+}
 let g2Target=null, g2Text='';
 function newRound2(){
   document.getElementById('g2Feedback').textContent=''; document.getElementById('g2Feedback').className='feedback';
@@ -618,34 +951,43 @@ function newRound2(){
   const wrap=document.getElementById('g2Options'); wrap.innerHTML='';
   opts.forEach(a=>{
     const b=document.createElement('button'); b.className='animal-btn';
-    b.innerHTML='<span class="a-emoji">'+a.emoji+'</span><span class="a-name">'+a.name+'</span>';
+    b.innerHTML=animalArt(a)+'<span class="a-name">'+a.name+'</span>';
     onTap(b, ()=>{
       ensureAudio();
       if(a.name===g2Target.name){
-        b.classList.add('correct'); playPop(); speak(a.speak);
+        b.classList.add('correct'); b.classList.add('calling');
+        const d=playCry(a);
+        setTimeout(()=>b.classList.remove('calling'), Math.round(d*1000));
         document.getElementById('g2Feedback').textContent='🎉 Đúng rồi! Đó là con '+a.name+'!'; document.getElementById('g2Feedback').className='feedback good';
-        setTimeout(()=>celebrate(newRound2),700);
+        setTimeout(()=>speak(a.speak), Math.round(d*900));
+        setTimeout(()=>celebrate(newRound2), Math.round(d*1000)+450);
       } else {
         b.classList.add('wrong'); playTry();
         document.getElementById('g2Feedback').textContent='💪 Chưa phải, bé nghe kỹ lại nhé!'; document.getElementById('g2Feedback').className='feedback try';
         speak('Chưa phải. '+g2Text);
+        setTimeout(()=>{ if(g2Target) playCry(g2Target); },1500);
         setTimeout(()=>b.classList.remove('wrong'),500);
       }
     });
     wrap.appendChild(b);
   });
-  setTimeout(()=>speak(g2Text),350);
+  speak(g2Text);
+  const asked=g2Target;
+  setTimeout(()=>{ if(currentGame===2 && g2Target===asked) playCry(asked); },1100);
 }
 // explore grid
 (function buildExplore(){
   const grid=document.getElementById('exploreGrid');
   ANIMALS.forEach(a=>{
     const b=document.createElement('button'); b.className='explore-btn';
-    b.innerHTML='<span class="e-emoji">'+a.emoji+'</span><span class="e-name">'+a.name+'</span>';
+    b.innerHTML=animalArt(a)+'<span class="e-name">'+a.name+'</span>';
     onTap(b, ()=>{
-      ensureAudio(); playPop();
+      ensureAudio();
       b.classList.remove('bouncing'); void b.offsetWidth; b.classList.add('bouncing');
-      speak(a.speak);
+      b.classList.add('calling');
+      const d=playCry(a);
+      setTimeout(()=>b.classList.remove('calling'), Math.round(d*1000));
+      setTimeout(()=>speak(a.speak), Math.round(d*900));
     });
     grid.appendChild(b);
   });
@@ -708,7 +1050,7 @@ function newRound3(){
     });
     wrap.appendChild(b);
   });
-  setTimeout(()=>speak(g3Text),350);
+  speak(g3Text);
 }
 function speakG3(){ ensureAudio(); speak(g3Text); }
 // number strip 1-20
@@ -720,51 +1062,7 @@ function speakG3(){ ensureAudio(); speak(g3Text); }
     strip.appendChild(b);
   }
 })();
-function speakG2(){ ensureAudio(); speak(g2Text); }
-</script>
-<script>
-// ===== Tự kiểm tra bản cập nhật (GitHub Releases) =====
-// Khi build trên GitHub Actions, CI sẽ thay APP_VERSION thành 1.0.<số lần chạy>
-// trùng với tag release (v1.0.<số lần chạy>). Nếu trên GitHub có bản mới hơn,
-// app hiện banner để người dùng bấm 1 nút tải APK mới về rồi bấm Cài đặt.
-// Mất mạng hoặc lỗi: im lặng, game chạy bình thường.
-(function(){
-  var APP_VERSION = "1.0.0";
-  var REPO = "thuyntbg/trochoi";
-  function showUpdateBanner(tag){
-    if (document.getElementById('updateBanner')) return;
-    var bar = document.createElement('div');
-    bar.id = 'updateBanner';
-    bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#FFF3E0;border:3px solid #FF9800;border-radius:18px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.25);font-family:inherit;text-align:center;';
-    var label = document.createElement('span');
-    label.style.cssText = 'font-size:18px;font-weight:700;color:#E65100;';
-    label.textContent = '🎉 Có bản mới ' + tag + '!';
-    var goBtn = document.createElement('button');
-    goBtn.style.cssText = 'font-size:18px;font-weight:700;background:#4CAF50;color:#fff;border:none;border-radius:14px;padding:10px 18px;cursor:pointer;';
-    goBtn.textContent = '⬇️ Cập nhật';
-    goBtn.onclick = function(){ window.open('https://github.com/' + REPO + '/releases/latest', '_blank'); };
-    var laterBtn = document.createElement('button');
-    laterBtn.style.cssText = 'font-size:16px;background:#fff;color:#555;border:2px solid #ccc;border-radius:14px;padding:10px 14px;cursor:pointer;';
-    laterBtn.textContent = 'Để sau';
-    laterBtn.onclick = function(){ bar.remove(); };
-    bar.appendChild(label);
-    bar.appendChild(goBtn);
-    bar.appendChild(laterBtn);
-    document.body.appendChild(bar);
-  }
-  function checkUpdate(){
-    try {
-      fetch('https://api.github.com/repos/' + REPO + '/releases/latest')
-        .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function(d){
-          var latest = String(d.tag_name || '').replace(/^v/, '');
-          if (latest && latest !== APP_VERSION) showUpdateBanner(d.tag_name);
-        })
-        .catch(function(){ /* im lặng, game chạy bình thường */ });
-    } catch(e){ /* im lặng */ }
-  }
-  setTimeout(checkUpdate, 4000);
-})();
+function speakG2(){ ensureAudio(); speak(g2Text); if(g2Target) setTimeout(()=>playCry(g2Target),1100); }
 </script>
 </body>
 </html>

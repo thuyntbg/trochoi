@@ -34,6 +34,15 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
+      # Dự án cần platform android-36 (compileSdk/targetSdk 36) nhưng runner
+      # chỉ cài sẵn android-34 và setup-android v4 chỉ cài platform-tools,
+      # nên phải cài thêm platform + build-tools cần dùng ở đây.
+      # (android-37 chưa có trong kho SDK của Google nên không dùng được.)
+      - name: Cài đặt Android SDK platform 36
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "build-tools;37.0.0"
+          yes | sdkmanager --licenses
+              
 
       - name: Setup Gradle 9.8.2
         uses: gradle/actions/setup-gradle@v4

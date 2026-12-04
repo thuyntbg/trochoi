@@ -47,6 +47,7 @@
   .game-card.c1{background:#EF4444}
   .game-card.c2{background:#16A34A}
   .game-card.c3{background:#2563EB}
+  .game-card.c4{background:#9333EA}
   .game-card .big{font-size:58px; line-height:1; display:block; margin-bottom:10px; filter:drop-shadow(0 4px 0 rgba(0,0,0,.15))}
   .game-card h2{font-size:26px; line-height:1.1; margin:0 0 6px; font-weight:800}
   .game-card p{margin:0; font-size:17px; line-height:1.35; opacity:.95; font-weight:600}
@@ -148,6 +149,10 @@
   .explore-btn .e-emoji{font-size:38px; line-height:1}
   .explore-btn .e-name{font-size:14px; font-weight:800}
   .explore-btn.bouncing{animation:bounceA .6s}
+  .habitat-tabs{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 4px}
+  .habitat-tab{border:3px solid #F1F5F9; background:var(--card); border-radius:999px; padding:10px 14px; font-size:17px; font-weight:800; color:#334155; box-shadow:0 3px 0 rgba(0,0,0,.05)}
+  .habitat-tab.active{background:#9333EA; color:white; border-color:#9333EA}
+  .gallery-hint{font-size:17px; font-weight:700; color:#475569; margin:10px 2px 0; line-height:1.4}
   @keyframes bounceA{0%{transform:translateY(0)}30%{transform:translateY(-12px) scale(1.06)}60%{transform:translateY(2px)}100%{transform:translateY(0)}}
   /* COUNTING */
   .count-stage{background:var(--card); border-radius:var(--radius); padding:20px 16px; box-shadow:var(--shadow); margin-bottom:16px; min-height:180px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; align-content:center}
@@ -224,6 +229,12 @@
         <p>Đếm táo, đếm sao cùng bé. Chạm vào từng quả để đếm!</p>
         <span class="play">▶ Chơi ngay</span>
       </button>
+      <button class="game-card c4" data-gallery="1">
+        <span class="big">📚 🦁 🐳</span>
+        <h2>Thư viện<br>con vật</h2>
+        <p>151 bạn thú trên rừng, dưới biển, sa mạc… chạm để nghe tên!</p>
+        <span class="play">▶ Xem ngay</span>
+      </button>
     </div>
     <!-- Giong doc da gan san trong app (file thu am giong nu mien Bac trong thu muc voice/), khong con muc nghe thu giong. -->
     <p class="version-line" id="appVersion"></p>
@@ -280,6 +291,17 @@
 
     <div class="section-title">🔢 Học số — chạm vào số để nghe</div>
     <div class="num-strip" id="numStrip"></div>
+  </section>
+
+  <!-- GALLERY: THƯ VIỆN CON VẬT -->
+  <section id="view-gallery" class="hidden">
+    <div class="game-head">
+      <button class="back-btn" aria-label="Về trang chính">🏠</button>
+      <h2>📚 Thư viện con vật</h2>
+    </div>
+    <p class="gallery-hint">151 bạn thú — chạm vào con vật để nghe cô đọc tên nhé! Con nào có tiếng kêu thật thì cô đọc tên xong sẽ kêu cho bé nghe.</p>
+    <div class="habitat-tabs" id="habitatTabs"></div>
+    <div class="explore-grid" id="galleryGrid"></div>
   </section>
 </div>
 
@@ -443,6 +465,9 @@ updateVolLabel();
 document.querySelectorAll('.game-card').forEach(function(card){
   onTap(card, function(){ showGame(parseInt(card.getAttribute('data-game'), 10)); });
 });
+document.querySelectorAll('[data-gallery]').forEach(function(card){
+  onTap(card, function(){ showGallery(); });
+});
 document.querySelectorAll('.back-btn').forEach(function(btn){
   onTap(btn, function(){ goHome(); });
 });
@@ -490,6 +515,7 @@ function showGame(n){
   document.getElementById('view-game1').classList.add('hidden');
   document.getElementById('view-game2').classList.add('hidden');
   document.getElementById('view-game3').classList.add('hidden');
+  document.getElementById('view-gallery').classList.add('hidden');
   document.getElementById('view-game'+n).classList.remove('hidden');
   window.scrollTo({top:0,behavior:'smooth'});
   if(n===1) newRound1();
@@ -501,6 +527,7 @@ function goHome(){
   document.getElementById('view-game1').classList.add('hidden');
   document.getElementById('view-game2').classList.add('hidden');
   document.getElementById('view-game3').classList.add('hidden');
+  document.getElementById('view-gallery').classList.add('hidden');
   document.getElementById('view-home').classList.remove('hidden');
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -609,6 +636,26 @@ const ANIMALS=[
   {name:'Gà tây', sound:'cục cục', speak:'Gà tây kêu cục cục!', anim:'anim-peck', snd:'turkey.mp3', sd:2.07, cry:'cluck', img:'turkey.jpg'},
   {name:'Hải cẩu', sound:'oạp oạp', speak:'Hải cẩu kêu oạp oạp!', anim:'anim-bob', snd:'seal.mp3', sd:3.0, cry:'bark', img:'seal.jpg'},
   {name:'Quạ', sound:'quạ quạ', speak:'Con quạ kêu quạ quạ!', anim:'anim-tilt', snd:'crow.mp3', sd:1.9, cry:'crow', img:'crow.jpg'},
+  {name:'Linh cẩu', sound:'ha ha', speak:'Linh cẩu cười ha ha!', anim:'anim-bob', snd:'hyena.mp3', sd:1.02, cry:'howl', img:'hyena.jpg'},
+  {name:'Cáo', sound:'ẳng ẳng', speak:'Con cáo kêu ẳng ẳng!', anim:'anim-sway', snd:'fox.mp3', sd:3.0, cry:'bark', img:'fox.jpg'},
+  {name:'Hà mã', sound:'hừ hừ', speak:'Hà mã kêu hừ hừ!', anim:'anim-bob', snd:'hippo.mp3', sd:3.0, cry:'moo', img:'hippo.jpg'},
+  {name:'Tê giác', sound:'phì phì', speak:'Tê giác kêu phì phì!', anim:'anim-bob', snd:'rhino.mp3', sd:3.0, cry:'growl', img:'rhino.jpg'},
+  {name:'Báo', sound:'gào gào', speak:'Con báo kêu gào gào!', anim:'anim-sway', snd:'leopard.mp3', sd:1.34, cry:'roar', img:'leopard.jpg'},
+  {name:'Chim cánh cụt', sound:'éc éc', speak:'Chim cánh cụt kêu éc éc!', anim:'anim-sway', snd:'penguin.mp3', sd:3.0, cry:'honk', img:'penguin.jpg'},
+  {name:'Thiên nga', sound:'tò te', speak:'Thiên nga kêu tò te!', anim:'anim-swim', snd:'swan.mp3', sd:2.93, cry:'trumpet', img:'swan.jpg'},
+  {name:'Công', sound:'kéc kéc', speak:'Con công kêu kéc kéc!', anim:'anim-sway', snd:'peacock.mp3', sd:3.0, cry:'crow', img:'peacock.jpg'},
+  {name:'Đại bàng', sound:'quéc quéc', speak:'Đại bàng kêu quéc quéc!', anim:'anim-tilt', snd:'eagle.mp3', sd:2.61, cry:'crow', img:'eagle.jpg'},
+  {name:'Vẹt', sound:'két két', speak:'Con vẹt kêu két két!', anim:'anim-tilt', snd:'parrot.mp3', sd:3.0, cry:'chirp', img:'parrot.jpg'},
+  {name:'Lạc đà', sound:'khà khà', speak:'Lạc đà kêu khà khà!', anim:'anim-bob', snd:'camel.mp3', sd:3.0, cry:'moo', img:'camel.jpg'},
+  {name:'Sếu', sound:'kèn kèn', speak:'Con sếu kêu kèn kèn!', anim:'anim-bob', snd:'crane.mp3', sd:2.0, cry:'trumpet', img:'crane.jpg'},
+  {name:'Tắc kè', sound:'tắc kè', speak:'Tắc kè kêu tắc kè!', anim:'anim-twitch', snd:'gecko.mp3', sd:1.5, cry:'chirp', img:'gecko.jpg'},
+  {name:'Ve sầu', sound:'ve ve', speak:'Ve sầu kêu ve ve!', anim:'anim-twitch', snd:'cicada.mp3', sd:3.0, cry:'chirp', img:'cicada.jpg'},
+  {name:'Gấu mèo', sound:'chít chít', speak:'Gấu mèo kêu chít chít!', anim:'anim-sway', snd:'raccoon.mp3', sd:0.97, cry:'chirp', img:'raccoon.jpg'},
+  {name:'Rái cá', sound:'huýt huýt', speak:'Rái cá kêu huýt huýt!', anim:'anim-swim', snd:'otter.mp3', sd:3.0, cry:'chirp', img:'otter.jpg'},
+  {name:'Đười ươi', sound:'ô ô', speak:'Đười ươi kêu ô ô!', anim:'anim-sway', snd:'orangutan.mp3', sd:3.0, cry:'howl', img:'orangutan.jpg'},
+  {name:'Đà điểu', sound:'bùm bùm', speak:'Đà điểu kêu bùm bùm!', anim:'anim-bob', snd:'ostrich.mp3', sd:1.26, cry:'moo', img:'ostrich.jpg'},
+  {name:'Ngan', sound:'xì xì', speak:'Con ngan kêu xì xì!', anim:'anim-sway', snd:'muscovy-duck.mp3', sd:3.0, cry:'quack', img:'muscovy-duck.jpg'},
+  {name:'Nhím', sound:'khịt khịt', speak:'Con nhím kêu khịt khịt!', anim:'anim-twitch', snd:'hedgehog.mp3', sd:3.0, cry:'growl', img:'hedgehog.jpg'},
 ];
 /* ===== HÌNH CON VẬT: ảnh minh họa hoạt hình (JPG) thay cho SVG tự vẽ =====
    Cả con vẫn động đậy nhờ lớp .animal-art (nhún/lắc/nhảy theo từng con),
@@ -780,6 +827,94 @@ function newRound2(){
     grid.appendChild(b);
   });
 })();
+
+/* ============ THƯ VIỆN CON VẬT (151 con) ============ */
+/* Mỗi mục: [tên tiếng Việt, môi trường, stem file ảnh].
+   Chỉ số trong mảng = chỉ số clip đọc tên (name_00–name_150):
+   00–49 là 50 con quiz (đúng thứ tự ANIMALS), 50–150 là con chỉ có trong thư viện.
+   Môi trường: rung (Rừng), bien (Biển), samac (Sa mạc), dongco (Đồng cỏ),
+   trangtrai (Trang trại), bacCuc (Bắc Cực). */
+const HABITATS=[
+  {key:'all', name:'🌟 Tất cả'},
+  {key:'rung', name:'🌲 Rừng'},
+  {key:'bien', name:'🌊 Biển'},
+  {key:'samac', name:'🏜️ Sa mạc'},
+  {key:'dongco', name:'🌾 Đồng cỏ'},
+  {key:'trangtrai', name:'🏡 Trang trại'},
+  {key:'bacCuc', name:'❄️ Bắc Cực'},
+];
+const GALLERY=[
+  ['Chó','trangtrai','dog'],['Mèo','trangtrai','cat'],['Bò','trangtrai','cow'],['Trâu','trangtrai','water-buffalo'],['Lợn','trangtrai','pig'],['Gà mái','trangtrai','hen'],['Gà trống','trangtrai','rooster'],['Vịt','trangtrai','duck'],['Ngỗng','trangtrai','goose'],['Ếch','rung','frog'],
+  ['Sư tử','dongco','lion'],['Hổ','rung','tiger'],['Gấu','rung','bear'],['Sói','rung','wolf'],['Cừu','trangtrai','sheep'],['Dê','trangtrai','goat'],['Ngựa','trangtrai','horse'],['Lừa','trangtrai','donkey'],['Voi','rung','elephant'],['Khỉ','rung','monkey'],
+  ['Cú mèo','rung','owl'],['Chim','rung','songbird'],['Ong','rung','bee'],['Dế','dongco','cricket'],['Cá heo','bien','dolphin'],['Cá voi','bien','whale'],['Gà con','trangtrai','chick'],['Gà tây','trangtrai','turkey'],['Hải cẩu','bien','seal'],['Quạ','rung','crow'],
+  ['Linh cẩu','dongco','hyena'],['Cáo','rung','fox'],['Hà mã','dongco','hippo'],['Tê giác','dongco','rhino'],['Báo','rung','leopard'],['Chim cánh cụt','bacCuc','penguin'],['Thiên nga','dongco','swan'],['Công','rung','peacock'],['Đại bàng','rung','eagle'],['Vẹt','rung','parrot'],
+  ['Lạc đà','samac','camel'],['Sếu','dongco','crane'],['Tắc kè','rung','gecko'],['Ve sầu','rung','cicada'],['Gấu mèo','rung','raccoon'],['Rái cá','bien','otter'],['Đười ươi','rung','orangutan'],['Đà điểu','dongco','ostrich'],['Ngan','trangtrai','muscovy-duck'],['Nhím','rung','hedgehog'],
+  ['Hươu','rung','deer'],['Sóc','rung','squirrel'],['Gấu trúc','rung','panda'],['Vượn','rung','gibbon'],['Trăn','rung','python'],['Khỉ đột','rung','gorilla'],
+  ['Bạch tuộc','bien','octopus'],['Cá mập','bien','shark'],['Cá ngựa','bien','seahorse'],['Sao biển','bien','starfish'],['Sứa','bien','jellyfish'],['Cua','bien','crab'],['Tôm','bien','shrimp'],['Mực','bien','squid'],['Cá vàng','bien','goldfish'],['Rùa biển','bien','sea-turtle'],['Hải âu','bien','seagull'],['Cá đuối','bien','stingray'],['Cá nóc','bien','pufferfish'],['Ốc biển','bien','sea-snail'],['Sư tử biển','bien','sea-lion'],['Hải mã','bien','walrus'],['Cá kiếm','bien','swordfish'],['Cá chép','bien','carp'],['Lươn','bien','eel'],['Cá hề','bien','clownfish'],['Tôm hùm','bien','lobster'],
+  ['Cáo sa mạc','samac','fennec'],['Rắn chuông','samac','rattlesnake'],['Thằn lằn','samac','lizard'],['Bọ cạp','samac','scorpion'],['Chuột nhảy','samac','jerboa'],['Linh dương sừng xoắn','samac','oryx'],['Kền kền','samac','vulture'],['Rùa sa mạc','samac','desert-tortoise'],['Mèo cát','samac','sand-cat'],['Dơi','samac','bat'],['Bọ hung','samac','dung-beetle'],['Nhện lạc đà','samac','camel-spider'],['Cú sa mạc','samac','desert-owl'],['Chó đồng cỏ','samac','coyote'],['Thỏ sa mạc','samac','desert-hare'],['Rắn hổ mang','samac','cobra'],['Kỳ nhông','samac','iguana'],['Rắn cát','samac','sand-snake'],['Lạc đà 2 bướu','samac','bactrian-camel'],['Ngựa hoang','samac','wild-horse'],['Chuột chũi','samac','mole'],['Chim cắt','samac','falcon'],['Trăn cát','samac','sand-boa'],['Gà gô sa mạc','samac','sandgrouse'],
+  ['Hươu cao cổ','dongco','giraffe'],['Ngựa vằn','dongco','zebra'],['Linh dương','dongco','antelope'],['Kangaroo','dongco','kangaroo'],['Chó hoang','dongco','wild-dog'],['Lợn rừng','dongco','wild-boar'],['Gà lôi','dongco','pheasant'],['Vịt trời','dongco','mallard'],['Ngỗng trời','dongco','wild-goose'],['Chim sẻ đồng','dongco','field-sparrow'],['Trâu rừng','dongco','wild-buffalo'],['Bò rừng','dongco','wild-cattle'],['Báo săn','dongco','cheetah'],['Cò','dongco','stork'],['Diệc','dongco','heron'],['Chim cút','dongco','quail'],['Thỏ đồng','dongco','field-hare'],
+  ['Thỏ','trangtrai','rabbit'],['Chuột hamster','trangtrai','hamster'],['Bồ câu','trangtrai','pigeon'],['Bò sữa','trangtrai','dairy-cow'],['Dê núi','trangtrai','mountain-goat'],['Gà tre','trangtrai','bantam'],['Gà sao','trangtrai','guinea-fowl'],['Ngựa lùn','trangtrai','pony'],['Chó Phú Quốc','trangtrai','phu-quoc-dog'],
+  ['Gấu Bắc Cực','bacCuc','polar-bear'],['Cáo Bắc Cực','bacCuc','arctic-fox'],['Tuần lộc','bacCuc','reindeer'],['Cú tuyết','bacCuc','snowy-owl'],['Sói Bắc Cực','bacCuc','arctic-wolf'],['Thỏ Bắc Cực','bacCuc','arctic-hare'],['Cá voi trắng','bacCuc','beluga'],['Chồn tuyết','bacCuc','ermine'],['Chuột lemmut','bacCuc','lemming'],['Mòng biển','bacCuc','gull'],['Cá tuyết','bacCuc','cod'],['Cua hoàng đế','bacCuc','king-crab'],['Tôm Bắc Cực','bacCuc','arctic-shrimp'],['Sứa Bắc Cực','bacCuc','arctic-jellyfish'],['Sao biển Bắc Cực','bacCuc','arctic-starfish'],['Rái cá biển','bacCuc','sea-otter'],['Ngỗng tuyết','bacCuc','snow-goose'],['Bò xạ hương','bacCuc','musk-ox'],['Cánh cụt Adélie','bacCuc','adelie-penguin'],['Cá voi sát thủ','bacCuc','orca'],['Chim sẻ tuyết','bacCuc','snow-bunting'],['Hải cẩu voi','bacCuc','elephant-seal'],['Báo biển','bacCuc','leopard-seal'],['Cá hồi','bacCuc','salmon'],
+];
+let galleryHabitat='all';
+let galleryCallingBtn=null;
+function showGallery(){
+  ensureAudio(); playPop(); currentGame=4;
+  document.getElementById('view-home').classList.add('hidden');
+  document.getElementById('view-game1').classList.add('hidden');
+  document.getElementById('view-game2').classList.add('hidden');
+  document.getElementById('view-game3').classList.add('hidden');
+  document.getElementById('view-gallery').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+  buildGalleryTabs(); buildGalleryGrid();
+}
+function buildGalleryTabs(){
+  const tabs=document.getElementById('habitatTabs'); tabs.innerHTML='';
+  HABITATS.forEach(function(h){
+    const b=document.createElement('button'); b.className='habitat-tab'+(h.key===galleryHabitat?' active':''); b.textContent=h.name;
+    onTap(b, function(){ galleryHabitat=h.key; buildGalleryTabs(); buildGalleryGrid(); });
+    tabs.appendChild(b);
+  });
+}
+function buildGalleryGrid(){
+  const grid=document.getElementById('galleryGrid'); grid.innerHTML='';
+  GALLERY.forEach(function(g, idx){
+    if(galleryHabitat!=='all' && g[1]!==galleryHabitat) return;
+    const b=document.createElement('button'); b.className='explore-btn';
+    const anim=idx<50 ? ANIMALS[idx].anim : 'anim-bob';
+    b.innerHTML='<span class="animal-art '+anim+'" style="--ad:2.4s"><img src="images/animals/'+g[2]+'.jpg" alt="'+g[0]+'" draggable="false"></span><span class="e-name">'+g[0]+'</span>';
+    onTap(b, function(){ galleryTap(b, idx); });
+    grid.appendChild(b);
+  });
+}
+/* Chạm 1 con trong thư viện: cô đọc tên 2 lần + hình nảy sinh động;
+   con quiz (idx<50) thì đọc tên xong kêu thêm 1 lần tiếng thật.
+   Dùng mẫu soundGen + stopVoice() như bản v1.0.46: chạm mới cắt ngay tiếng cũ. */
+function galleryTap(b, idx){
+  ensureAudio();
+  const gen=++soundGen;
+  stopVoice();
+  if(galleryCallingBtn && galleryCallingBtn!==b) galleryCallingBtn.classList.remove('calling');
+  galleryCallingBtn=b;
+  b.classList.remove('bouncing'); void b.offsetWidth; b.classList.add('bouncing');
+  b.classList.add('calling');
+  const nameId='name_'+pad2(idx);
+  const isQuiz=idx<50;
+  /* An toàn: dù clip có lỗi, hiệu ứng "đang kêu" cũng tắt sau tối đa vài giây */
+  setTimeout(function(){ if(gen!==soundGen) return; b.classList.remove('calling'); }, isQuiz?6500:3500);
+  if(isQuiz){
+    playVoiceClips([nameId, nameId], function(){
+      if(gen!==soundGen) return;
+      const d=playCry(ANIMALS[idx]);
+      setTimeout(function(){ if(gen!==soundGen) return; b.classList.remove('calling'); }, Math.round(d*1000));
+    });
+  } else {
+    playVoiceClips([nameId, nameId], function(){
+      if(gen!==soundGen) return;
+      b.classList.remove('calling');
+    });
+  }
+}
 
 /* ============ GAME 3: COUNTING ============ */
 const COUNT_OBJECTS=[

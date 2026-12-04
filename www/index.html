@@ -225,13 +225,6 @@
         <span class="play">▶ Chơi ngay</span>
       </button>
     </div>
-    <div class="tips">
-      <div class="t-emoji">👨‍👩‍👧</div>
-      <div>
-        <p>Dành cho ba mẹ: Bấm nút 🔊 “Nghe lại” để cô giáo đọc câu hỏi cho bé. Bé chưa biết đọc vẫn chơi được một mình.</p>
-        <small>Mỗi lần bé làm đúng sẽ được 1 sao ⭐ và lời khen. Không có thua — bé chỉ thử lại cho đến khi đúng thôi ạ.</small>
-      </div>
-    </div>
     <!-- Giong doc da gan san trong app (file thu am giong nu mien Bac trong thu muc voice/), khong con muc nghe thu giong. -->
     <p class="version-line" id="appVersion"></p>
   </section>
@@ -239,7 +232,7 @@
   <!-- GAME 1: COLORS & SHAPES -->
   <section id="view-game1" class="hidden">
     <div class="game-head">
-      <button class="back-btn">← Về</button>
+      <button class="back-btn" aria-label="Về trang chính">🏠</button>
       <h2>🔴 Màu sắc &amp; Hình dạng</h2>
     </div>
     <div class="prompt-card p-red">
@@ -254,7 +247,7 @@
   <!-- GAME 2: ANIMALS -->
   <section id="view-game2" class="hidden">
     <div class="game-head">
-      <button class="back-btn">← Về</button>
+      <button class="back-btn" aria-label="Về trang chính">🏠</button>
       <h2>🐶 Con vật &amp; Tiếng kêu</h2>
     </div>
     <div class="prompt-card p-green">
@@ -272,7 +265,7 @@
   <!-- GAME 3: COUNTING -->
   <section id="view-game3" class="hidden">
     <div class="game-head">
-      <button class="back-btn">← Về</button>
+      <button class="back-btn" aria-label="Về trang chính">🏠</button>
       <h2>🍎 Đếm số 1 đến 20</h2>
     </div>
     <div class="prompt-card p-blue">
@@ -315,6 +308,7 @@ let audioCtx = null;
 let currentGame = 0;
 let pendingNext = null;
 let tapGuardUntil = 0; /* Khóa chạm toàn cục (ms): sau khi đóng bảng khen hoặc vừa hiện bài mới, mọi nút đều bỏ qua chạm trong khoảng này — chống cú chạm "Chơi tiếp" xuyên sang bài sau (click trễ trên Android) */
+let soundGen = 0; /* so thu tu lan cham phat am thanh: cham moi tang so, cac hen gio tieng cu thay so khac thi bo qua — chong tieng cu chong len tieng moi */
 
 const praises = ["Giỏi quá!","Đúng rồi! Tuyệt vời!","Bé siêu quá!","Hoan hô bé!","Chính xác! Bé giỏi lắm!","Ôi bé thông minh quá!"];
 const celEmojis = ["🎉","🌟","🏆","🎊","👏","🦄"];
@@ -562,10 +556,13 @@ function newRound1(){
     b.setAttribute('aria-label', o.shape.name+' màu '+o.color.name);
     onTap(b, ()=>{
       ensureAudio();
+      const gen=++soundGen;
       if(o.shape.id===g1Target.shape.id && o.color.name===g1Target.color.name){
+        stopVoice();
+        tapGuardUntil = Date.now()+450; /* khoa cham toi luc bang khen hien */
         b.classList.add('correct'); playPop();
         document.getElementById('g1Feedback').textContent='🎉 Đúng rồi!'; document.getElementById('g1Feedback').className='feedback good';
-        setTimeout(()=>celebrate(newRound1),450);
+        setTimeout(()=>{ if(gen!==soundGen) return; celebrate(newRound1); },450);
       } else {
         b.classList.add('wrong'); playTry();
         document.getElementById('g1Feedback').textContent='💪 Chưa đúng, bé thử lại nhé!'; document.getElementById('g1Feedback').className='feedback try';
@@ -742,13 +739,16 @@ function newRound2(){
     b.innerHTML=animalArt(a)+'<span class="a-name">'+a.name+'</span>';
     onTap(b, ()=>{
       ensureAudio();
+      const gen=++soundGen; /* cham moi: hen gio tieng cua lan cham truoc se bi bo qua */
       if(a.name===g2Target.name){
-        b.classList.add('correct'); b.classList.add('calling');
+        stopVoice(); /* tat ngay giong/tieng dang phat do cua lan cham truoc */
         const d=playCry(a);
-        setTimeout(()=>b.classList.remove('calling'), Math.round(d*1000));
+        tapGuardUntil = Date.now()+Math.round(d*900)+2500; /* khoa cham toi luc bang khen hien */
+        b.classList.add('correct'); b.classList.add('calling');
+        setTimeout(()=>{ if(gen!==soundGen) return; b.classList.remove('calling'); }, Math.round(d*1000));
         document.getElementById('g2Feedback').textContent='🎉 Đúng rồi! Đó là con '+a.name+'!'; document.getElementById('g2Feedback').className='feedback good';
-        setTimeout(()=>playVoiceClip('speak_'+pad2(ANIMALS.indexOf(a))), Math.round(d*900));
-        setTimeout(()=>celebrate(newRound2), Math.round(d*900)+2500);
+        setTimeout(()=>{ if(gen!==soundGen) return; playVoiceClip('speak_'+pad2(ANIMALS.indexOf(a))); }, Math.round(d*900));
+        setTimeout(()=>{ if(gen!==soundGen) return; celebrate(newRound2); }, Math.round(d*900)+2500);
       } else {
         b.classList.add('wrong'); playTry();
         document.getElementById('g2Feedback').textContent='💪 Chưa phải, bé nghe kỹ lại nhé!'; document.getElementById('g2Feedback').className='feedback try';
@@ -769,11 +769,13 @@ function newRound2(){
     b.innerHTML=animalArt(a)+'<span class="e-name">'+a.name+'</span>';
     onTap(b, ()=>{
       ensureAudio();
+      const gen=++soundGen; /* cham con moi: tat ngay tieng con cu, hen gio cu bo qua */
+      stopVoice(); /* tat giong/tieng dang phat do cua con truoc */
       b.classList.remove('bouncing'); void b.offsetWidth; b.classList.add('bouncing');
       b.classList.add('calling');
       const d=playCry(a);
-      setTimeout(()=>b.classList.remove('calling'), Math.round(d*1000));
-      setTimeout(()=>playVoiceClip('speak_'+pad2(ANIMALS.indexOf(a))), Math.round(d*900));
+      setTimeout(()=>{ if(gen!==soundGen) return; b.classList.remove('calling'); }, Math.round(d*1000));
+      setTimeout(()=>{ if(gen!==soundGen) return; playVoiceClip('speak_'+pad2(ANIMALS.indexOf(a))); }, Math.round(d*900));
     });
     grid.appendChild(b);
   });
@@ -823,11 +825,13 @@ function newRound3(){
     b.innerHTML=n+'<small>'+NUM_WORDS[n]+'</small>';
     onTap(b, ()=>{
       ensureAudio();
+      const gen=++soundGen;
       if(n===g3Target){
+        tapGuardUntil = Date.now()+2600; /* khoa cham toi luc bang khen hien */
         b.classList.add('correct'); playPop();
         document.getElementById('g3Feedback').textContent='🎉 Đúng rồi! Có '+n+' '+g3Obj.plural+'!'; document.getElementById('g3Feedback').className='feedback good';
         playVoiceClips(['correct_have', 'num_'+n, 'obj_'+g3Obj.key]);
-        setTimeout(()=>celebrate(newRound3),2600);
+        setTimeout(()=>{ if(gen!==soundGen) return; celebrate(newRound3); },2600);
       } else {
         b.classList.add('wrong'); playTry();
         document.getElementById('g3Feedback').textContent='💪 Bé đếm lại từng hình nhé!'; document.getElementById('g3Feedback').className='feedback try';

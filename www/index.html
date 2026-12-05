@@ -20,7 +20,7 @@
     :root{ --bg:#0F172A; --bg2:#1E293B; --card:#1E293B; --ink:#F8FAFC; --muted:#94A3B8; --shadow:0 8px 0 rgba(0,0,0,.3), 0 16px 32px rgba(0,0,0,.4); }
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
-  body{margin:0; font-family:"Baloo 2", system-ui, sans-serif; background:var(--bg); color:var(--ink); min-height:100dvh; overflow-x:hidden}
+  body{margin:0; font-family:"Baloo 2", system-ui, sans-serif; background:var(--bg); color:var(--ink); min-height:100dvh; overflow-x:hidden; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none} /* game trẻ em: không cho bôi đen/chọn chữ khi giữ màn hình lâu */
   button{font-family:inherit; cursor:pointer; border:none; min-height:52px; touch-action:manipulation; -webkit-tap-highlight-color:transparent}
   .app{max-width:880px; margin:0 auto; padding:16px 16px 32px}
   /* HUD */
@@ -380,7 +380,7 @@
 /* Số phiên bản của app — nguồn duy nhất cho dòng "Phiên bản …" ở cuối màn hình
    chính. Mỗi lần build bản mới chỉ cần tăng số này (khớp với bản phát hành APK)
    là số hiển thị tự cập nhật theo. */
-var APP_VERSION = "1.0.76";
+var APP_VERSION = "1.0.77";
 document.getElementById('appVersion').textContent = 'Phiên bản ' + APP_VERSION;
 
 let stars = 0;
@@ -1167,25 +1167,48 @@ function startColorShape(s){
 function buildTraceSVG(){
   const s=colorShape;
   const stage=document.getElementById('colorStage');
+  /* Tách outline thành từng nét riêng (mỗi nét bắt đầu bằng M): bút tô lần lượt
+     từng nét, nét nào tô xong mới sang nét sau. Một path chung dùng dasharray
+     sẽ hiện màu đồng thời trên mọi nét (trình duyệt tính dash theo từng nét),
+     nên phải tách riêng từng nét mới tô lần lượt được. */
+  const subs=(s.outline.match(/M[^M]*/g)||[s.outline]);
+  let traces='';
+  subs.forEach(function(d){
+    traces+='<path class="color-trace-sub" d="'+d+'" fill="none" stroke="#F97316" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 1"/>';
+  });
   stage.innerHTML='<svg id="colorSvg" viewBox="0 0 200 200" role="img" aria-label="Tô theo hình '+s.name+'">'
     +'<rect width="200" height="200" fill="#FFFFFF"/>' /* nền tranh trắng */
     +'<path id="colorOutline" d="'+s.outline+'" fill="none" stroke="'+COLOR_OUTLINE.stroke+'" stroke-width="'+COLOR_OUTLINE.width+'" stroke-opacity="'+COLOR_OUTLINE.opacity+'" stroke-linecap="round" stroke-linejoin="round"/>'
-    +'<path id="colorTraceLine" d="'+s.outline+'" fill="none" stroke="#F97316" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 1"/>'
+    +traces
     +'<g id="colorPen" style="display:none"><circle r="15" fill="#FFFFFF" stroke="#F97316" stroke-width="2.5"/><text y="6" text-anchor="middle" font-size="17">🖊️</text></g>'
     +'<g id="colorDetails" style="display:none">'+s.details+'</g>'
     +'</svg>';
   const svg=document.getElementById('colorSvg');
-  const outline=document.getElementById('colorOutline');
-  const line=document.getElementById('colorTraceLine');
+  const traceEls=Array.prototype.slice.call(svg.querySelectorAll('.color-trace-sub'));
   const pen=document.getElementById('colorPen');
   colorCovered=0; colorTotal=0;
-  try{ colorTotal=outline.getTotalLength(); }catch(e){ colorTotal=0; }
+  const subLens=traceEls.map(function(el){ try{ return el.getTotalLength(); }catch(e){ return 0; } });
+  colorTotal=subLens.reduce(function(a,b){ return a+b; }, 0);
   function paint(){
-    /* Nét màu tới vị trí bút: bút tô đến đâu, màu cam lên đến đó, không tô trước */
-    line.setAttribute('stroke-dasharray', colorCovered+' '+Math.max(colorTotal,1));
+    /* Tô lần lượt từng nét: nét đã xong hiện hết màu cam, nét đang tô hiện tới
+       chỗ bút, nét chưa tới vẫn ẩn (chỉ thấy nét mẫu xám). Bút chỉ đi tới,
+       không bao giờ tô lại nét đã xong. */
+    let acc=0;
+    traceEls.forEach(function(el,i){
+      const L=subLens[i];
+      let vis=0;
+      if(colorCovered>=acc+L) vis=L;
+      else if(colorCovered>acc) vis=colorCovered-acc;
+      el.setAttribute('stroke-dasharray', vis+' '+Math.max(L,1));
+      acc+=L;
+    });
     if(colorTotal>0){
-      const p=outline.getPointAtLength(Math.min(colorCovered,colorTotal));
-      pen.setAttribute('transform','translate('+p.x+','+p.y+')');
+      let rem=Math.min(colorCovered,colorTotal), idx=0;
+      while(idx<subLens.length-1 && rem>subLens[idx]){ rem-=subLens[idx]; idx++; }
+      try{
+        const p=traceEls[idx].getPointAtLength(Math.min(rem,subLens[idx]));
+        pen.setAttribute('transform','translate('+p.x+','+p.y+')');
+      }catch(e){}
     }
     if(!colorTraceDone && colorTotal>0 && colorCovered>=colorTotal){
       colorTraceDone=true;
@@ -1221,7 +1244,7 @@ function buildTraceSVG(){
   svg.addEventListener('pointerdown', startHold);
   svg.addEventListener('pointerup', stopHold);
   svg.addEventListener('pointercancel', stopHold);
-  svg.addEventListener('pointerleave', stopHold);
+  /* Không dừng khi pointerleave: ngón tay bé trượt ra khỏi khung tranh cũng không được ngắt giữa chừng */
 }
 function finishTrace(){
   const gen=colorGen;
@@ -1235,8 +1258,7 @@ function finishTrace(){
   }
   const pen=document.getElementById('colorPen');
   if(pen) pen.style.display='none';
-  const line=document.getElementById('colorTraceLine');
-  if(line) line.style.display='none';
+  document.querySelectorAll('#colorSvg .color-trace-sub').forEach(function(t){ t.style.display='none'; });
   playSuccess();
   /* Pháo hoa khi vẽ xong nét: nổ ngay 1 đợt, 0,6 giây sau nổ thêm 1 đợt */
   burstConfetti();
@@ -1343,6 +1365,8 @@ onTap(document.getElementById('colorNextBtn'), function(){
   ensureAudio(); stopVoice(); soundGen++;
   startColorShape(COLOR_SHAPES[(colorShapeIdx+1)%COLOR_SHAPES.length]);
 });
+/* Chặn menu "Sao chép / Chọn tất cả" khi giữ màn hình lâu: không cho mở menu chuột phải/chọn chữ trong game */
+document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
 
 </script>
 <script>

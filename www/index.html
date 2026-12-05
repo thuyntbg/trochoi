@@ -182,7 +182,7 @@
   .color-shape-btn .e-name{font-size:15px; font-weight:800}
   .color-stage{background:#FFFFFF; border-radius:var(--radius); padding:10px; box-shadow:var(--shadow); margin-bottom:10px; text-align:center} /* nền tranh luôn trắng, kể cả khi điện thoại bật chế độ tối */
   .color-stage svg{width:100%; max-width:340px; max-height:44vh; height:auto; touch-action:none; display:block; margin:0 auto}
-  .color-palette{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:12px}
+  .color-palette{display:flex; flex-wrap:nowrap; gap:8px; justify-content:center; margin-bottom:12px} /* 1 hàng: 5 màu + tẩy */
   .color-swatch{width:48px; height:48px; border-radius:999px; border:4px solid #E2E8F0; box-shadow:0 3px 0 rgba(0,0,0,.08); font-size:22px; display:grid; place-items:center; padding:0}
   .color-swatch.active{border-color:#1E293B; transform:scale(1.12)}
   .color-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
@@ -380,7 +380,7 @@
 /* Số phiên bản của app — nguồn duy nhất cho dòng "Phiên bản …" ở cuối màn hình
    chính. Mỗi lần build bản mới chỉ cần tăng số này (khớp với bản phát hành APK)
    là số hiển thị tự cập nhật theo. */
-var APP_VERSION = "1.0.77";
+var APP_VERSION = "1.0.78";
 document.getElementById('appVersion').textContent = 'Phiên bản ' + APP_VERSION;
 
 let stars = 0;
@@ -1275,9 +1275,23 @@ function finishTrace(){
   }, 3500);
 }
 function buildPalette(){
-  colorSelected=COLORS[0];
+  /* Bảng màu 1 hàng 5 màu, lấy từ chính màu mẫu của hình đang tô (màu các mảng
+     rồi tới màu chi tiết), thiếu thì bù bằng màu cơ bản. Nút tẩy riêng 1 ô. */
+  const s=colorShape;
+  const seen={};
+  const list=[];
+  function add(hex, name){
+    const h=(hex||'').toUpperCase();
+    if(!h || h==='#FFFFFF' || seen[h] || list.length>=5) return;
+    seen[h]=true;
+    list.push({hex:h, name:name||'màu'});
+  }
+  (s.regions||[]).forEach(function(r){ add(r.color, r.name); });
+  (s.details.match(/#[0-9A-Fa-f]{6}/g)||[]).forEach(function(h){ add(h, 'màu'); });
+  COLORS.forEach(function(c){ if(list.length<5) add(c.hex, c.name); });
+  colorSelected=list[0];
   const wrap=document.getElementById('colorPalette'); wrap.innerHTML='';
-  const all=COLOR_PALETTE.concat([{key:'tay', name:'tẩy', hex:'#FFFFFF'}]);
+  const all=list.concat([{key:'tay', name:'tẩy', hex:'#FFFFFF'}]);
   all.forEach(function(c, i){
     const b=document.createElement('button');
     b.className='color-swatch'+(i===0?' active':'');
@@ -1339,8 +1353,15 @@ function startColoring(){
         const gen=colorGen;
         setTimeout(function(){
           if(gen!==colorGen || colorStage!==2) return;
-          colorStage=0;
-          celebrate(nextRandomColorShape);
+          colorStage=0; /* khóa tô: hình đã tô xong giữ nguyên trên màn hình */
+          /* Tô xong: không hiện bảng khen nữa — chỉ pháo hoa + nhạc + lời khen,
+             hình đã tô xong vẫn hiện; bé chạm vào hình là sang hình ngẫu nhiên khác */
+          document.getElementById('colorStep').textContent='🎉 Bé tô xong rồi! Bé chạm vào hình để tô hình tiếp theo nhé!';
+          document.getElementById('colorPrompt').textContent='Bé chạm vào hình để tô hình tiếp theo nhé!';
+          playSuccess(); burstConfetti(); addStar();
+          setTimeout(function(){ if(gen!==colorGen) return; burstConfetti(); }, 600);
+          const praiseIdx=Math.floor(Math.random()*praises.length);
+          playVoiceClips(['praise'+(praiseIdx+1)]);
         }, 600);
       }
     });
@@ -1364,6 +1385,12 @@ onTap(document.getElementById('colorPrevBtn'), function(){
 onTap(document.getElementById('colorNextBtn'), function(){
   ensureAudio(); stopVoice(); soundGen++;
   startColorShape(COLOR_SHAPES[(colorShapeIdx+1)%COLOR_SHAPES.length]);
+});
+/* Tô xong: bé chạm vào hình đã tô xong là sang hình ngẫu nhiên khác (thay cho nút "Chơi tiếp") */
+onTap(document.getElementById('colorStage'), function(){
+  if(colorStage!==0) return; /* chỉ khi đang khoe hình đã tô xong */
+  ensureAudio(); stopVoice(); soundGen++;
+  nextRandomColorShape();
 });
 /* Chặn menu "Sao chép / Chọn tất cả" khi giữ màn hình lâu: không cho mở menu chuột phải/chọn chữ trong game */
 document.addEventListener('contextmenu', function(e){ e.preventDefault(); });

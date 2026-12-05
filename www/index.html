@@ -76,7 +76,7 @@
   .shape-btn:active{transform:scale(.96)}
   .shape-btn svg{width:84px; height:84px}
   .shape-btn .s-name{font-weight:800; font-size:17px; text-transform:capitalize}
-  .shape-btn.correct{border-color:#22C55E; background:#F0FDF4; animation:pop .5s}
+  .shape-btn.correct{border-color:#22C55E; background:#F0FDF4; animation:pop .5s; transform:scale(1.1); box-shadow:0 0 0 4px #22C55E, 0 0 28px rgba(34,197,94,.55); z-index:1} /* chọn đúng: nổi bật lên */
   .shape-btn.wrong{animation:shake .45s; border-color:#FECACA}
   @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
   @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
@@ -182,8 +182,8 @@
   .color-shape-btn .e-name{font-size:15px; font-weight:800}
   .color-stage{background:#FFFFFF; border-radius:var(--radius); padding:10px; box-shadow:var(--shadow); margin-bottom:10px; text-align:center} /* nền tranh luôn trắng, kể cả khi điện thoại bật chế độ tối */
   .color-stage svg{width:100%; max-width:340px; max-height:44vh; height:auto; touch-action:none; display:block; margin:0 auto}
-  .color-palette{display:flex; flex-wrap:nowrap; gap:8px; justify-content:center; margin-bottom:12px} /* 1 hàng: 5 màu + tẩy */
-  .color-swatch{width:48px; height:48px; border-radius:999px; border:4px solid #E2E8F0; box-shadow:0 3px 0 rgba(0,0,0,.08); font-size:22px; display:grid; place-items:center; padding:0}
+  .color-palette{display:flex; flex-wrap:nowrap; gap:8px; justify-content:center; margin-bottom:12px} /* 1 hàng: 6 màu + tẩy */
+  .color-swatch{flex:1 1 0; min-width:0; max-width:48px; aspect-ratio:1; border-radius:999px; border:4px solid #E2E8F0; box-shadow:0 3px 0 rgba(0,0,0,.08); font-size:22px; display:grid; place-items:center; padding:0} /* 7 ô 1 hàng: co lại vừa màn hình hẹp mà vẫn tròn */
   .color-swatch.active{border-color:#1E293B; transform:scale(1.12)}
   .color-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
   .color-actions button{background:var(--card); border:3px solid #E2E8F0; border-radius:999px; padding:10px 16px; font-weight:800; font-size:17px; box-shadow:0 3px 0 rgba(0,0,0,.05)}
@@ -380,7 +380,7 @@
 /* Số phiên bản của app — nguồn duy nhất cho dòng "Phiên bản …" ở cuối màn hình
    chính. Mỗi lần build bản mới chỉ cần tăng số này (khớp với bản phát hành APK)
    là số hiển thị tự cập nhật theo. */
-var APP_VERSION = "1.0.78";
+var APP_VERSION = "1.0.79";
 document.getElementById('appVersion').textContent = 'Phiên bản ' + APP_VERSION;
 
 let stars = 0;
@@ -621,10 +621,11 @@ function shapeSVG(id, color){
   if(id==='heart') return '<svg viewBox="0 0 100 100"><path d="M50 88 C20 62 8 44 8 28 C8 14 19 6 31 6 C40 6 47 11 50 18 C53 11 60 6 69 6 C81 6 92 14 92 28 C92 44 80 62 50 88Z" fill="'+c+'"/></svg>';
   return '<svg viewBox="0 0 100 100"><polygon points="50,6 92,50 50,94 8,50" fill="'+c+'"/></svg>';
 }
-let g1Target=null, g1Text='';
+let g1Target=null, g1Text='', g1Answered=false;
 function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
 function newRound1(){
   tapGuardUntil = Date.now()+700; /* bài mới vừa hiện: chưa nhận chạm 700ms */
+  g1Answered=false;
   document.getElementById('g1Feedback').textContent=''; document.getElementById('g1Feedback').className='feedback';
   const shape = SHAPES[Math.floor(Math.random()*SHAPES.length)];
   const color = COLORS[Math.floor(Math.random()*COLORS.length)];
@@ -645,13 +646,20 @@ function newRound1(){
     b.setAttribute('aria-label', o.shape.name+' màu '+o.color.name);
     onTap(b, ()=>{
       ensureAudio();
+      /* Đã trả lời đúng: chỉ chạm vào hình đúng mới sang bài tiếp, chạm chỗ khác không làm gì */
+      if(g1Answered){ if(b.classList.contains('correct')) newRound1(); return; }
       const gen=++soundGen;
       if(o.shape.id===g1Target.shape.id && o.color.name===g1Target.color.name){
         stopVoice();
-        tapGuardUntil = Date.now()+450; /* khoa cham toi luc bang khen hien */
+        g1Answered=true;
+        tapGuardUntil = Date.now()+450; /* khóa chạm 450ms để bé nhìn hình đúng + pháo hoa */
         b.classList.add('correct'); playPop();
-        document.getElementById('g1Feedback').textContent='🎉 Đúng rồi!'; document.getElementById('g1Feedback').className='feedback good';
-        setTimeout(()=>{ if(gen!==soundGen) return; celebrate(newRound1); },450);
+        document.getElementById('g1Feedback').textContent='🎉 Đúng rồi! Bé chạm vào hình để sang bài tiếp nhé!'; document.getElementById('g1Feedback').className='feedback good';
+        /* Chọn đúng: hình đúng nổi bật lên + pháo hoa + nhạc + lời khen, không hiện bảng khen che hình */
+        playSuccess(); burstConfetti(); addStar();
+        setTimeout(function(){ if(!g1Answered) return; burstConfetti(); }, 600);
+        const praiseIdx=Math.floor(Math.random()*praises.length);
+        playVoiceClips(['praise'+(praiseIdx+1)]);
       } else {
         b.classList.add('wrong'); playTry();
         document.getElementById('g1Feedback').textContent='💪 Chưa đúng, bé thử lại nhé!'; document.getElementById('g1Feedback').className='feedback try';
@@ -1116,7 +1124,7 @@ function colorFlatRegions(s){
   });
   return {flat:flat, pre:pre};
 }
-let colorTraceDone=false, colorFilled=0;
+let colorTraceDone=false, colorFilled=0, colorTraceSaid=false, colorDeck=[], colorRecent=[];
 let colorCovered=0, colorTotal=0, colorHolding=false, colorRaf=0;
 function colorShapeThumb(s){
   let regs='';
@@ -1133,6 +1141,9 @@ function showColorPicker(){
   if(colorRaf) cancelAnimationFrame(colorRaf);
   colorHolding=false;
   colorShape=null; colorStage=0;
+  colorTraceSaid=false; /* vào lại chức năng tô màu: câu hướng dẫn giữ màn hình sẽ nói lại 1 lần */
+  colorDeck=shuffle(COLOR_SHAPES.map(function(_,i){ return i; })); /* vào lại chức năng: xáo bộ 20 hình, tránh lặp trong phiên học mới */
+  colorRecent=[];
   tapGuardUntil = Date.now()+700; /* bài mới vừa hiện: chưa nhận chạm 700ms */
   document.getElementById('colorPickerWrap').classList.remove('hidden');
   document.getElementById('colorWorkWrap').classList.add('hidden');
@@ -1152,6 +1163,8 @@ function startColorShape(s){
   if(colorRaf) cancelAnimationFrame(colorRaf);
   colorHolding=false;
   colorShape=s; colorShapeIdx=COLOR_SHAPES.indexOf(s); colorStage=1; colorTraceDone=false; colorFilled=0;
+  const di=colorDeck.indexOf(colorShapeIdx); if(di>=0) colorDeck.splice(di,1); /* hình đã tô thì khỏi bốc lại trong phiên này */
+  colorRecent.push(colorShapeIdx); if(colorRecent.length>3) colorRecent.shift(); /* nhớ 3 hình vừa tô để khỏi bốc lặp liền */
   colorCovered=0; colorTotal=0;
   document.getElementById('colorPickerWrap').classList.add('hidden');
   document.getElementById('colorWorkWrap').classList.remove('hidden');
@@ -1162,7 +1175,8 @@ function startColorShape(s){
   document.getElementById('colorShapeName').textContent=s.name;
   /* Nút "Hình khác" đã bỏ hẳn ở mọi hình (ẩn bằng CSS); bé đổi hình bằng ◀ ▶ hoặc nút 🏠 về trang chính */
   buildTraceSVG();
-  playVoiceClip('color_trace');
+  /* Câu hướng dẫn chỉ nói lần đầu tiên khi bé vào chức năng, các hình sau không lặp lại nữa */
+  if(!colorTraceSaid){ colorTraceSaid=true; playVoiceClip('color_trace'); }
 }
 function buildTraceSVG(){
   const s=colorShape;
@@ -1275,20 +1289,20 @@ function finishTrace(){
   }, 3500);
 }
 function buildPalette(){
-  /* Bảng màu 1 hàng 5 màu, lấy từ chính màu mẫu của hình đang tô (màu các mảng
+  /* Bảng màu 1 hàng 6 màu, lấy từ chính màu mẫu của hình đang tô (màu các mảng
      rồi tới màu chi tiết), thiếu thì bù bằng màu cơ bản. Nút tẩy riêng 1 ô. */
   const s=colorShape;
   const seen={};
   const list=[];
   function add(hex, name){
     const h=(hex||'').toUpperCase();
-    if(!h || h==='#FFFFFF' || seen[h] || list.length>=5) return;
+    if(!h || h==='#FFFFFF' || seen[h] || list.length>=6) return;
     seen[h]=true;
     list.push({hex:h, name:name||'màu'});
   }
   (s.regions||[]).forEach(function(r){ add(r.color, r.name); });
   (s.details.match(/#[0-9A-Fa-f]{6}/g)||[]).forEach(function(h){ add(h, 'màu'); });
-  COLORS.forEach(function(c){ if(list.length<5) add(c.hex, c.name); });
+  COLORS.forEach(function(c){ if(list.length<6) add(c.hex, c.name); });
   colorSelected=list[0];
   const wrap=document.getElementById('colorPalette'); wrap.innerHTML='';
   const all=list.concat([{key:'tay', name:'tẩy', hex:'#FFFFFF'}]);
@@ -1309,13 +1323,112 @@ function buildPalette(){
   });
 }
 function nextRandomColorShape(){
-  /* Tô xong 1 hình: chuyển ngẫu nhiên sang hình khác (không trùng hình vừa tô),
-     vào thẳng bước tô theo hình, không về trang chọn hình */
-  let idx=colorShapeIdx;
-  if(COLOR_SHAPES.length>1){
-    do{ idx=Math.floor(Math.random()*COLOR_SHAPES.length); }while(idx===colorShapeIdx);
+  /* Hình ngẫu nhiên nhưng không lặp lại trong cùng phiên học: bốc từ bộ bài đã xáo
+     đủ 20 hình (hình đã tô thì gạch khỏi bộ); hết bộ thì xáo bộ mới, lá đầu không
+     được là 1 trong 3 hình vừa tô (tránh lặp liền). Vào lại chức năng thì xáo bộ mới. */
+  if(!colorDeck.length){
+    colorDeck=shuffle(COLOR_SHAPES.map(function(_,i){ return i; }));
+    /* Đẩy 3 hình vừa tô xuống cuối bộ (bốc sau cùng) để khỏi lặp liền */
+    colorDeck.sort(function(a,b){ return (colorRecent.indexOf(b)>=0?1:0)-(colorRecent.indexOf(a)>=0?1:0); });
   }
-  startColorShape(COLOR_SHAPES[idx]);
+  startColorShape(COLOR_SHAPES[colorDeck.pop()]);
+}
+/* Chia mỗi vùng tô thành nhiều ô nhỏ (lưới + clip) để mỗi hình có 8–10 vùng cần tô.
+   Phân bổ số ô theo diện tích từng vùng (hoặc chia đều), thử vài cách rồi chọn
+   cách cho tổng số ô hợp lệ gần 9 nhất. Ô nào tâm nằm ngoài vùng thì bỏ. */
+function subdivideColorRegions(stage){
+  const regions=Array.prototype.slice.call(stage.querySelectorAll('.color-region'));
+  if(!regions.length) return 0;
+  const infos=[];
+  regions.forEach(function(p){
+    let bb=null;
+    try{ bb=p.getBBox(); }catch(e){ bb=null; }
+    if(bb && bb.width>0 && bb.height>0) infos.push({el:p, d:p.getAttribute('d'), bb:bb});
+  });
+  if(!infos.length) return 0;
+  function isInside(info, x, y){
+    try{ return info.el.isPointInFill(new DOMPoint(x, y)); }catch(e){ return true; }
+  }
+  function countGrid(info, cols, rows){
+    const bb=info.bb;
+    let n=0;
+    for(let c=0;c<cols;c++){
+      for(let r=0;r<rows;r++){
+        if(isInside(info, bb.x+(c+0.5)*bb.width/cols, bb.y+(r+0.5)*bb.height/rows)) n++;
+      }
+    }
+    return n;
+  }
+  function gridFor(info, k){
+    if(k<=1) return {cols:1, rows:1};
+    const bb=info.bb;
+    const cols=Math.max(1, Math.round(Math.sqrt(k*bb.width/bb.height)));
+    const rows=Math.max(1, Math.round(k/cols));
+    return {cols:cols, rows:rows};
+  }
+  function evalAlloc(ks){
+    let total=0; const grids=[];
+    infos.forEach(function(info,i){
+      const g=gridFor(info, ks[i]);
+      grids.push(g);
+      total+=countGrid(info, g.cols, g.rows);
+    });
+    return {total:total, grids:grids};
+  }
+  const totalArea=infos.reduce(function(sum,info){ return sum+info.bb.width*info.bb.height; },0);
+  const n=infos.length;
+  const cands=[];
+  [9,8,10,12,14,7].forEach(function(T){
+    cands.push(infos.map(function(info){ return Math.max(1, Math.round(T*info.bb.width*info.bb.height/totalArea)); }));
+    const base=Math.floor(T/n), rem=T-base*n;
+    cands.push(infos.map(function(_,i){ return Math.max(1, base+(i<rem?1:0)); }));
+  });
+  function score(t){ return (t>=8 && t<=10) ? Math.abs(t-9) : 100+Math.abs(t-9); }
+  let best=null, bestScore=1e9;
+  cands.forEach(function(ks){
+    const ev=evalAlloc(ks);
+    const sc=score(ev.total);
+    if(sc<bestScore){ bestScore=sc; best=ev; }
+  });
+  if(!best || best.total<=0) return 0;
+  /* Dựng lại: mỗi vùng thành các ô (cùng path, clip theo từng ô) + viền vùng + lưới chia ô */
+  const svg=stage.querySelector('svg');
+  let defs='<defs>';
+  const built=[];
+  infos.forEach(function(info, ri){
+    const bb=info.bb;
+    const g=best.grids[ri];
+    const cells=[];
+    for(let c=0;c<g.cols;c++){
+      for(let r=0;r<g.rows;r++){
+        const x=bb.x+c*bb.width/g.cols, y=bb.y+r*bb.height/g.rows;
+        const w=bb.width/g.cols, h=bb.height/g.rows;
+        if(!isInside(info, x+w/2, y+h/2)) continue;
+        const id='cc'+ri+'_'+c+'_'+r;
+        defs+='<clipPath id="'+id+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/></clipPath>';
+        cells.push(id);
+      }
+    }
+    let grid='';
+    for(let c=1;c<g.cols;c++){ const x=bb.x+c*bb.width/g.cols; grid+='M'+x+' '+bb.y+'L'+x+' '+(bb.y+bb.height); }
+    for(let r=1;r<g.rows;r++){ const y=bb.y+r*bb.height/g.rows; grid+='M'+bb.x+' '+y+'L'+(bb.x+bb.width)+' '+y; }
+    defs+='<clipPath id="cr'+ri+'"><path d="'+info.d+'"/></clipPath>';
+    built.push({info:info, cells:cells, grid:grid});
+  });
+  defs+='</defs>';
+  svg.insertAdjacentHTML('afterbegin', defs);
+  let idx=0;
+  built.forEach(function(b, ri){
+    let html='';
+    b.cells.forEach(function(id){
+      html+='<path class="color-region" data-idx="'+(idx++)+'" d="'+b.info.d+'" fill="#FFFFFF" clip-path="url(#'+id+')"/>';
+    });
+    html+='<path d="'+b.info.d+'" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linejoin="round"/>';
+    if(b.grid) html+='<path d="'+b.grid+'" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" clip-path="url(#cr'+ri+')"/>';
+    b.info.el.insertAdjacentHTML('afterend', html);
+    b.info.el.remove();
+  });
+  return idx;
 }
 function startColoring(){
   if(colorStage!==1) return; /* chống chạy 2 lần (khen xong + hẹn giờ dự phòng) */
@@ -1336,8 +1449,11 @@ function startColoring(){
   parts.flat.forEach(function(r, idx){
     regs+='<path class="color-region" data-idx="'+idx+'" d="'+r.d+'" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" stroke-linejoin="round"/>';
   });
-  stage.innerHTML='<svg id="colorSvg2" viewBox="0 0 200 200" role="img" aria-label="Tô màu hình '+s.name+'"><rect width="200" height="200" fill="#FFFFFF"/>'+regs+'<g id="colorDetails2">'+s.details+'</g></svg>';
-  const total=parts.flat.length;
+  const svgHtml='<svg id="colorSvg2" viewBox="0 0 200 200" role="img" aria-label="Tô màu hình '+s.name+'"><rect width="200" height="200" fill="#FFFFFF"/>'+regs+'<g id="colorDetails2">'+s.details+'</g></svg>';
+  stage.innerHTML=svgHtml;
+  /* Chia vùng tô thành 8–10 ô nhỏ để bé tô được nhiều hơn (không chia được thì giữ nguyên vùng gốc) */
+  let total=parts.flat.length;
+  try{ const cells=subdivideColorRegions(stage); if(cells>0) total=cells; }catch(e){ stage.innerHTML=svgHtml; total=parts.flat.length; }
   stage.querySelectorAll('.color-region').forEach(function(p){
     onTap(p, function(){
       ensureAudio();

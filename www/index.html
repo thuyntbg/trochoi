@@ -189,8 +189,11 @@
   .color-actions button{background:var(--card); border:3px solid #E2E8F0; border-radius:999px; padding:10px 16px; font-weight:800; font-size:17px; box-shadow:0 3px 0 rgba(0,0,0,.05)}
   .color-step{font-size:17px; font-weight:800; text-align:center; margin-bottom:8px}
   .color-nav{display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:8px}
-  .color-nav button{background:var(--card); border:3px solid #E2E8F0; border-radius:999px; width:60px; height:60px; font-size:28px; font-weight:800; box-shadow:0 3px 0 rgba(0,0,0,.05)}
+  .color-nav button{color:white; border:3px solid #FFFFFF; border-radius:999px; width:60px; height:60px; font-size:28px; font-weight:800; box-shadow:0 4px 0 rgba(0,0,0,.12), 0 6px 14px rgba(0,0,0,.18); text-shadow:0 1px 2px rgba(0,0,0,.25)}
+  #colorPrevBtn{background:linear-gradient(135deg,#F472B6,#A855F7)}
+  #colorNextBtn{background:linear-gradient(135deg,#38BDF8,#22C55E)}
   .color-nav button:active{transform:scale(.94)}
+  #colorOtherBtn{background:linear-gradient(135deg,#F59E0B,#EF4444,#EC4899); color:white; border-color:#FFFFFF; box-shadow:0 4px 0 rgba(0,0,0,.12), 0 6px 14px rgba(239,68,68,.30)}
   .color-nav span{font-size:21px; font-weight:800}
   #view-game5 .prompt-card{padding:10px 12px; margin-bottom:10px}
   #view-game5 .prompt-text{font-size:19px; margin:4px 0 8px}
@@ -377,7 +380,7 @@
 /* Số phiên bản của app — nguồn duy nhất cho dòng "Phiên bản …" ở cuối màn hình
    chính. Mỗi lần build bản mới chỉ cần tăng số này (khớp với bản phát hành APK)
    là số hiển thị tự cập nhật theo. */
-var APP_VERSION = "1.0.10";
+var APP_VERSION = "1.0.74";
 document.getElementById('appVersion').textContent = 'Phiên bản ' + APP_VERSION;
 
 let stars = 0;
@@ -1157,6 +1160,8 @@ function startColorShape(s){
   document.getElementById('colorStep').textContent='✏️ Bước 1: Bé giữ màn hình để bút tô theo hình nhé!';
   document.getElementById('colorPrompt').textContent='Bé giữ màn hình để bút tô theo hình nhé!';
   document.getElementById('colorShapeName').textContent=s.name;
+  /* Hình đầu tiên (Bông hoa): không cần nút "Hình khác" nữa */
+  document.getElementById('colorOtherBtn').style.display = colorShapeIdx===0 ? 'none' : '';
   buildTraceSVG();
   playVoiceClip('color_trace');
 }
@@ -1201,7 +1206,7 @@ function buildTraceSVG(){
   }
   let lastT=0;
   function tick(ts){
-    if(!colorHolding || colorStage!==1){ colorRaf=0; return; }
+    if(!colorHolding || colorStage!==1 || colorTraceDone){ colorRaf=0; return; }
     if(!lastT) lastT=ts;
     const dt=Math.min(ts-lastT, 100); lastT=ts;
     /* Giữ màn hình: bút tự chạy dọc theo hình, tô xong cả hình trong ~4,5 giây */
@@ -1223,7 +1228,7 @@ function buildTraceSVG(){
     if(best && best.len-colorCovered<=colorTotal*0.15) colorCovered=best.len;
   }
   function startHold(e){
-    if(colorStage!==1) return;
+    if(colorStage!==1 || colorTraceDone) return; /* vẽ đủ rồi: bút không chạy lại nữa */
     e.preventDefault();
     try{ svg.setPointerCapture(e.pointerId); }catch(err){}
     if(colorTotal<=0){ colorTraceDone=true; finishTrace(); return; }
@@ -1238,7 +1243,7 @@ function buildTraceSVG(){
   function stopHold(){ colorHolding=false; if(colorRaf){ cancelAnimationFrame(colorRaf); colorRaf=0; } }
   svg.addEventListener('pointerdown', startHold);
   svg.addEventListener('pointermove', function(e){
-    if(!colorHolding || colorStage!==1) return;
+    if(!colorHolding || colorStage!==1 || colorTraceDone) return;
     e.preventDefault();
     snapTo(e); paint();
   });
@@ -1261,6 +1266,9 @@ function finishTrace(){
   const line=document.getElementById('colorTraceLine');
   if(line) line.style.display='none';
   playSuccess();
+  /* Pháo hoa khi vẽ xong nét: nổ ngay 1 đợt, 0,6 giây sau nổ thêm 1 đợt */
+  burstConfetti();
+  setTimeout(function(){ if(gen!==colorGen) return; burstConfetti(); }, 600);
   const praiseIdx=Math.floor(Math.random()*praises.length);
   playVoiceClips(['praise'+(praiseIdx+1)], function(){
     if(gen!==colorGen || colorStage!==1) return;
@@ -1291,6 +1299,15 @@ function buildPalette(){
     });
     wrap.appendChild(b);
   });
+}
+function nextRandomColorShape(){
+  /* Tô xong 1 hình: chuyển ngẫu nhiên sang hình khác (không trùng hình vừa tô),
+     vào thẳng bước tô theo hình, không về trang chọn hình */
+  let idx=colorShapeIdx;
+  if(COLOR_SHAPES.length>1){
+    do{ idx=Math.floor(Math.random()*COLOR_SHAPES.length); }while(idx===colorShapeIdx);
+  }
+  startColorShape(COLOR_SHAPES[idx]);
 }
 function startColoring(){
   if(colorStage!==1) return; /* chống chạy 2 lần (khen xong + hẹn giờ dự phòng) */
@@ -1329,7 +1346,7 @@ function startColoring(){
         setTimeout(function(){
           if(gen!==colorGen || colorStage!==2) return;
           colorStage=0;
-          celebrate(showColorPicker);
+          celebrate(nextRandomColorShape);
         }, 600);
       }
     });

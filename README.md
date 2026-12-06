@@ -1,4 +1,4 @@
-# Trò chơi cho bé 3-4 tuổi — Android
+# Trò chơi Tom 3 — Android
 
 Ứng dụng game cho bé 3-4 tuổi, gồm 3 trò: **Màu sắc & Hình dạng**, **Con vật & Tiếng kêu**, **Đếm số 1 đến 10**.
 Bản web được đóng gói thành app Android bằng [Capacitor](https://capacitorjs.com/) (app id: `com.spark.trochoichobe`, màn hình dọc).

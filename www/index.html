@@ -380,7 +380,7 @@
 /* Số phiên bản của app — nguồn duy nhất cho dòng "Phiên bản …" ở cuối màn hình
    chính. Mỗi lần build bản mới chỉ cần tăng số này (khớp với bản phát hành APK)
    là số hiển thị tự cập nhật theo. */
-var APP_VERSION = "1.0.80";
+var APP_VERSION = "1.0.81";
 document.getElementById('appVersion').textContent = 'Phiên bản ' + APP_VERSION;
 
 let stars = 0;
@@ -654,10 +654,16 @@ function newRound1(){
         g1Answered=true;
         tapGuardUntil = Date.now()+450; /* khóa chạm 450ms để bé nhìn hình đúng + pháo hoa */
         b.classList.add('correct'); playPop();
-        document.getElementById('g1Feedback').textContent='🎉 Đúng rồi! Bé chạm vào hình để sang bài tiếp nhé!'; document.getElementById('g1Feedback').className='feedback good';
+        document.getElementById('g1Feedback').textContent='🎉 Đúng rồi!'; document.getElementById('g1Feedback').className='feedback good';
         /* Chọn đúng: hình đúng nổi bật lên + pháo hoa + nhạc + lời khen, không hiện bảng khen che hình */
         playSuccess(); burstConfetti(); addStar();
         setTimeout(function(){ if(!g1Answered) return; burstConfetti(); }, 600);
+        /* 5 giây sau tự sang câu tiếp (không cần chờ bé chạm vào hình nữa);
+           bé chạm vào hình đúng thì sang ngay; đã về trang chính thì không sang */
+        setTimeout(function(){
+          if(!g1Answered || document.getElementById('view-game1').classList.contains('hidden')) return;
+          newRound1();
+        }, 5000);
         const praiseIdx=Math.floor(Math.random()*praises.length);
         playVoiceClips(['praise'+(praiseIdx+1)]);
       } else {
@@ -1041,10 +1047,16 @@ function newRound3(){
         g3Answered=true;
         tapGuardUntil = Date.now()+450; /* khóa chạm 450ms để bé nhìn số đúng + pháo hoa */
         b.classList.add('correct'); playPop();
-        document.getElementById('g3Feedback').textContent='🎉 Đúng rồi! Có '+n+' '+g3Obj.plural+'! Bé chạm vào số để sang bài tiếp nhé!'; document.getElementById('g3Feedback').className='feedback good';
+        document.getElementById('g3Feedback').textContent='🎉 Đúng rồi! Có '+n+' '+g3Obj.plural+'!'; document.getElementById('g3Feedback').className='feedback good';
         /* Chọn đúng: số đúng nổi bật lên + pháo hoa, không hiện bảng khen che hình */
         playSuccess(); burstConfetti(); addStar();
         setTimeout(function(){ if(!g3Answered) return; burstConfetti(); }, 600);
+        /* 5 giây sau tự sang bài tiếp (không cần chờ bé chạm vào số nữa);
+           bé chạm vào số đúng thì sang ngay; đã về trang chính thì không sang */
+        setTimeout(function(){
+          if(!g3Answered || document.getElementById('view-game3').classList.contains('hidden')) return;
+          newRound3();
+        }, 5000);
         playVoiceClips(['correct_have', 'num_'+n, 'obj_'+g3Obj.key]);
       } else {
         b.classList.add('wrong'); playTry();
@@ -1337,11 +1349,17 @@ function startColoring(){
           if(gen!==colorGen || colorStage!==2) return;
           colorStage=0; /* khóa tô: hình đã tô xong giữ nguyên trên màn hình */
           /* Tô xong: không hiện bảng khen nữa — chỉ pháo hoa + nhạc + lời khen,
-             hình đã tô xong vẫn hiện; bé chạm vào hình là sang hình ngẫu nhiên khác */
-          document.getElementById('colorStep').textContent='🎉 Bé tô xong rồi! Bé chạm vào hình để tô hình tiếp theo nhé!';
-          document.getElementById('colorPrompt').textContent='Bé chạm vào hình để tô hình tiếp theo nhé!';
+             hình đã tô xong vẫn hiện; màn hình chúc mừng lưu 5 giây rồi tự sang hình tiếp */
+          document.getElementById('colorStep').textContent='🎉 Bé tô xong rồi!';
+          document.getElementById('colorPrompt').textContent='';
           playSuccess(); burstConfetti(); addStar();
           setTimeout(function(){ if(gen!==colorGen) return; burstConfetti(); }, 600);
+          /* 5 giây sau tự sang hình tiếp (không cần chờ bé chạm vào hình nữa);
+             bé chạm vào hình thì sang ngay; đã về trang chính thì không sang */
+          setTimeout(function(){
+            if(gen!==colorGen || colorStage!==0 || document.getElementById('view-game5').classList.contains('hidden')) return;
+            nextRandomColorShape();
+          }, 5000);
           const praiseIdx=Math.floor(Math.random()*praises.length);
           playVoiceClips(['praise'+(praiseIdx+1)]);
         }, 600);

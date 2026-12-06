@@ -76,18 +76,19 @@
   .shape-btn:active{transform:scale(.96)}
   .shape-btn svg{width:84px; height:84px}
   .shape-btn .s-name{font-weight:800; font-size:17px; text-transform:capitalize}
-  .shape-btn.correct{border-color:#22C55E; background:#F0FDF4; animation:pop .5s; transform:scale(1.1); box-shadow:0 0 0 4px #22C55E, 0 0 28px rgba(34,197,94,.55); z-index:1} /* chọn đúng: nổi bật lên */
+  .shape-btn.correct{border-color:#22C55E; background:#F0FDF4; animation:popBig .5s; transform:scale(1.3); box-shadow:0 0 0 4px #22C55E, 0 0 28px rgba(34,197,94,.55); z-index:1} /* chọn đúng: phóng to lên */
   .shape-btn.wrong{animation:shake .45s; border-color:#FECACA}
   @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+  @keyframes popBig{0%{transform:scale(1)}40%{transform:scale(1.38)}100%{transform:scale(1.3)}} /* chọn đúng: phóng to lên rồi giữ to */
   @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
   /* ANIMALS */
   .animal-options{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:20px}
   @media(max-width:480px){.animal-options{grid-template-columns:repeat(3,1fr); gap:6px}}
-  .animal-btn{background:var(--card); border:4px solid #F1F5F9; border-radius:24px; padding:10px 2px 10px; box-shadow:0 6px 0 rgba(0,0,0,.06); display:flex; flex-direction:column; align-items:center; gap:4px; min-height:172px; justify-content:center}
+  .animal-btn{background:var(--card); border:4px solid #F1F5F9; border-radius:24px; padding:10px 2px 10px; box-shadow:0 6px 0 rgba(0,0,0,.06); display:flex; flex-direction:column; align-items:center; gap:4px; min-height:172px; justify-content:center; transition:transform .12s}
   .animal-btn:active{transform:scale(.96)}
   .animal-btn .a-emoji{font-size:56px; line-height:1}
   .animal-btn .a-name{font-weight:800; font-size:18px}
-  .animal-btn.correct{border-color:#22C55E; background:#F0FDF4; animation:pop .5s}
+  .animal-btn.correct{border-color:#22C55E; background:#F0FDF4; animation:popBig .5s; transform:scale(1.3); box-shadow:0 0 0 4px #22C55E, 0 0 28px rgba(34,197,94,.55); z-index:1} /* chọn đúng: phóng to lên */
   .animal-btn.wrong{animation:shake .45s}
   /* HÌNH ĐỘNG CON VẬT (SVG tự vẽ, chuyển động liên tục) */
   .animal-art{display:block; line-height:0; margin:0 auto}
@@ -166,7 +167,7 @@
   .num-btn small{font-size:15px; font-weight:700; opacity:.9; margin-top:4px}
   .num-btn:active{transform:scale(.96)}
   .num-btn.n1{background:#EF4444}.num-btn.n2{background:#F97316}.num-btn.n3{background:#2563EB}
-  .num-btn.correct{outline:5px solid #22C55E; animation:pop .5s; transform:scale(1.12); box-shadow:0 0 0 4px #22C55E, 0 0 28px rgba(34,197,94,.55); z-index:1} /* chọn đúng: nổi bật lên */
+  .num-btn.correct{outline:5px solid #22C55E; animation:popBig .5s; transform:scale(1.3); box-shadow:0 0 0 4px #22C55E, 0 0 28px rgba(34,197,94,.55); z-index:1} /* chọn đúng: phóng to lên */
   .num-btn.wrong{animation:shake .45s; opacity:.7}
   .num-strip{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:6px}
   .num-strip button{width:52px; height:52px; border-radius:16px; font-size:22px; font-weight:800; background:var(--card); border:3px solid #E2E8F0; box-shadow:0 3px 0 rgba(0,0,0,.06)}
@@ -380,7 +381,7 @@
 /* Số phiên bản của app — nguồn duy nhất cho dòng "Phiên bản …" ở cuối màn hình
    chính. Mỗi lần build bản mới chỉ cần tăng số này (khớp với bản phát hành APK)
    là số hiển thị tự cập nhật theo. */
-var APP_VERSION = "1.0.81";
+var APP_VERSION = "1.0.82";
 document.getElementById('appVersion').textContent = 'Phiên bản ' + APP_VERSION;
 
 let stars = 0;
@@ -847,10 +848,11 @@ function playSynthCry(a){
   }
   return dur;
 }
-let g2Target=null, g2Text='';
+let g2Target=null, g2Text='', g2Answered=false;
 function newRound2(){
   tapGuardUntil = Date.now()+700; /* bài mới vừa hiện: chưa nhận chạm 700ms */
   document.getElementById('g2Feedback').textContent=''; document.getElementById('g2Feedback').className='feedback';
+  g2Answered=false;
   g2Target=ANIMALS[Math.floor(Math.random()*ANIMALS.length)];
   g2Text='Đố bé, con gì kêu '+g2Target.sound+'?';
   document.getElementById('g2Prompt').textContent='Con gì kêu “'+g2Target.sound+'”?';
@@ -862,16 +864,28 @@ function newRound2(){
     b.innerHTML=animalArt(a)+'<span class="a-name">'+a.name+'</span>';
     onTap(b, ()=>{
       ensureAudio();
+      /* Đã trả lời đúng: chỉ chạm vào con đúng mới sang bài tiếp, chạm chỗ khác không làm gì */
+      if(g2Answered){ if(b.classList.contains('correct')) newRound2(); return; }
       const gen=++soundGen; /* cham moi: hen gio tieng cua lan cham truoc se bi bo qua */
       if(a.name===g2Target.name){
         stopVoice(); /* tat ngay giong/tieng dang phat do cua lan cham truoc */
+        g2Answered=true;
         const d=playCry(a);
-        tapGuardUntil = Date.now()+Math.round(d*900)+2500; /* khoa cham toi luc bang khen hien */
+        tapGuardUntil = Date.now()+450; /* khóa chạm 450ms để bé nhìn con đúng + pháo hoa */
         b.classList.add('correct'); b.classList.add('calling');
         setTimeout(()=>{ if(gen!==soundGen) return; b.classList.remove('calling'); }, Math.round(d*1000));
-        document.getElementById('g2Feedback').textContent='🎉 Đúng rồi! Đó là con '+a.name+'!'; document.getElementById('g2Feedback').className='feedback good';
+        /* Không hiện chữ khen "Đúng rồi" — chỉ nhấn mạnh con đúng + pháo hoa */
+        document.getElementById('g2Feedback').textContent=''; document.getElementById('g2Feedback').className='feedback';
+        /* Chọn đúng: con đúng nổi bật lên + pháo hoa, không hiện bảng khen che hình */
+        playSuccess(); burstConfetti(); addStar();
+        setTimeout(()=>{ if(gen!==soundGen) return; burstConfetti(); }, 600);
         setTimeout(()=>{ if(gen!==soundGen) return; playVoiceClip('speak_'+pad2(ANIMALS.indexOf(a))); }, Math.round(d*900));
-        setTimeout(()=>{ if(gen!==soundGen) return; celebrate(newRound2); }, Math.round(d*900)+2500);
+        /* 5 giây sau tự sang bài tiếp (không cần chờ bé chạm vào con nữa);
+           bé chạm vào con đúng thì sang ngay; đã về trang chính thì không sang */
+        setTimeout(()=>{
+          if(gen!==soundGen || !g2Answered || document.getElementById('view-game2').classList.contains('hidden')) return;
+          newRound2();
+        }, 5000);
       } else {
         b.classList.add('wrong'); playTry();
         document.getElementById('g2Feedback').textContent='💪 Chưa phải, bé nghe kỹ lại nhé!'; document.getElementById('g2Feedback').className='feedback try';

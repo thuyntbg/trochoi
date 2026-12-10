@@ -293,7 +293,7 @@
     </div>
     <div class="prompt-card p-green">
       <div class="prompt-label">Đố bé</div>
-      <div class="prompt-text" id="g2Prompt">Con gì kêu “gâu gâu”?</div>
+      <div class="prompt-text" id="g2Prompt">Bé nghe xem, đây là con gì thế?</div>
       <button class="listen-btn" data-speak="2">🔊 Nghe lại</button>
     </div>
     <div class="animal-options" id="g2Options"></div>
@@ -381,7 +381,7 @@
 /* Số phiên bản của app — nguồn duy nhất cho dòng "Phiên bản …" ở cuối màn hình
    chính. Mỗi lần build bản mới chỉ cần tăng số này (khớp với bản phát hành APK)
    là số hiển thị tự cập nhật theo. */
-var APP_VERSION = "1.0.84";
+var APP_VERSION = "1.0.85";
 document.getElementById('appVersion').textContent = 'Phiên bản ' + APP_VERSION;
 
 let stars = 0;
@@ -854,8 +854,8 @@ function newRound2(){
   document.getElementById('g2Feedback').textContent=''; document.getElementById('g2Feedback').className='feedback';
   g2Answered=false;
   g2Target=ANIMALS[Math.floor(Math.random()*ANIMALS.length)];
-  g2Text='Đố bé, con gì kêu '+g2Target.sound+'?';
-  document.getElementById('g2Prompt').textContent='Con gì kêu “'+g2Target.sound+'”?';
+  g2Text='Bé nghe xem, đây là con gì thế?';
+  document.getElementById('g2Prompt').textContent='Bé nghe xem, đây là con gì thế?';
   const others=shuffle(ANIMALS.filter(a=>a.name!==g2Target.name)).slice(0,2);
   const opts=shuffle([g2Target].concat(others));
   const wrap=document.getElementById('g2Options'); wrap.innerHTML='';
@@ -889,14 +889,14 @@ function newRound2(){
       } else {
         b.classList.add('wrong'); playTry();
         document.getElementById('g2Feedback').textContent='💪 Chưa phải, bé nghe kỹ lại nhé!'; document.getElementById('g2Feedback').className='feedback try';
-        playVoiceClips(['not_quite', 'q2_'+pad2(ANIMALS.indexOf(g2Target))], ()=>{ if(g2Target) playCry(g2Target); });
+        playVoiceClips(['not_quite', 'q2_common'], ()=>{ if(g2Target) playCry(g2Target); });
         setTimeout(()=>b.classList.remove('wrong'),500);
       }
     });
     wrap.appendChild(b);
   });
   const asked=g2Target;
-  playVoiceClips(['q2_'+pad2(ANIMALS.indexOf(g2Target))], ()=>{ if(currentGame===2 && g2Target===asked) playCry(asked); });
+  playVoiceClips(['q2_common'], ()=>{ if(currentGame===2 && g2Target===asked) playCry(asked); });
 }
 // explore grid
 (function buildExplore(){
@@ -1093,7 +1093,7 @@ function speakG3(){ ensureAudio(); playVoiceClips(['q3_'+g3Obj.key]); }
     strip.appendChild(b);
   }
 })();
-function speakG2(){ ensureAudio(); playVoiceClips(['q2_'+pad2(ANIMALS.indexOf(g2Target))], ()=>{ if(g2Target) playCry(g2Target); }); }
+function speakG2(){ ensureAudio(); playVoiceClips(['q2_common'], ()=>{ if(g2Target) playCry(g2Target); }); }
 
 /* ============ GAME 5: TÔ MÀU (giữ màn hình để bút tô theo hình rồi tô màu từng mảnh) ============ */
 const COLOR_OUTLINE={stroke:'#D0D0D0', width:1.0, opacity:0.55, dash:'none'};
